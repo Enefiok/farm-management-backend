@@ -1,6 +1,7 @@
 from rest_framework.views import exception_handler
 from rest_framework.exceptions import ValidationError
 
+
 def custom_exception_handler(exc, context):
     """
     Custom exception handler to match the API Conventions (S1-15).
@@ -13,13 +14,10 @@ def custom_exception_handler(exc, context):
         }
     }
     """
-    # Call REST framework's default exception handler first
     response = exception_handler(exc, context)
 
     if response is not None:
-        # Restructure the response data
         if isinstance(exc, ValidationError):
-            # DRF returns a dict of lists for field errors
             response.data = {
                 "error": {
                     "code": "validation_error",
@@ -28,12 +26,13 @@ def custom_exception_handler(exc, context):
                 }
             }
         else:
-            # For other errors (404, 403, etc.)
+            data = response.data
+            message = data.get('detail', 'An error occurred.') if isinstance(data, dict) else 'An error occurred.'
             response.data = {
                 "error": {
                     "code": response.status_code,
-                    "message": response.data.get('detail', 'An error occurred.')
+                    "message": str(message)
                 }
             }
-            
+
     return response

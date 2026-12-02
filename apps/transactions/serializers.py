@@ -1,48 +1,147 @@
+from decimal import Decimal
+
+from django.db import transaction
+from django.db.models import Sum
 from rest_framework import serializers
+
 from .models import Purchase, PurchaseLine, Sale, SaleLine, Expense, Payment
 
+PAYABLE = {
+    'SALE': (Sale, 'total_amount'),
+    'PURCHASE': (Purchase, 'total_amount'),
+    'EXPENSE': (Expense, 'amount'),
+}
+
+
+def _farm_pk(serializer):
+    """Farm id from the URL. Fails closed if the serializer has no view."""
+    view = serializer.context.get('view')
+    farm_pk = view.kwargs.get('farm_pk') if view else None
+    if farm_pk is None:
+        raise serializers.ValidationError("Farm context is missing.")
+    return int(farm_pk)
+
+
+def _require_same_farm(obj, farm_pk, key, noun):
+    if obj is not None and obj.farm_id != farm_pk:
+        raise serializers.ValidationError({key: f"This {noun} does not belong to this farm."})
+
+
+def _line_total(line):
+    if line.get('total') is not None:
+        return line['total']
+    return line['quantity'] * line['unit_price']
+
+
+def _check_paid_within_total(amount_paid, total):
+    if amount_paid < 0:
+        raise serializers.ValidationError({'amount_paid': 'Amount paid cannot be negative.'})
+    if amount_paid > total:
+        raise serializers.ValidationError(
+            {'amount_paid': f'Amount paid ({amount_paid}) cannot exceed the total ({total}).'})
+
+
+def _paid_from_payments(farm_pk, t_type, t_id):
+    """Source of truth for what has been paid: the Payment rows."""
+    return (Payment.objects
+            .filter(farm_id=farm_pk, transaction_type=t_type, transaction_id=t_id)
+            .aggregate(s=Sum('amount'))['s'] or Decimal('0'))
+
+
 class PurchaseLineSerializer(serializers.ModelSerializer):
+    quantity_in_base_units = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    cost_per_base_unit = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+
     class Meta:
         model = PurchaseLine
-        fields = ['item', 'quantity', 'unit', 'unit_price', 'total'] 
+        fields = ['item', 'quantity', 'unit', 'unit_price', 'total', 'quantity_in_base_units', 'cost_per_base_unit']
+
 
 class PurchaseSerializer(serializers.ModelSerializer):
     lines = PurchaseLineSerializer(many=True)
     payments = serializers.SerializerMethodField()
     payment_method = serializers.CharField(required=False, default='CASH', write_only=True)
     reference = serializers.CharField(required=False, default='', write_only=True)
+    total_cost_value = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
 
     class Meta:
         model = Purchase
         fields = [
-            'id', 'farm', 'party', 'event_date', 'classification', 
+            'id', 'farm', 'party', 'event_date', 'classification',
             'total_amount', 'amount_paid', 'outstanding_balance',
             'receipt_status', 'payment_method', 'reference',
-            'notes', 'lines', 'payments', 'entry_timestamp', 'created_by'
+            'notes', 'lines', 'payments', 'entry_timestamp', 'created_by', 'total_cost_value'
         ]
-        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'total_amount', 'outstanding_balance']
+        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'total_amount', 'outstanding_balance', 'total_cost_value']
         extra_kwargs = {'classification': {'read_only': True, 'default': 'LIVE'}}
 
     def get_payments(self, obj):
-        payments = Payment.objects.filter(transaction_type='PURCHASE', transaction_id=obj.id)
+        payments = Payment.objects.filter(
+            farm_id=obj.farm_id, transaction_type='PURCHASE', transaction_id=obj.id)
         return PaymentSerializer(payments, many=True).data
 
+    def validate(self, attrs):
+        farm_pk = _farm_pk(self)
+        _require_same_farm(attrs.get('party'), farm_pk, 'party', 'party')
+        lines = attrs.get('lines')
+        for line in lines or []:
+            _require_same_farm(line.get('item'), farm_pk, 'lines', 'item')
+
+        if lines is None:
+            total = self.instance.total_amount if self.instance else Decimal('0')
+        else:
+            total = sum((_line_total(l) for l in lines), Decimal('0'))
+        amount_paid = attrs.get('amount_paid', getattr(self.instance, 'amount_paid', 0)) or 0
+        _check_paid_within_total(amount_paid, total)
+        return attrs
+
+    @transaction.atomic
     def create(self, validated_data):
+        from apps.catalog.models import Unit, UnitConversion, StockMovement
+        from core.models import AuditEvent
+
+        request = self.context.get('request')
         lines_data = validated_data.pop('lines', [])
-        amount_paid = validated_data.get('amount_paid', 0)
-        payment_method = validated_data.pop('payment_method', 'CASH') 
+        amount_paid = validated_data.get('amount_paid', 0) or 0
+        payment_method = validated_data.pop('payment_method', 'CASH')
         reference = validated_data.pop('reference', '')
-        
+
         purchase = Purchase.objects.create(**validated_data)
-        
-        total_sum = 0
+
+        total_sum = Decimal('0')
+        total_cost_value = Decimal('0')
+
         for line in lines_data:
             if 'total' not in line or line['total'] is None:
                 line['total'] = line['quantity'] * line['unit_price']
-            PurchaseLine.objects.create(purchase=purchase, **line)
+
+            base_quantity = line['quantity']
+            if line.get('unit'):
+                try:
+                    unit_obj = Unit.objects.filter(name__iexact=line['unit']).first()
+                    if unit_obj:
+                        conversion = UnitConversion.objects.get(item=line['item'], unit=unit_obj)
+                        base_quantity = line['quantity'] * conversion.factor
+                except (UnitConversion.DoesNotExist):
+                    pass
+
+            cost_per_base = line['total'] / base_quantity if base_quantity > 0 else Decimal('0')
+
+            PurchaseLine.objects.create(
+                purchase=purchase,
+                quantity_in_base_units=base_quantity,
+                cost_per_base_unit=cost_per_base,
+                **line
+            )
+
             total_sum += line['total']
-            
+            total_cost_value += line['total']
+
+            if purchase.receipt_status == 'RECEIVED' and line['item'].is_stock_tracked:
+                line['item'].update_average_cost(base_quantity, line['total'])
+
         purchase.total_amount = total_sum
+        purchase.total_cost_value = total_cost_value
         purchase.amount_paid = amount_paid
         purchase.outstanding_balance = total_sum - amount_paid
         purchase.save()
@@ -53,93 +152,235 @@ class PurchaseSerializer(serializers.ModelSerializer):
                 transaction_type='PURCHASE',
                 transaction_id=purchase.id,
                 amount=amount_paid,
-                payment_method=payment_method, 
+                payment_method=payment_method,
                 reference=reference,
                 event_date=purchase.event_date,
-                created_by=purchase.created_by,
+                created_by=request.user if request else purchase.created_by,
                 notes='Initial payment at purchase creation'
             )
 
-        # --- STOCK LEDGER: PURCHASE (IN) ---
         if purchase.receipt_status == 'RECEIVED':
-            from apps.catalog.models import StockMovement, Unit, UnitConversion
-            
             for line in purchase.lines.all():
-                base_quantity = line.quantity
-                if line.unit:
-                    try:
-                        unit_obj = Unit.objects.get(name__iexact=line.unit)
-                        conversion = UnitConversion.objects.get(item=line.item, unit=unit_obj)
-                        base_quantity = line.quantity * conversion.factor
-                    except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
-                        pass 
-                
                 StockMovement.objects.create(
                     farm_id=purchase.farm_id,
                     item=line.item,
                     direction='IN',
-                    quantity=base_quantity,
+                    quantity=line.quantity_in_base_units,
+                    unit_cost=line.cost_per_base_unit,
+                    total_value=line.total,
                     source_type='PURCHASE',
                     source_id=purchase.id,
                     event_date=purchase.event_date,
-                    created_by=purchase.created_by,
+                    created_by=request.user if request else purchase.created_by,
                     notes=f"Received from purchase #{purchase.id}"
                 )
-        # ------------------------------------------------
+
+        if request and request.user:
+            AuditEvent.objects.create(
+                actor=request.user,
+                farm=purchase.farm,
+                action="purchase_created",
+                details={"purchase_id": purchase.id, "total_amount": str(total_sum)}
+            )
 
         return purchase
 
+    @transaction.atomic
+    def update(self, instance, validated_data):
+        from apps.catalog.models import StockMovement, Unit, UnitConversion
+        from core.models import AuditEvent
+
+        request = self.context.get('request')
+        old_receipt_status = instance.receipt_status
+
+        # Item 19: If no lines are sent, don't reverse anything
+        lines_data = validated_data.pop('lines', None)
+
+        # Item 20: Only reverse stock if the old purchase was RECEIVED
+        if lines_data and old_receipt_status == 'RECEIVED':
+            old_lines = list(instance.lines.all())
+            for old_line in old_lines:
+                # Item 21: Properly undo the weighted average cost
+                if old_line.item.is_stock_tracked:
+                    old_line.item.remove_stock_value(old_line.quantity_in_base_units)
+
+                StockMovement.objects.create(
+                    farm_id=instance.farm_id,
+                    item=old_line.item,
+                    direction='OUT',
+                    quantity=old_line.quantity_in_base_units,
+                    unit_cost=old_line.cost_per_base_unit,
+                    total_value=old_line.total,
+                    source_type='PURCHASE',
+                    source_id=instance.id,
+                    event_date=instance.event_date,
+                    created_by=request.user if request else instance.created_by,
+                    notes=f"Reversed from purchase #{instance.id} adjustment"
+                )
+                old_line.delete()
+
+        # Update basic purchase fields
+        instance.event_date = validated_data.get('event_date', instance.event_date)
+        instance.party = validated_data.get('party', instance.party)
+        instance.notes = validated_data.get('notes', instance.notes)
+        instance.receipt_status = validated_data.get('receipt_status', instance.receipt_status)
+
+        total_sum = Decimal('0')
+        total_cost_value = Decimal('0')
+
+        # Item 19: Only process lines if they were sent
+        if lines_data:
+            for line in lines_data:
+                if 'total' not in line or line['total'] is None:
+                    line['total'] = line['quantity'] * line['unit_price']
+
+                base_quantity = line['quantity']
+                if line.get('unit'):
+                    try:
+                        unit_obj = Unit.objects.filter(name__iexact=line['unit']).first()
+                        if unit_obj:
+                            conversion = UnitConversion.objects.get(item=line['item'], unit=unit_obj)
+                            base_quantity = line['quantity'] * conversion.factor
+                    except (UnitConversion.DoesNotExist):
+                        pass
+
+                cost_per_base = line['total'] / base_quantity if base_quantity > 0 else Decimal('0')
+
+                PurchaseLine.objects.create(
+                    purchase=instance,
+                    quantity_in_base_units=base_quantity,
+                    cost_per_base_unit=cost_per_base,
+                    **line
+                )
+
+                total_sum += line['total']
+                total_cost_value += line['total']
+
+                # Item 20: Only add stock if the new status is RECEIVED
+                if instance.receipt_status == 'RECEIVED' and line['item'].is_stock_tracked:
+                    line['item'].update_average_cost(base_quantity, line['total'])
+
+                    StockMovement.objects.create(
+                        farm_id=instance.farm_id,
+                        item=line['item'],
+                        direction='IN',
+                        quantity=base_quantity,
+                        unit_cost=cost_per_base,
+                        total_value=line['total'],
+                        source_type='PURCHASE',
+                        source_id=instance.id,
+                        event_date=instance.event_date,
+                        created_by=request.user if request else instance.created_by,
+                        notes=f"Updated purchase #{instance.id}"
+                    )
+
+        instance.total_amount = total_sum
+        instance.total_cost_value = total_cost_value
+        # Item 22: Recalculate amount_paid from Payment rows
+        instance.amount_paid = _paid_from_payments(instance.farm_id, 'PURCHASE', instance.id)
+        instance.outstanding_balance = total_sum - instance.amount_paid
+        instance.save()
+
+        if request and request.user:
+            AuditEvent.objects.create(
+                actor=request.user,
+                farm=instance.farm,
+                action="purchase_updated",
+                details={"purchase_id": instance.id, "new_total": str(total_sum)}
+            )
+
+        return instance
+
 
 class SaleLineSerializer(serializers.ModelSerializer):
+    unit_cost_at_sale = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    total_cost = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    quantity_in_base_units = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+
     class Meta:
         model = SaleLine
-        fields = ['item', 'quantity', 'unit', 'unit_price', 'total', 'flock']
+        fields = ['item', 'quantity', 'unit', 'unit_price', 'total', 'flock', 'unit_cost_at_sale', 'total_cost', 'quantity_in_base_units']
+
 
 class SaleSerializer(serializers.ModelSerializer):
     lines = SaleLineSerializer(many=True)
     payments = serializers.SerializerMethodField()
     payment_method = serializers.CharField(required=False, default='CASH', write_only=True)
     reference = serializers.CharField(required=False, default='', write_only=True)
-    
-    # NEW: Explicitly return the party name for the frontend
     party_name = serializers.CharField(source='party.name', read_only=True)
+    total_cost_of_goods = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    gross_profit = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
 
     class Meta:
         model = Sale
         fields = [
-            'id', 'farm', 'party', 'party_name', 'event_date', 'classification', 
-            'discount_type', 'discount_value', 'total_amount', 
+            'id', 'farm', 'party', 'party_name', 'event_date', 'classification',
+            'discount_type', 'discount_value', 'total_amount',
             'amount_paid', 'outstanding_balance', 'payment_method', 'reference',
-            'notes', 'lines', 'payments', 'entry_timestamp', 'created_by'
+            'notes', 'lines', 'payments', 'entry_timestamp', 'created_by',
+            'total_cost_of_goods', 'gross_profit'
         ]
-        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'total_amount', 'outstanding_balance']
+        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'total_amount', 'outstanding_balance', 'total_cost_of_goods', 'gross_profit']
         extra_kwargs = {'classification': {'read_only': True, 'default': 'LIVE'}}
 
     def get_payments(self, obj):
-        payments = Payment.objects.filter(transaction_type='SALE', transaction_id=obj.id)
+        payments = Payment.objects.filter(
+            farm_id=obj.farm_id, transaction_type='SALE', transaction_id=obj.id)
         return PaymentSerializer(payments, many=True).data
 
+    def validate(self, attrs):
+        farm_pk = _farm_pk(self)
+        _require_same_farm(attrs.get('party'), farm_pk, 'party', 'party')
+        lines = attrs.get('lines')
+        for line in lines or []:
+            _require_same_farm(line.get('item'), farm_pk, 'lines', 'item')
+            _require_same_farm(line.get('flock'), farm_pk, 'lines', 'flock')
+
+        d_type = attrs.get('discount_type', getattr(self.instance, 'discount_type', 'FIXED'))
+        d_value = Decimal(attrs.get('discount_value', getattr(self.instance, 'discount_value', 0)) or 0)
+        if d_value < 0:
+            raise serializers.ValidationError({'discount_value': 'Discount cannot be negative.'})
+        if d_type == 'PERCENT' and d_value > 100:
+            raise serializers.ValidationError({'discount_value': 'A percentage discount cannot exceed 100.'})
+
+        if lines is None:
+            total = self.instance.total_amount if self.instance else Decimal('0')
+        else:
+            subtotal = sum((_line_total(l) for l in lines), Decimal('0'))
+            discount = subtotal * (d_value / 100) if d_type == 'PERCENT' else d_value
+            total = max(Decimal('0'), subtotal - discount)
+
+        amount_paid = attrs.get('amount_paid', getattr(self.instance, 'amount_paid', 0)) or 0
+        _check_paid_within_total(amount_paid, total)
+        return attrs
+
+    @transaction.atomic
     def create(self, validated_data):
+        from apps.catalog.models import StockMovement, Unit, UnitConversion
+        from apps.operations.models import Flock
+        from core.models import AuditEvent
+
+        request = self.context.get('request')
         lines_data = validated_data.pop('lines', [])
         discount_type = validated_data.get('discount_type', 'FIXED')
-        discount_value = validated_data.get('discount_value', 0)
-        amount_paid = validated_data.get('amount_paid', 0)
+        discount_value = validated_data.get('discount_value', 0) or 0
+        amount_paid = validated_data.get('amount_paid', 0) or 0
         payment_method = validated_data.pop('payment_method', 'CASH')
         reference = validated_data.pop('reference', '')
-        
-        subtotal = 0
+
+        subtotal = Decimal('0')
         for line in lines_data:
             if 'total' not in line or line['total'] is None:
                 line['total'] = line['quantity'] * line['unit_price']
             subtotal += line['total']
-            
+
         if discount_type == 'PERCENT':
             discount_amount = subtotal * (discount_value / 100)
         else:
             discount_amount = discount_value
-            
-        final_total = max(0, subtotal - discount_amount)
-        
+
+        final_total = max(Decimal('0'), subtotal - discount_amount)
+
         sale = Sale.objects.create(**validated_data)
         sale.total_amount = final_total
         sale.amount_paid = amount_paid
@@ -155,178 +396,208 @@ class SaleSerializer(serializers.ModelSerializer):
                 payment_method=payment_method,
                 reference=reference,
                 event_date=sale.event_date,
-                created_by=sale.created_by,
+                created_by=request.user if request else sale.created_by,
                 notes='Initial payment at sale creation'
             )
-        
-        # Create lines and handle stock/flock logic
+
+        total_cogs = Decimal('0')
+
         for line in lines_data:
-            # DRF has already converted line['item'] into an Item model instance
-            sale_line = SaleLine.objects.create(sale=sale, **line)
-            
-            # --- STOCK LEDGER: SALE (OUT) ---
-            from apps.catalog.models import StockMovement, Unit, UnitConversion
-            
             base_quantity = line['quantity']
             line_unit = line.get('unit', '')
-            line_item = line.get('item') # This is an Item instance, not an ID
-            
+            line_item = line.get('item')
+
             if line_unit and line_item:
                 try:
                     unit_obj = Unit.objects.filter(name__iexact=line_unit).first()
                     if unit_obj:
                         conversion = UnitConversion.objects.get(item=line_item, unit=unit_obj)
                         base_quantity = line['quantity'] * conversion.factor
-                except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
+                except (UnitConversion.DoesNotExist):
                     pass
-            
-            if line_item:
+
+            unit_cost_at_sale = line_item.current_average_cost if line_item else Decimal('0')
+            line_total_cost = base_quantity * unit_cost_at_sale
+            total_cogs += line_total_cost
+
+            sale_line = SaleLine.objects.create(
+                sale=sale,
+                unit_cost_at_sale=unit_cost_at_sale,
+                total_cost=line_total_cost,
+                quantity_in_base_units=base_quantity,
+                **line
+            )
+
+            if line_item and line_item.is_stock_tracked:
+                line_item.remove_stock_value(base_quantity)
+
                 StockMovement.objects.create(
                     farm_id=sale.farm_id,
-                    item=line_item, # Pass the Item instance directly
+                    item=line_item,
                     direction='OUT',
                     quantity=base_quantity,
+                    unit_cost=unit_cost_at_sale,
+                    total_value=line_total_cost,
                     source_type='SALE',
                     source_id=sale.id,
                     event_date=sale.event_date,
-                    created_by=sale.created_by,
+                    created_by=request.user if request else sale.created_by,
                     notes=f"Sold in sale #{sale.id}"
                 )
-            # ------------------------------------
-            
-            # Flock logic for selling birds
-            flock_id = line.get('flock')
-            if flock_id:
-                from apps.operations.models import Flock
-                try:
-                    flock = Flock.objects.get(id=flock_id)
-                    if flock.current_count == 0:
-                        flock.status = 'Sold out'
-                        flock.save()
-                except Flock.DoesNotExist:
-                    pass
-            
+
+            # Item 24: flock is already a Flock object from the serializer
+            flock = line.get('flock')
+            if flock and isinstance(flock, Flock):
+                if flock.current_count == 0:
+                    flock.status = 'Sold out'
+                    flock.save(update_fields=['status'])
+
+        sale.total_cost_of_goods = total_cogs
+        sale.gross_profit = sale.total_amount - total_cogs
+        sale.save()
+
+        if request and request.user:
+            AuditEvent.objects.create(
+                actor=request.user,
+                farm=sale.farm,
+                action="sale_created",
+                details={"sale_id": sale.id, "total_amount": str(final_total)}
+            )
+
         return sale
 
+    @transaction.atomic
     def update(self, instance, validated_data):
-        """
-        When a sale is updated, we need to:
-        1. Reverse the old stock movements (add stock back)
-        2. Delete the old lines
-        3. Create new lines with the updated data
-        4. Create new stock movements (subtract stock)
-        """
         from apps.catalog.models import StockMovement, Unit, UnitConversion
         from apps.operations.models import Flock
+        from core.models import AuditEvent
 
-        # 1. Store old line data and reverse their stock movements
-        old_lines = list(instance.lines.all())
-        for old_line in old_lines:
-            base_quantity = old_line.quantity
-            if old_line.unit:
-                try:
-                    unit_obj = Unit.objects.filter(name__iexact=old_line.unit).first()
-                    if unit_obj:
-                        conversion = UnitConversion.objects.get(item=old_line.item, unit=unit_obj)
-                        base_quantity = old_line.quantity * conversion.factor
-                except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
-                    pass
-            
-            # Reverse the stock movement (add stock back)
-            StockMovement.objects.create(
-                farm_id=instance.farm_id,
-                item=old_line.item,
-                direction='IN',
-                quantity=base_quantity,
-                source_type='SALE',
-                source_id=instance.id,
-                event_date=instance.event_date,
-                created_by=instance.created_by,
-                notes=f"Reversed from sale #{instance.id} adjustment"
-            )
-            
-            # Handle flock logic (if birds were sold, restore the flock count)
-            if old_line.flock:
-                try:
-                    flock = Flock.objects.get(id=old_line.flock_id)
-                    # Note: current_count is a computed property, so we don't need to update it
-                except Flock.DoesNotExist:
-                    pass
-            
-            # Delete the old line
-            old_line.delete()
+        request = self.context.get('request')
 
-        # 2. Update basic sale fields
+        # Item 19: If no lines are sent, don't reverse anything
+        lines_data = validated_data.pop('lines', None)
+
+        if lines_data:
+            old_lines = list(instance.lines.all())
+            for old_line in old_lines:
+                # Restore stock and inventory value
+                if old_line.item and old_line.item.is_stock_tracked:
+                    old_line.item.update_average_cost(
+                        old_line.quantity_in_base_units,
+                        old_line.total_cost
+                    )
+
+                    StockMovement.objects.create(
+                        farm_id=instance.farm_id,
+                        item=old_line.item,
+                        direction='IN',
+                        quantity=old_line.quantity_in_base_units,
+                        unit_cost=old_line.unit_cost_at_sale,
+                        total_value=old_line.total_cost,
+                        source_type='SALE',
+                        source_id=instance.id,
+                        event_date=instance.event_date,
+                        created_by=request.user if request else instance.created_by,
+                        notes=f"Reversed from sale #{instance.id} adjustment"
+                    )
+
+                # Item 23: Reactivate flock if it was marked "Sold out"
+                if old_line.flock and old_line.flock.status == 'Sold out':
+                    old_line.flock.status = 'Active'
+                    old_line.flock.save(update_fields=['status'])
+
+                old_line.delete()
+
+        # Update basic sale fields
         instance.event_date = validated_data.get('event_date', instance.event_date)
         instance.party = validated_data.get('party', instance.party)
         instance.discount_type = validated_data.get('discount_type', instance.discount_type)
         instance.discount_value = validated_data.get('discount_value', instance.discount_value)
-        instance.amount_paid = validated_data.get('amount_paid', instance.amount_paid)
         instance.notes = validated_data.get('notes', instance.notes)
-        
-        # Recalculate totals
-        lines_data = validated_data.pop('lines', None)
+
+        total_cogs = Decimal('0')
+
         if lines_data:
-            subtotal = 0
+            subtotal = Decimal('0')
             for line in lines_data:
                 if 'total' not in line or line['total'] is None:
                     line['total'] = line['quantity'] * line['unit_price']
                 subtotal += line['total']
-            
+
             discount_type = instance.discount_type
             discount_value = instance.discount_value
             if discount_type == 'PERCENT':
                 discount_amount = subtotal * (discount_value / 100)
             else:
                 discount_amount = discount_value
-                
-            final_total = max(0, subtotal - discount_amount)
-            instance.total_amount = final_total
-            instance.outstanding_balance = final_total - instance.amount_paid
-        
-        instance.save()
 
-        # 3. Create new lines and stock movements
-        if lines_data:
+            final_total = max(Decimal('0'), subtotal - discount_amount)
+            instance.total_amount = final_total
+
             for line in lines_data:
-                sale_line = SaleLine.objects.create(sale=instance, **line)
-                
                 base_quantity = line['quantity']
                 line_unit = line.get('unit', '')
                 line_item = line.get('item')
-                
+
                 if line_unit and line_item:
                     try:
                         unit_obj = Unit.objects.filter(name__iexact=line_unit).first()
                         if unit_obj:
                             conversion = UnitConversion.objects.get(item=line_item, unit=unit_obj)
                             base_quantity = line['quantity'] * conversion.factor
-                    except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
+                    except (UnitConversion.DoesNotExist):
                         pass
-                
-                if line_item:
+
+                unit_cost_at_sale = line_item.current_average_cost if line_item else Decimal('0')
+                line_total_cost = base_quantity * unit_cost_at_sale
+                total_cogs += line_total_cost
+
+                SaleLine.objects.create(
+                    sale=instance,
+                    unit_cost_at_sale=unit_cost_at_sale,
+                    total_cost=line_total_cost,
+                    quantity_in_base_units=base_quantity,
+                    **line
+                )
+
+                if line_item and line_item.is_stock_tracked:
+                    line_item.remove_stock_value(base_quantity)
+
                     StockMovement.objects.create(
                         farm_id=instance.farm_id,
                         item=line_item,
                         direction='OUT',
                         quantity=base_quantity,
+                        unit_cost=unit_cost_at_sale,
+                        total_value=line_total_cost,
                         source_type='SALE',
                         source_id=instance.id,
                         event_date=instance.event_date,
-                        created_by=instance.created_by,
+                        created_by=request.user if request else instance.created_by,
                         notes=f"Updated sale #{instance.id}"
                     )
-                
-                # Handle flock logic for selling birds
-                flock_id = line.get('flock')
-                if flock_id:
-                    try:
-                        flock = Flock.objects.get(id=flock_id)
-                        if flock.current_count == 0:
-                            flock.status = 'Sold out'
-                            flock.save()
-                    except Flock.DoesNotExist:
-                        pass
+
+                # Item 24: flock is already a Flock object
+                flock = line.get('flock')
+                if flock and isinstance(flock, Flock):
+                    if flock.current_count == 0:
+                        flock.status = 'Sold out'
+                        flock.save(update_fields=['status'])
+
+        instance.total_cost_of_goods = total_cogs
+        instance.gross_profit = instance.total_amount - total_cogs
+        # Item 22: Recalculate amount_paid from Payment rows
+        instance.amount_paid = _paid_from_payments(instance.farm_id, 'SALE', instance.id)
+        instance.outstanding_balance = instance.total_amount - instance.amount_paid
+        instance.save()
+
+        if request and request.user:
+            AuditEvent.objects.create(
+                actor=request.user,
+                farm=instance.farm,
+                action="sale_updated",
+                details={"sale_id": instance.id, "new_total": str(instance.total_amount)}
+            )
 
         return instance
 
@@ -336,11 +607,11 @@ class ExpenseSerializer(serializers.ModelSerializer):
     payments = serializers.SerializerMethodField()
     payment_method = serializers.CharField(required=False, default='CASH', write_only=True)
     reference = serializers.CharField(required=False, default='', write_only=True)
-    
+
     class Meta:
         model = Expense
         fields = [
-            'id', 'farm', 'party', 'category', 'amount', 'event_date', 'classification', 
+            'id', 'farm', 'party', 'category', 'amount', 'event_date', 'classification',
             'amount_paid', 'outstanding_balance', 'payment_method', 'reference',
             'notes', 'payments', 'entry_timestamp', 'created_by'
         ]
@@ -348,14 +619,33 @@ class ExpenseSerializer(serializers.ModelSerializer):
         extra_kwargs = {'classification': {'read_only': True, 'default': 'LIVE'}}
 
     def get_payments(self, obj):
-        payments = Payment.objects.filter(transaction_type='EXPENSE', transaction_id=obj.id)
+        payments = Payment.objects.filter(
+            farm_id=obj.farm_id, transaction_type='EXPENSE', transaction_id=obj.id)
         return PaymentSerializer(payments, many=True).data
 
+    def validate_amount(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Amount must be greater than zero.")
+        return value
+
+    def validate(self, attrs):
+        farm_pk = _farm_pk(self)
+        _require_same_farm(attrs.get('party'), farm_pk, 'party', 'party')
+        amount = attrs.get('amount', getattr(self.instance, 'amount', None))
+        amount_paid = attrs.get('amount_paid', getattr(self.instance, 'amount_paid', 0)) or 0
+        if amount is not None:
+            _check_paid_within_total(amount_paid, amount)
+        return attrs
+
+    @transaction.atomic
     def create(self, validated_data):
-        amount_paid = validated_data.get('amount_paid', 0)
+        from core.models import AuditEvent
+
+        request = self.context.get('request')
+        amount_paid = validated_data.get('amount_paid', 0) or 0
         payment_method = validated_data.pop('payment_method', 'CASH')
         reference = validated_data.pop('reference', '')
-        
+
         expense = Expense.objects.create(**validated_data)
         expense.amount_paid = amount_paid
         expense.outstanding_balance = expense.amount - amount_paid
@@ -370,8 +660,16 @@ class ExpenseSerializer(serializers.ModelSerializer):
                 payment_method=payment_method,
                 reference=reference,
                 event_date=expense.event_date,
-                created_by=expense.created_by,
+                created_by=request.user if request else expense.created_by,
                 notes='Initial payment at expense creation'
+            )
+
+        if request and request.user:
+            AuditEvent.objects.create(
+                actor=request.user,
+                farm=expense.farm,
+                action="expense_created",
+                details={"expense_id": expense.id, "amount": str(expense.amount)}
             )
 
         return expense
@@ -381,42 +679,66 @@ class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Payment
         fields = [
-            'id', 'transaction_type', 'transaction_id', 'amount', 
-            'payment_method', 'reference', 'notes', 'event_date', 
+            'id', 'transaction_type', 'transaction_id', 'amount',
+            'payment_method', 'reference', 'notes', 'event_date',
             'entry_timestamp', 'created_by'
         ]
         read_only_fields = ['entry_timestamp', 'created_by']
 
-    def create(self, validated_data):
-        payment = Payment.objects.create(**validated_data)
-        
-        t_type = validated_data.get('transaction_type')
-        t_id = validated_data.get('transaction_id')
-        amount = validated_data.get('amount')
+    def validate_amount(self, value):
+        if value <= 0:
+            raise serializers.ValidationError("Payment amount must be greater than zero.")
+        return value
 
-        if t_type == 'SALE':
-            try:
-                sale = Sale.objects.get(id=t_id)
-                sale.amount_paid += amount
-                sale.outstanding_balance = sale.total_amount - sale.amount_paid
-                sale.save()
-            except Sale.DoesNotExist:
-                pass
-        elif t_type == 'PURCHASE':
-            try:
-                purchase = Purchase.objects.get(id=t_id)
-                purchase.amount_paid += amount
-                purchase.outstanding_balance = purchase.total_amount - purchase.amount_paid
-                purchase.save()
-            except Purchase.DoesNotExist:
-                pass
-        elif t_type == 'EXPENSE':
-            try:
-                expense = Expense.objects.get(id=t_id)
-                expense.amount_paid += amount
-                expense.outstanding_balance = expense.amount - expense.amount_paid
-                expense.save()
-            except Expense.DoesNotExist:
-                pass
-                
+    def _load_and_check(self, farm_pk, t_type, t_id, amount, lock=False):
+        if t_type not in PAYABLE:
+            raise serializers.ValidationError({'transaction_type': 'Unsupported transaction type.'})
+        model, total_field = PAYABLE[t_type]
+        qs = model.objects.filter(pk=t_id, farm_id=farm_pk)
+        if lock:
+            qs = qs.select_for_update()
+        obj = qs.first()
+        if obj is None:
+            raise serializers.ValidationError({'transaction_id': 'No such record on this farm.'})
+
+        total = getattr(obj, total_field)
+        already = _paid_from_payments(farm_pk, t_type, t_id)
+        remaining = total - already
+        if amount > remaining:
+            raise serializers.ValidationError(
+                {'amount': f'Payment of {amount} exceeds the outstanding balance of {remaining}.'})
+        return obj, total, already
+
+    def validate(self, attrs):
+        self._load_and_check(
+            _farm_pk(self), attrs['transaction_type'], attrs['transaction_id'], attrs['amount'])
+        return attrs
+
+    @transaction.atomic
+    def create(self, validated_data):
+        from core.models import AuditEvent
+
+        request = self.context.get('request')
+        farm_pk = _farm_pk(self)
+        t_type = validated_data['transaction_type']
+        t_id = validated_data['transaction_id']
+        amount = validated_data['amount']
+
+        obj, total, already = self._load_and_check(farm_pk, t_type, t_id, amount, lock=True)
+
+        payment = Payment.objects.create(**validated_data)
+
+        paid = already + amount
+        obj.amount_paid = paid
+        obj.outstanding_balance = total - paid
+        obj.save(update_fields=['amount_paid', 'outstanding_balance'])
+
+        if request and request.user:
+            AuditEvent.objects.create(
+                actor=request.user,
+                farm_id=farm_pk,
+                action="payment_created",
+                details={"payment_id": payment.id, "amount": str(amount), "transaction_type": t_type, "transaction_id": t_id}
+            )
+
         return payment

@@ -1,0 +1,161 @@
+﻿from rest_framework import generics, permissions, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.utils import timezone
+from .models import Unit, Item, UnitConversion, Party, StockMovement
+from .serializers import UnitSerializer, ItemSerializer, UnitConversionSerializer, PartySerializer, StockMovementSerializer
+from core.permissions import IsFarmMember
+
+# --- UNITS (Global) ---
+class UnitListCreateView(generics.ListCreateAPIView):
+    serializer_class = UnitSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    queryset = Unit.objects.all() 
+
+# --- ITEMS LIST & CREATE (Farm-Scoped) ---
+class ItemListCreateView(generics.ListCreateAPIView):
+    serializer_class = ItemSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Item.objects.filter(farm_id=self.kwargs['farm_pk'], is_active=True)
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'])
+
+# --- ITEM DETAIL: UPDATE & ARCHIVE (Farm-Scoped) ---
+class ItemRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = ItemSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Item.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_destroy(self, instance):
+        instance.is_active = False
+        instance.save()
+
+# --- UNIT CONVERSIONS (Item-Scoped) ---
+class UnitConversionListCreateView(generics.ListCreateAPIView):
+    serializer_class = UnitConversionSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return UnitConversion.objects.filter(
+            item__farm_id=self.kwargs['farm_pk'], 
+            item_id=self.kwargs['item_pk']
+        )
+
+    def perform_create(self, serializer):
+        serializer.save(item_id=self.kwargs['item_pk'])
+
+# --- UNIT CONVERSION DETAIL (Edit/Delete a single conversion) ---
+class UnitConversionRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = UnitConversionSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return UnitConversion.objects.filter(
+            item__farm_id=self.kwargs['farm_pk'],
+            item_id=self.kwargs['item_pk']
+        )
+
+    def perform_destroy(self, instance):
+        instance.delete()
+
+# --- PARTIES (Farm-Scoped) ---
+class PartyListCreateView(generics.ListCreateAPIView):
+    serializer_class = PartySerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Party.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'])
+
+# --- STOCK MOVEMENTS (Item-Scoped) ---
+class StockMovementListView(generics.ListAPIView):
+    serializer_class = StockMovementSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return StockMovement.objects.filter(
+            farm_id=self.kwargs['farm_pk'], 
+            item_id=self.kwargs['item_pk']
+        ).order_by('-event_date', '-entry_timestamp')
+
+# --- STOCK ADJUSTMENT (Loss, Theft, Discrepancy) ---
+class StockAdjustmentView(APIView):
+    """
+    Records a direct stock adjustment (Loss, Theft, Discrepancy) without editing the original transaction.
+    The frontend is responsible for creating the Adjustment history log entry.
+    """
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def post(self, request, farm_pk):
+        item_id = request.data.get('item_id')
+        quantity = request.data.get('quantity')
+        unit_name = request.data.get('unit')
+        reason = request.data.get('reason', 'OTHER').upper()
+        notes = request.data.get('notes', '')
+        event_date = request.data.get('event_date', timezone.now().date())
+        direction = request.data.get('direction', 'OUT')
+
+        # 1. Validate Reason
+        valid_reasons = ['LOSS', 'THEFT', 'DISCREPANCY', 'DAMAGE', 'OTHER', 'MISTAKE']
+        if reason not in valid_reasons:
+            return Response({"reason": [f"Invalid reason."]}, status=400)
+
+        # 2. Validate Item
+        if not item_id:
+            return Response({"item_id": ["Item is required."]}, status=400)
+        
+        try:
+            item = Item.objects.get(id=item_id, farm_id=farm_pk)
+        except Item.DoesNotExist:
+            return Response({"item_id": ["Item not found."]}, status=404)
+
+        # 3. Validate Quantity
+        try:
+            quantity = float(quantity)
+            if quantity <= 0:
+                raise ValueError
+        except (TypeError, ValueError):
+            return Response({"quantity": ["Quantity must be a positive number."]}, status=400)
+
+        # 4. Convert Unit to Base Unit
+        base_quantity = quantity
+        if unit_name:
+            try:
+                unit_obj = Unit.objects.filter(name__iexact=unit_name).first()
+                if unit_obj:
+                    if unit_obj.id != item.base_unit_id:
+                        conversion = UnitConversion.objects.get(item=item, unit=unit_obj)
+                        base_quantity = quantity * conversion.factor
+            except UnitConversion.DoesNotExist:
+                return Response({"unit": [f"No conversion found."]}, status=400)
+            except Exception:
+                pass 
+
+        # 5. Determine Source Type
+        source_type = reason if reason in ['LOSS', 'THEFT', 'DISCREPANCY', 'DAMAGE'] else 'ADJUSTMENT'
+
+        # 6. Create Stock Movement
+        StockMovement.objects.create(
+            farm_id=farm_pk,
+            item=item,
+            direction=direction,
+            quantity=base_quantity,
+            source_type=source_type,
+            source_id=None,
+            event_date=event_date,
+            created_by=request.user,
+            notes=f"{reason}: {notes}"
+        )
+
+        return Response({
+            "status": "ok", 
+            "message": f"Stock adjusted by {base_quantity} {item.base_unit.name}.",
+            "direction": direction
+        }, status=201)

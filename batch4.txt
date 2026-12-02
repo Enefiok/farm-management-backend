@@ -1,0 +1,1440 @@
+﻿from rest_framework import status, permissions
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.contrib.auth import authenticate, login, logout
+from django.db import transaction
+from django.utils import timezone
+from django.contrib.auth.tokens import default_token_generator
+from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
+from django.utils.encoding import force_bytes, force_str
+from .serializers import (
+    RegisterSerializer, InviteUserSerializer, AcceptInvitationSerializer,
+    PasswordResetRequestSerializer, PasswordResetConfirmSerializer
+)
+from .models import Account, Membership, Invitation
+from apps.farms.models import Farm, FarmMembership
+from core.permissions import IsOwnerOrAdmin, IsFarmMember
+from core.models import AuditEvent
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+# --- AUTH VIEWS ---
+
+class RegisterView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        serializer = RegisterSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            with transaction.atomic():
+                user = serializer.save()
+                account = Account.objects.create(name=f"{user.full_name}'s Account")
+                Membership.objects.create(
+                    user=user,
+                    account=account,
+                    role=Membership.RoleChoices.OWNER
+                )
+                login(request, user)
+
+                return Response({
+                    "user": {"email": user.email, "full_name": user.full_name},
+                    "message": "Registration successful."
+                }, status=status.HTTP_201_CREATED)
+                
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+class LoginView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        email = request.data.get('email', '').lower().strip()
+        password = request.data.get('password')
+
+        if not email or not password:
+            return Response({"error": "Please provide both email and password."}, status=status.HTTP_400_BAD_REQUEST)
+
+        user = authenticate(request, username=email, password=password)
+
+        if user is not None:
+            login(request, user)
+            return Response({
+                "user": {"email": user.email, "full_name": user.full_name},
+                "message": "Login successful."
+            })
+        else:
+            return Response({"error": "Invalid email or password."}, status=status.HTTP_401_UNAUTHORIZED)
+
+class LogoutView(APIView):
+    # FIX: Added IsAuthenticated to ensure only logged-in users can log out
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        logout(request)
+        return Response({"message": "Logged out successfully."}, status=status.HTTP_200_OK)
+
+class MeView(APIView):
+    # FIX: Added IsAuthenticated to protect user profile data
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        user = request.user
+        membership = Membership.objects.filter(user=user).first()
+        
+        return Response({
+            "email": user.email,
+            "full_name": user.full_name,
+            "account_id": membership.account.id if membership else None,
+            "role": membership.role if membership else None
+        })
+
+# --- PASSWORD RESET VIEWS ---
+
+class PasswordResetRequestView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        serializer = PasswordResetRequestSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        email = serializer.validated_data['email'].lower().strip()
+
+        try:
+            user = User.objects.get(email=email)
+            token = default_token_generator.make_token(user)
+            uid = urlsafe_base64_encode(force_bytes(user.pk))
+            
+            # SECURITY: In production, you would send an email here.
+            # For local development/testing, we return the token in the response.
+            return Response({
+                "message": "If an account exists with this email, a reset link has been sent.",
+                "uid": uid, 
+                "token": token 
+            }, status=status.HTTP_200_OK)
+        except User.DoesNotExist:
+            # Security rule: Never reveal if an email exists or not
+            return Response({"message": "If an account exists with this email, a reset link has been sent."}, status=status.HTTP_200_OK)
+
+class PasswordResetConfirmView(APIView):
+    permission_classes = [permissions.AllowAny]
+
+    def post(self, request):
+        serializer = PasswordResetConfirmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        try:
+            uid = force_str(urlsafe_base64_decode(serializer.validated_data['uid']))
+            user = User.objects.get(pk=uid)
+        except (TypeError, ValueError, OverflowError, User.DoesNotExist):
+            user = None
+
+        if user is not None and default_token_generator.check_token(user, serializer.validated_data['token']):
+            user.set_password(serializer.validated_data['new_password'])
+            user.save()
+            return Response({"message": "Password has been reset successfully."})
+        else:
+            return Response({"error": "Invalid token or user ID."}, status=status.HTTP_400_BAD_REQUEST)
+
+# --- INVITATION & USER MANAGEMENT VIEWS ---
+
+class InviteUserView(APIView):
+    permission_classes = [permissions.IsAuthenticated, IsOwnerOrAdmin]
+
+    def post(self, request):
+        serializer = InviteUserSerializer(data=request.data, context={'request': request})
+        serializer.is_valid(raise_exception=True)
+
+        email = serializer.validated_data['email'].lower().strip()
+        farm_id = serializer.validated_data['farm_id']
+        role = serializer.validated_data['role']
+
+        farm = Farm.objects.get(id=farm_id)
+
+        if FarmMembership.objects.filter(farm=farm, user__email=email).exists():
+            return Response({"error": "User is already a member of this farm."}, status=status.HTTP_400_BAD_REQUEST)
+
+        if Invitation.objects.filter(farm=farm, email=email, status=Invitation.StatusChoices.PENDING).exists():
+            return Response({"error": "An active invitation already exists for this email."}, status=status.HTTP_400_BAD_REQUEST)
+
+        invitation = Invitation.objects.create(
+            email=email,
+            farm=farm,
+            role=role,
+            created_by=request.user
+        )
+
+        AuditEvent.objects.create(
+            actor=request.user,
+            farm=farm,
+            action="user_invited",
+            details={"email": email, "role": role, "invitation_id": invitation.id}
+        )
+
+        return Response({
+            "message": "Invitation sent successfully.",
+            "token": invitation.token 
+        }, status=status.HTTP_201_CREATED)
+
+class AcceptInvitationView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def post(self, request):
+        serializer = AcceptInvitationSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        token = serializer.validated_data['token']
+
+        try:
+            invitation = Invitation.objects.get(token=token, status=Invitation.StatusChoices.PENDING)
+        except Invitation.DoesNotExist:
+            return Response({"error": "Invalid or expired invitation."}, status=status.HTTP_400_BAD_REQUEST)
+
+        if invitation.expires_at < timezone.now():
+            invitation.status = Invitation.StatusChoices.EXPIRED
+            invitation.save()
+            return Response({"error": "This invitation has expired."}, status=status.HTTP_400_BAD_REQUEST)
+
+        if invitation.email.lower() != request.user.email.lower():
+            return Response({"error": "This invitation is for a different email address."}, status=status.HTTP_403_FORBIDDEN)
+
+        FarmMembership.objects.create(
+            user=request.user,
+            farm=invitation.farm,
+            role=invitation.role
+        )
+
+        invitation.status = Invitation.StatusChoices.ACCEPTED
+        invitation.save()
+
+        AuditEvent.objects.create(
+            actor=request.user,
+            farm=invitation.farm,
+            action="invitation_accepted",
+            details={"role": invitation.role}
+        )
+
+        return Response({"message": "Successfully joined the farm!"})
+
+class FarmMembersView(APIView):
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        memberships = FarmMembership.objects.filter(farm_id=farm_pk).select_related('user')
+        data = [
+            {
+                "id": m.id,
+                "user_email": m.user.email,
+                "full_name": m.user.full_name,
+                "role": m.role,
+                "joined_at": m.joined_at
+            }
+            for m in memberships
+        ]
+        return Response(data)
+from rest_framework import serializers
+from django.contrib.auth import get_user_model
+from django.contrib.auth.password_validation import validate_password
+from .models import Account, Membership, Invitation
+from apps.farms.models import Farm, FarmMembership
+
+User = get_user_model()
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True, required=True, validators=[validate_password])
+    password2 = serializers.CharField(write_only=True, required=True)
+
+    class Meta:
+        model = User
+        fields = ('email', 'full_name', 'password', 'password2')
+
+    def validate(self, attrs):
+        if attrs['password'] != attrs.pop('password2'):
+            raise serializers.ValidationError({"password": "Password fields didn't match."})
+        
+        attrs['email'] = attrs['email'].lower().strip()
+        
+        if User.objects.filter(email=attrs['email']).exists():
+            raise serializers.ValidationError({"email": "A user with this email already exists."})
+            
+        return attrs
+
+    def create(self, validated_data):
+        user = User.objects.create_user(
+            email=validated_data['email'],
+            full_name=validated_data['full_name'],
+            password=validated_data['password']
+        )
+        return user
+
+class InviteUserSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    farm_id = serializers.IntegerField()
+    role = serializers.ChoiceField(choices=Membership.RoleChoices.choices)
+
+    def validate_farm_id(self, value):
+        if not Farm.objects.filter(id=value).exists():
+            raise serializers.ValidationError("Farm not found.")
+        return value
+
+    def validate_role(self, value):
+        user = self.context['request'].user
+        inviter_membership = Membership.objects.filter(user=user, farm_id=self.initial_data.get('farm_id')).first()
+        
+        if inviter_membership and inviter_membership.role == Membership.RoleChoices.STAFF:
+            raise serializers.ValidationError("Staff members cannot invite users.")
+            
+        if value in [Membership.RoleChoices.OWNER, Membership.RoleChoices.ADMINISTRATOR]:
+            if not inviter_membership or inviter_membership.role != Membership.RoleChoices.OWNER:
+                raise serializers.ValidationError("Only Owners can assign Owner or Administrator roles.")
+        return value
+
+class AcceptInvitationSerializer(serializers.Serializer):
+    token = serializers.CharField()
+
+class PasswordResetRequestSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+
+class PasswordResetConfirmSerializer(serializers.Serializer):
+    uid = serializers.CharField()
+    token = serializers.CharField()
+    new_password = serializers.CharField(write_only=True, required=True, validators=[validate_password])
+from rest_framework import serializers
+from .models import Purchase, PurchaseLine, Sale, SaleLine, Expense, Payment
+
+class PurchaseLineSerializer(serializers.ModelSerializer):
+    # NEW: Read-only financial fields
+    quantity_in_base_units = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    cost_per_base_unit = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+
+    class Meta:
+        model = PurchaseLine
+        fields = ['item', 'quantity', 'unit', 'unit_price', 'total', 'quantity_in_base_units', 'cost_per_base_unit'] 
+
+class PurchaseSerializer(serializers.ModelSerializer):
+    lines = PurchaseLineSerializer(many=True)
+    payments = serializers.SerializerMethodField()
+    payment_method = serializers.CharField(required=False, default='CASH', write_only=True)
+    reference = serializers.CharField(required=False, default='', write_only=True)
+    
+    # NEW: Read-only financial field
+    total_cost_value = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+
+    class Meta:
+        model = Purchase
+        fields = [
+            'id', 'farm', 'party', 'event_date', 'classification', 
+            'total_amount', 'amount_paid', 'outstanding_balance',
+            'receipt_status', 'payment_method', 'reference',
+            'notes', 'lines', 'payments', 'entry_timestamp', 'created_by', 'total_cost_value'
+        ]
+        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'total_amount', 'outstanding_balance', 'total_cost_value']
+        extra_kwargs = {'classification': {'read_only': True, 'default': 'LIVE'}}
+
+    def get_payments(self, obj):
+        payments = Payment.objects.filter(transaction_type='PURCHASE', transaction_id=obj.id)
+        return PaymentSerializer(payments, many=True).data
+
+    def create(self, validated_data):
+        lines_data = validated_data.pop('lines', [])
+        amount_paid = validated_data.get('amount_paid', 0)
+        payment_method = validated_data.pop('payment_method', 'CASH') 
+        reference = validated_data.pop('reference', '')
+        
+        purchase = Purchase.objects.create(**validated_data)
+        
+        total_sum = 0
+        total_cost_value = 0
+        
+        for line in lines_data:
+            if 'total' not in line or line['total'] is None:
+                line['total'] = line['quantity'] * line['unit_price']
+            
+            # Calculate base quantity and cost per base unit for valuation
+            from apps.catalog.models import Unit, UnitConversion
+            base_quantity = line['quantity']
+            if line.get('unit'):
+                try:
+                    unit_obj = Unit.objects.filter(name__iexact=line['unit']).first()
+                    if unit_obj:
+                        conversion = UnitConversion.objects.get(item=line['item'], unit=unit_obj)
+                        base_quantity = line['quantity'] * conversion.factor
+                except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
+                    pass
+            
+            cost_per_base = line['total'] / base_quantity if base_quantity > 0 else 0
+            
+            # Save line with financial data
+            PurchaseLine.objects.create(
+                purchase=purchase, 
+                quantity_in_base_units=base_quantity,
+                cost_per_base_unit=cost_per_base,
+                **line
+            )
+            
+            total_sum += line['total']
+            total_cost_value += line['total'] # For purchases, total cost value is the purchase price
+            
+            # Update Weighted Average Cost for the item
+            if purchase.receipt_status == 'RECEIVED' and line['item'].is_stock_tracked:
+                line['item'].update_average_cost(base_quantity, line['total'])
+            
+        purchase.total_amount = total_sum
+        purchase.total_cost_value = total_cost_value
+        purchase.amount_paid = amount_paid
+        purchase.outstanding_balance = total_sum - amount_paid
+        purchase.save()
+
+        if amount_paid > 0:
+            Payment.objects.create(
+                farm_id=purchase.farm_id,
+                transaction_type='PURCHASE',
+                transaction_id=purchase.id,
+                amount=amount_paid,
+                payment_method=payment_method, 
+                reference=reference,
+                event_date=purchase.event_date,
+                created_by=purchase.created_by,
+                notes='Initial payment at purchase creation'
+            )
+
+        if purchase.receipt_status == 'RECEIVED':
+            from apps.catalog.models import StockMovement
+            for line in purchase.lines.all():
+                StockMovement.objects.create(
+                    farm_id=purchase.farm_id,
+                    item=line.item,
+                    direction='IN',
+                    quantity=line.quantity_in_base_units,
+                    unit_cost=line.cost_per_base_unit,
+                    total_value=line.total,
+                    source_type='PURCHASE',
+                    source_id=purchase.id,
+                    event_date=purchase.event_date,
+                    created_by=purchase.created_by,
+                    notes=f"Received from purchase #{purchase.id}"
+                )
+        return purchase
+
+    def update(self, instance, validated_data):
+        from apps.catalog.models import StockMovement, Unit, UnitConversion
+
+        # 1. Reverse old stock movements and lines
+        old_lines = list(instance.lines.all())
+        for old_line in old_lines:
+            StockMovement.objects.create(
+                farm_id=instance.farm_id,
+                item=old_line.item,
+                direction='OUT',
+                quantity=old_line.quantity_in_base_units,
+                unit_cost=old_line.cost_per_base_unit,
+                total_value=old_line.total,
+                source_type='PURCHASE',
+                source_id=instance.id,
+                event_date=instance.event_date,
+                created_by=instance.created_by,
+                notes=f"Reversed from purchase #{instance.id} adjustment"
+            )
+            old_line.delete()
+
+        # 2. Update basic purchase fields
+        instance.event_date = validated_data.get('event_date', instance.event_date)
+        instance.party = validated_data.get('party', instance.party)
+        instance.amount_paid = validated_data.get('amount_paid', instance.amount_paid)
+        instance.notes = validated_data.get('notes', instance.notes)
+        instance.receipt_status = validated_data.get('receipt_status', instance.receipt_status)
+        
+        # 3. Recalculate totals and create new lines/stock movements
+        lines_data = validated_data.pop('lines', None)
+        total_sum = 0
+        total_cost_value = 0
+        
+        if lines_data:
+            for line in lines_data:
+                if 'total' not in line or line['total'] is None:
+                    line['total'] = line['quantity'] * line['unit_price']
+                
+                from apps.catalog.models import Unit, UnitConversion
+                base_quantity = line['quantity']
+                if line.get('unit'):
+                    try:
+                        unit_obj = Unit.objects.filter(name__iexact=line['unit']).first()
+                        if unit_obj:
+                            conversion = UnitConversion.objects.get(item=line['item'], unit=unit_obj)
+                            base_quantity = line['quantity'] * conversion.factor
+                    except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
+                        pass
+                
+                cost_per_base = line['total'] / base_quantity if base_quantity > 0 else 0
+                
+                PurchaseLine.objects.create(
+                    purchase=instance,
+                    quantity_in_base_units=base_quantity,
+                    cost_per_base_unit=cost_per_base,
+                    **line
+                )
+                
+                total_sum += line['total']
+                total_cost_value += line['total']
+                
+                if instance.receipt_status == 'RECEIVED' and line['item'].is_stock_tracked:
+                    line['item'].update_average_cost(base_quantity, line['total'])
+                
+                StockMovement.objects.create(
+                    farm_id=instance.farm_id,
+                    item=line['item'],
+                    direction='IN',
+                    quantity=base_quantity,
+                    unit_cost=cost_per_base,
+                    total_value=line['total'],
+                    source_type='PURCHASE',
+                    source_id=instance.id,
+                    event_date=instance.event_date,
+                    created_by=instance.created_by,
+                    notes=f"Updated purchase #{instance.id}"
+                )
+
+        instance.total_amount = total_sum
+        instance.total_cost_value = total_cost_value
+        instance.outstanding_balance = total_sum - instance.amount_paid
+        instance.save()
+
+        return instance
+
+
+class SaleLineSerializer(serializers.ModelSerializer):
+    # NEW: Read-only financial fields
+    unit_cost_at_sale = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    total_cost = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    quantity_in_base_units = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+
+    class Meta:
+        model = SaleLine
+        fields = ['item', 'quantity', 'unit', 'unit_price', 'total', 'flock', 'unit_cost_at_sale', 'total_cost', 'quantity_in_base_units']
+
+class SaleSerializer(serializers.ModelSerializer):
+    lines = SaleLineSerializer(many=True)
+    payments = serializers.SerializerMethodField()
+    payment_method = serializers.CharField(required=False, default='CASH', write_only=True)
+    reference = serializers.CharField(required=False, default='', write_only=True)
+    party_name = serializers.CharField(source='party.name', read_only=True)
+    
+    # NEW: Read-only financial fields
+    total_cost_of_goods = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    gross_profit = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+
+    class Meta:
+        model = Sale
+        fields = [
+            'id', 'farm', 'party', 'party_name', 'event_date', 'classification', 
+            'discount_type', 'discount_value', 'total_amount', 
+            'amount_paid', 'outstanding_balance', 'payment_method', 'reference',
+            'notes', 'lines', 'payments', 'entry_timestamp', 'created_by',
+            'total_cost_of_goods', 'gross_profit'
+        ]
+        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'total_amount', 'outstanding_balance', 'total_cost_of_goods', 'gross_profit']
+        extra_kwargs = {'classification': {'read_only': True, 'default': 'LIVE'}}
+
+    def get_payments(self, obj):
+        payments = Payment.objects.filter(transaction_type='SALE', transaction_id=obj.id)
+        return PaymentSerializer(payments, many=True).data
+
+    def create(self, validated_data):
+        lines_data = validated_data.pop('lines', [])
+        discount_type = validated_data.get('discount_type', 'FIXED')
+        discount_value = validated_data.get('discount_value', 0)
+        amount_paid = validated_data.get('amount_paid', 0)
+        payment_method = validated_data.pop('payment_method', 'CASH')
+        reference = validated_data.pop('reference', '')
+        
+        subtotal = 0
+        for line in lines_data:
+            if 'total' not in line or line['total'] is None:
+                line['total'] = line['quantity'] * line['unit_price']
+            subtotal += line['total']
+            
+        if discount_type == 'PERCENT':
+            discount_amount = subtotal * (discount_value / 100)
+        else:
+            discount_amount = discount_value
+            
+        final_total = max(0, subtotal - discount_amount)
+        
+        sale = Sale.objects.create(**validated_data)
+        sale.total_amount = final_total
+        sale.amount_paid = amount_paid
+        sale.outstanding_balance = final_total - amount_paid
+        sale.save()
+
+        if amount_paid > 0:
+            Payment.objects.create(
+                farm_id=sale.farm_id,
+                transaction_type='SALE',
+                transaction_id=sale.id,
+                amount=amount_paid,
+                payment_method=payment_method,
+                reference=reference,
+                event_date=sale.event_date,
+                created_by=sale.created_by,
+                notes='Initial payment at sale creation'
+            )
+        
+        total_cogs = 0
+        
+        for line in lines_data:
+            from apps.catalog.models import StockMovement, Unit, UnitConversion
+            
+            base_quantity = line['quantity']
+            line_unit = line.get('unit', '')
+            line_item = line.get('item')
+            
+            if line_unit and line_item:
+                try:
+                    unit_obj = Unit.objects.filter(name__iexact=line_unit).first()
+                    if unit_obj:
+                        conversion = UnitConversion.objects.get(item=line_item, unit=unit_obj)
+                        base_quantity = line['quantity'] * conversion.factor
+                except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
+                    pass
+            
+            # Get current weighted average cost for COGS calculation
+            unit_cost_at_sale = line_item.current_average_cost if line_item else 0
+            line_total_cost = base_quantity * unit_cost_at_sale
+            total_cogs += line_total_cost
+            
+            sale_line = SaleLine.objects.create(
+                sale=sale, 
+                unit_cost_at_sale=unit_cost_at_sale,
+                total_cost=line_total_cost,
+                quantity_in_base_units=base_quantity,
+                **line
+            )
+            
+            if line_item:
+                StockMovement.objects.create(
+                    farm_id=sale.farm_id,
+                    item=line_item,
+                    direction='OUT',
+                    quantity=base_quantity,
+                    unit_cost=unit_cost_at_sale,
+                    total_value=line_total_cost,
+                    source_type='SALE',
+                    source_id=sale.id,
+                    event_date=sale.event_date,
+                    created_by=sale.created_by,
+                    notes=f"Sold in sale #{sale.id}"
+                )
+            
+            flock_id = line.get('flock')
+            if flock_id:
+                from apps.operations.models import Flock
+                try:
+                    flock = Flock.objects.get(id=flock_id)
+                    if flock.current_count == 0:
+                        flock.status = 'Sold out'
+                        flock.save()
+                except Flock.DoesNotExist:
+                    pass
+        
+        # Update sale with financial totals
+        sale.total_cost_of_goods = total_cogs
+        sale.gross_profit = sale.total_amount - total_cogs
+        sale.save()
+            
+        return sale
+
+    def update(self, instance, validated_data):
+        from apps.catalog.models import StockMovement, Unit, UnitConversion
+        from apps.operations.models import Flock
+
+        old_lines = list(instance.lines.all())
+        for old_line in old_lines:
+            StockMovement.objects.create(
+                farm_id=instance.farm_id,
+                item=old_line.item,
+                direction='IN',
+                quantity=old_line.quantity_in_base_units,
+                unit_cost=old_line.unit_cost_at_sale,
+                total_value=old_line.total_cost,
+                source_type='SALE',
+                source_id=instance.id,
+                event_date=instance.event_date,
+                created_by=instance.created_by,
+                notes=f"Reversed from sale #{instance.id} adjustment"
+            )
+            
+            if old_line.flock:
+                try:
+                    flock = Flock.objects.get(id=old_line.flock_id)
+                except Flock.DoesNotExist:
+                    pass
+            
+            old_line.delete()
+
+        instance.event_date = validated_data.get('event_date', instance.event_date)
+        instance.party = validated_data.get('party', instance.party)
+        instance.discount_type = validated_data.get('discount_type', instance.discount_type)
+        instance.discount_value = validated_data.get('discount_value', instance.discount_value)
+        instance.amount_paid = validated_data.get('amount_paid', instance.amount_paid)
+        instance.notes = validated_data.get('notes', instance.notes)
+        
+        lines_data = validated_data.pop('lines', None)
+        total_cogs = 0
+        
+        if lines_data:
+            subtotal = 0
+            for line in lines_data:
+                if 'total' not in line or line['total'] is None:
+                    line['total'] = line['quantity'] * line['unit_price']
+                subtotal += line['total']
+            
+            discount_type = instance.discount_type
+            discount_value = instance.discount_value
+            if discount_type == 'PERCENT':
+                discount_amount = subtotal * (discount_value / 100)
+            else:
+                discount_amount = discount_value
+                
+            final_total = max(0, subtotal - discount_amount)
+            instance.total_amount = final_total
+            instance.outstanding_balance = final_total - instance.amount_paid
+        
+        instance.save()
+
+        if lines_data:
+            for line in lines_data:
+                base_quantity = line['quantity']
+                line_unit = line.get('unit', '')
+                line_item = line.get('item')
+                
+                if line_unit and line_item:
+                    try:
+                        unit_obj = Unit.objects.filter(name__iexact=line_unit).first()
+                        if unit_obj:
+                            conversion = UnitConversion.objects.get(item=line_item, unit=unit_obj)
+                            base_quantity = line['quantity'] * conversion.factor
+                    except (Unit.DoesNotExist, UnitConversion.DoesNotExist):
+                        pass
+                
+                unit_cost_at_sale = line_item.current_average_cost if line_item else 0
+                line_total_cost = base_quantity * unit_cost_at_sale
+                total_cogs += line_total_cost
+                
+                SaleLine.objects.create(
+                    sale=instance,
+                    unit_cost_at_sale=unit_cost_at_sale,
+                    total_cost=line_total_cost,
+                    quantity_in_base_units=base_quantity,
+                    **line
+                )
+                
+                if line_item:
+                    StockMovement.objects.create(
+                        farm_id=instance.farm_id,
+                        item=line_item,
+                        direction='OUT',
+                        quantity=base_quantity,
+                        unit_cost=unit_cost_at_sale,
+                        total_value=line_total_cost,
+                        source_type='SALE',
+                        source_id=instance.id,
+                        event_date=instance.event_date,
+                        created_by=instance.created_by,
+                        notes=f"Updated sale #{instance.id}"
+                    )
+                
+                flock_id = line.get('flock')
+                if flock_id:
+                    try:
+                        flock = Flock.objects.get(id=flock_id)
+                        if flock.current_count == 0:
+                            flock.status = 'Sold out'
+                            flock.save()
+                    except Flock.DoesNotExist:
+                        pass
+
+        instance.total_cost_of_goods = total_cogs
+        instance.gross_profit = instance.total_amount - total_cogs
+        instance.save()
+
+        return instance
+
+
+class ExpenseSerializer(serializers.ModelSerializer):
+    category = serializers.CharField(required=False, allow_blank=True, allow_null=True)
+    payments = serializers.SerializerMethodField()
+    payment_method = serializers.CharField(required=False, default='CASH', write_only=True)
+    reference = serializers.CharField(required=False, default='', write_only=True)
+    
+    class Meta:
+        model = Expense
+        fields = [
+            'id', 'farm', 'party', 'category', 'amount', 'event_date', 'classification', 
+            'amount_paid', 'outstanding_balance', 'payment_method', 'reference',
+            'notes', 'payments', 'entry_timestamp', 'created_by'
+        ]
+        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by', 'outstanding_balance']
+        extra_kwargs = {'classification': {'read_only': True, 'default': 'LIVE'}}
+
+    def get_payments(self, obj):
+        payments = Payment.objects.filter(transaction_type='EXPENSE', transaction_id=obj.id)
+        return PaymentSerializer(payments, many=True).data
+
+    def create(self, validated_data):
+        amount_paid = validated_data.get('amount_paid', 0)
+        payment_method = validated_data.pop('payment_method', 'CASH')
+        reference = validated_data.pop('reference', '')
+        
+        expense = Expense.objects.create(**validated_data)
+        expense.amount_paid = amount_paid
+        expense.outstanding_balance = expense.amount - amount_paid
+        expense.save()
+
+        if amount_paid > 0:
+            Payment.objects.create(
+                farm_id=expense.farm_id,
+                transaction_type='EXPENSE',
+                transaction_id=expense.id,
+                amount=amount_paid,
+                payment_method=payment_method,
+                reference=reference,
+                event_date=expense.event_date,
+                created_by=expense.created_by,
+                notes='Initial payment at expense creation'
+            )
+
+        return expense
+
+
+class PaymentSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Payment
+        fields = [
+            'id', 'transaction_type', 'transaction_id', 'amount', 
+            'payment_method', 'reference', 'notes', 'event_date', 
+            'entry_timestamp', 'created_by'
+        ]
+        read_only_fields = ['entry_timestamp', 'created_by']
+
+    def create(self, validated_data):
+        payment = Payment.objects.create(**validated_data)
+        
+        t_type = validated_data.get('transaction_type')
+        t_id = validated_data.get('transaction_id')
+        amount = validated_data.get('amount')
+
+        if t_type == 'SALE':
+            try:
+                sale = Sale.objects.get(id=t_id)
+                sale.amount_paid += amount
+                sale.outstanding_balance = sale.total_amount - sale.amount_paid
+                sale.save()
+            except Sale.DoesNotExist:
+                pass
+        elif t_type == 'PURCHASE':
+            try:
+                purchase = Purchase.objects.get(id=t_id)
+                purchase.amount_paid += amount
+                purchase.outstanding_balance = purchase.total_amount - purchase.amount_paid
+                purchase.save()
+            except Purchase.DoesNotExist:
+                pass
+        elif t_type == 'EXPENSE':
+            try:
+                expense = Expense.objects.get(id=t_id)
+                expense.amount_paid += amount
+                expense.outstanding_balance = expense.amount - expense.amount_paid
+                expense.save()
+            except Expense.DoesNotExist:
+                pass
+                
+        return payment
+from rest_framework import serializers
+from .models import Flock, ProductionRecord, FarmActivity
+
+
+class FlockSerializer(serializers.ModelSerializer):
+    current_count = serializers.IntegerField(read_only=True)
+    mortality_rate = serializers.FloatField(read_only=True)
+    created_by_name = serializers.CharField(source='created_by.full_name', read_only=True, default='')
+
+    class Meta:
+        model = Flock
+        fields = [
+            'id', 'identifier', 'breed', 'arrival_date', 'age_at_arrival',
+            'initial_count', 'current_count', 'mortality_rate',
+            'stage', 'status', 'created_at', 'created_by_name'
+        ]
+        read_only_fields = ['created_at', 'current_count', 'mortality_rate', 'created_by_name']
+
+    def _get_farm_pk(self):
+        view = self.context.get('view')
+        return view.kwargs.get('farm_pk') if view else None
+
+    def validate_identifier(self, value):
+        farm_pk = self._get_farm_pk()
+        if farm_pk and Flock.objects.filter(
+            farm_id=farm_pk, identifier__iexact=value
+        ).exclude(pk=self.instance.pk if self.instance else None).exists():
+            raise serializers.ValidationError("A flock with this identifier already exists on this farm.")
+        return value
+
+
+class ProductionRecordSerializer(serializers.ModelSerializer):
+    entry_timestamp = serializers.DateTimeField(read_only=True)
+    created_by_name = serializers.CharField(source='created_by.full_name', read_only=True, default='')
+    unit_collected = serializers.CharField(write_only=True, required=False, default='Egg')
+    unit_damaged = serializers.CharField(write_only=True, required=False, default='Egg')
+
+    # Financial fields for production cost
+    production_cost = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    cost_per_unit = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+
+    class Meta:
+        model = ProductionRecord
+        fields = [
+            'id', 'flock', 'item', 'quantity_collected', 'quantity_damaged',
+            'quantity_saleable', 'unit', 'notes', 'event_date', 'classification',
+            'entry_timestamp', 'created_by_name', 'unit_collected', 'unit_damaged',
+            'production_cost', 'cost_per_unit'
+        ]
+        read_only_fields = ['quantity_saleable', 'entry_timestamp', 'created_by_name',
+                            'production_cost', 'cost_per_unit']
+
+    def _get_farm_pk(self):
+        view = self.context.get('view')
+        return view.kwargs.get('farm_pk') if view else None
+
+    def validate_flock(self, value):
+        farm_pk = self._get_farm_pk()
+        if value and farm_pk and value.farm_id != farm_pk:
+            raise serializers.ValidationError("This flock does not belong to the specified farm.")
+        return value
+
+    def validate_item(self, value):
+        farm_pk = self._get_farm_pk()
+        if value and farm_pk and value.farm_id != farm_pk:
+            raise serializers.ValidationError("This item does not belong to the specified farm.")
+        return value
+
+    def validate(self, data):
+        item = data.get('item', self.instance.item if self.instance else None)
+        if not item:
+            return data
+
+        unit_collected_str = data.get('unit_collected', 'Egg')
+        unit_damaged_str = data.get('unit_damaged', 'Egg')
+        collected_raw = data.get('quantity_collected', 0)
+        damaged_raw = data.get('quantity_damaged', 0)
+
+        def to_base(qty, unit_name):
+            if not unit_name or unit_name == item.base_unit.name:
+                return qty
+            try:
+                from apps.catalog.models import Unit, UnitConversion
+                unit_obj = Unit.objects.filter(name__iexact=unit_name).first()
+                if unit_obj:
+                    conv = UnitConversion.objects.get(item=item, unit=unit_obj)
+                    return qty * conv.factor
+            except Exception:
+                pass
+            return qty
+
+        base_collected = to_base(collected_raw, unit_collected_str)
+        base_damaged = to_base(damaged_raw, unit_damaged_str)
+
+        if base_damaged > base_collected:
+            raise serializers.ValidationError({"quantity_damaged": "Damaged amount cannot exceed collected amount."})
+
+        data['quantity_collected'] = base_collected
+        data['quantity_damaged'] = base_damaged
+        data['quantity_saleable'] = base_collected - base_damaged
+        data['unit'] = item.base_unit.name
+
+        data.pop('unit_collected', None)
+        data.pop('unit_damaged', None)
+
+        return data
+
+    def create(self, validated_data):
+        if not validated_data.get('item'):
+            from apps.catalog.models import Item
+            egg_item = Item.objects.filter(
+                farm_id=validated_data.get('farm_id'),
+                category='EGG',
+                is_active=True
+            ).first()
+            if egg_item:
+                validated_data['item'] = egg_item
+
+        record = ProductionRecord.objects.create(**validated_data)
+
+        if record.item and record.item.is_stock_tracked:
+            from apps.catalog.models import StockMovement
+            unit_cost = record.item.current_average_cost
+            total_value = record.quantity_saleable * unit_cost
+
+            StockMovement.objects.create(
+                farm_id=record.farm_id,
+                item=record.item,
+                direction='IN',
+                quantity=record.quantity_saleable,
+                unit_cost=unit_cost,
+                total_value=total_value,
+                source_type='PRODUCTION',
+                source_id=record.id,
+                event_date=record.event_date,
+                created_by=record.created_by,
+                notes=f"Egg production recorded: {record.quantity_saleable} {record.unit}"
+            )
+
+            record.production_cost = total_value
+            record.cost_per_unit = unit_cost if record.quantity_saleable > 0 else 0
+            record.save()
+
+        return record
+
+    def update(self, instance, validated_data):
+        from apps.catalog.models import StockMovement, Unit, UnitConversion
+
+        # 1. Reverse the old stock movement (subtract stock)
+        if instance.item and instance.item.is_stock_tracked:
+            StockMovement.objects.create(
+                farm_id=instance.farm_id,
+                item=instance.item,
+                direction='OUT',
+                quantity=instance.quantity_saleable,
+                unit_cost=instance.item.current_average_cost,
+                total_value=instance.quantity_saleable * instance.item.current_average_cost,
+                source_type='PRODUCTION',
+                source_id=instance.id,
+                event_date=instance.event_date,
+                created_by=instance.created_by,
+                notes=f"Reversed from production #{instance.id} adjustment"
+            )
+
+        # 2. Update basic production fields
+        instance.event_date = validated_data.get('event_date', instance.event_date)
+        instance.flock = validated_data.get('flock', instance.flock)
+        instance.notes = validated_data.get('notes', instance.notes)
+
+        item = validated_data.get('item', instance.item)
+        unit_collected_str = validated_data.pop('unit_collected', 'Egg')
+        unit_damaged_str = validated_data.pop('unit_damaged', 'Egg')
+        collected_raw = validated_data.get('quantity_collected', instance.quantity_collected)
+        damaged_raw = validated_data.get('quantity_damaged', instance.quantity_damaged)
+
+        def to_base(qty, unit_name):
+            if not unit_name or unit_name == item.base_unit.name:
+                return qty
+            try:
+                unit_obj = Unit.objects.filter(name__iexact=unit_name).first()
+                if unit_obj:
+                    conv = UnitConversion.objects.get(item=item, unit=unit_obj)
+                    return qty * conv.factor
+            except Exception:
+                pass
+            return qty
+
+        base_collected = to_base(collected_raw, unit_collected_str)
+        base_damaged = to_base(damaged_raw, unit_damaged_str)
+
+        instance.quantity_collected = base_collected
+        instance.quantity_damaged = base_damaged
+        instance.quantity_saleable = max(0, base_collected - base_damaged)
+        instance.unit = item.base_unit.name
+
+        instance.save()
+
+        # 3. Create new stock movement (add stock)
+        if instance.item and instance.item.is_stock_tracked:
+            unit_cost = instance.item.current_average_cost
+            total_value = instance.quantity_saleable * unit_cost
+
+            StockMovement.objects.create(
+                farm_id=instance.farm_id,
+                item=instance.item,
+                direction='IN',
+                quantity=instance.quantity_saleable,
+                unit_cost=unit_cost,
+                total_value=total_value,
+                source_type='PRODUCTION',
+                source_id=instance.id,
+                event_date=instance.event_date,
+                created_by=instance.created_by,
+                notes=f"Updated production #{instance.id}"
+            )
+
+            instance.production_cost = total_value
+            instance.cost_per_unit = unit_cost if instance.quantity_saleable > 0 else 0
+            instance.save()
+
+        return instance
+
+
+class FarmActivitySerializer(serializers.ModelSerializer):
+    entry_timestamp = serializers.DateTimeField(read_only=True)
+    created_by_name = serializers.CharField(source='created_by.full_name', read_only=True, default='')
+
+    # Financial fields for activity cost
+    unit_cost_at_consumption = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    total_cost = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+
+    # Human-readable item name and the item's base unit, so the frontend
+    # table can show "25 Kilogram" instead of "25 Bag" when the stored quantity
+    # is already in the base unit.
+    item_name = serializers.SerializerMethodField()
+    unit_name = serializers.SerializerMethodField()
+
+    class Meta:
+        model = FarmActivity
+        fields = [
+            'id', 'flock', 'activity_type', 'item', 'quantity', 'notes',
+            'event_date', 'classification', 'entry_timestamp', 'created_by_name',
+            'unit_cost_at_consumption', 'total_cost',
+            'item_name', 'unit_name',
+        ]
+        read_only_fields = [
+            'entry_timestamp', 'created_by_name',
+            'unit_cost_at_consumption', 'total_cost',
+            'item_name', 'unit_name',
+        ]
+
+    def get_item_name(self, obj):
+        return obj.item.name if obj.item else ""
+
+    def get_unit_name(self, obj):
+        return obj.item.base_unit.name if obj.item else ""
+
+    def _get_farm_pk(self):
+        view = self.context.get('view')
+        return view.kwargs.get('farm_pk') if view else None
+
+    def validate_flock(self, value):
+        farm_pk = self._get_farm_pk()
+        if value and farm_pk and value.farm_id != farm_pk:
+            raise serializers.ValidationError("This flock does not belong to the specified farm.")
+        return value
+
+    def validate_item(self, value):
+        farm_pk = self._get_farm_pk()
+        if value and farm_pk and hasattr(value, 'farm_id') and value.farm_id != farm_pk:
+            raise serializers.ValidationError("This item does not belong to the specified farm.")
+        return value
+
+    def validate(self, data):
+        if data.get('activity_type') == 'MORTALITY' and data.get('flock') and data.get('quantity'):
+            current = data['flock'].current_count
+            if data['quantity'] > current:
+                raise serializers.ValidationError({
+                    "quantity": f"Mortality quantity ({data['quantity']}) cannot exceed current flock count ({current})."
+                })
+        return data
+
+    def create(self, validated_data):
+        record = FarmActivity.objects.create(**validated_data)
+
+        # UPDATED: Added 'VACCINATION' to the list so vaccines also deduct stock and record cost.
+        if record.item and record.item.is_stock_tracked and record.activity_type in ['FEED_CONSUMPTION', 'MEDICATION', 'VACCINATION']:
+            from apps.catalog.models import StockMovement
+
+            unit_cost = record.item.current_average_cost
+            total_cost = record.quantity * unit_cost
+
+            StockMovement.objects.create(
+                farm_id=record.farm_id,
+                item=record.item,
+                direction='OUT',
+                quantity=record.quantity,
+                unit_cost=unit_cost,
+                total_value=total_cost,
+                source_type='ACTIVITY',
+                source_id=record.id,
+                event_date=record.event_date,
+                created_by=record.created_by,
+                notes=f"Farm activity: {record.get_activity_type_display()}"
+            )
+
+            record.unit_cost_at_consumption = unit_cost
+            record.total_cost = total_cost
+            record.save()
+
+        return record
+from rest_framework import serializers
+from django.utils import timezone
+from .models import Unit, Item, UnitConversion, Party, StockMovement
+
+class UnitSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Unit
+        fields = ['id', 'name', 'abbreviation']
+
+class UnitConversionSerializer(serializers.ModelSerializer):
+    unit_name = serializers.CharField(source='unit.name', read_only=True)
+    
+    class Meta:
+        model = UnitConversion
+        fields = ['id', 'unit', 'unit_name', 'factor', 'is_base']
+
+class ItemSerializer(serializers.ModelSerializer):
+    base_unit_name = serializers.CharField(source='base_unit.name', read_only=True)
+    conversions = UnitConversionSerializer(many=True, read_only=True)
+    current_stock = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
+    
+    # NEW: Financial tracking fields
+    current_average_cost = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    total_stock_value = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+    last_cost_update = serializers.DateTimeField(read_only=True)
+    
+    initial_stock = serializers.DecimalField(
+        max_digits=10, decimal_places=2, required=False, write_only=True, default=0
+    )
+
+    class Meta:
+        model = Item
+        fields = [
+            'id', 'name', 'category', 'base_unit', 'base_unit_name', 
+            'is_stock_tracked', 'is_active', 'current_stock', 'conversions', 
+            'initial_stock', 'created_at', 'current_average_cost', 'total_stock_value', 'last_cost_update'
+        ]
+        read_only_fields = ['created_at', 'current_stock', 'current_average_cost', 'total_stock_value', 'last_cost_update']
+
+    def validate_base_unit(self, value):
+        instance = self.instance
+        if instance and instance.base_unit != value:
+            from apps.transactions.models import PurchaseLine, SaleLine
+            from apps.operations.models import ProductionRecord, FarmActivity
+            
+            is_used = (
+                PurchaseLine.objects.filter(item=instance).exists() or
+                SaleLine.objects.filter(item=instance).exists() or
+                ProductionRecord.objects.filter(item=instance).exists() or
+                FarmActivity.objects.filter(item=instance).exists()
+            )
+            
+            if is_used:
+                raise serializers.ValidationError(
+                    "Cannot change the Base Unit of an item that has already been used in transactions. "
+                    "Create a new item instead."
+                )
+        return value
+
+    def create(self, validated_data):
+        initial_stock = validated_data.pop('initial_stock', 0)
+        item = Item.objects.create(**validated_data)
+        
+        if initial_stock and float(initial_stock) > 0:
+            StockMovement.objects.create(
+                farm_id=item.farm_id,
+                item=item,
+                direction='IN',
+                quantity=float(initial_stock),
+                source_type='OPENING',
+                source_id=item.id,
+                event_date=timezone.now().date(),
+                created_by=self.context['request'].user if self.context.get('request') else None,
+                notes=f"Initial stock when item was created"
+            )
+        
+        return item
+
+    def update(self, instance, validated_data):
+        validated_data.pop('initial_stock', None)
+        return super().update(instance, validated_data)
+
+
+class PartySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Party
+        fields = ['id', 'name', 'party_type', 'phone', 'email', 'created_at']
+        read_only_fields = ['created_at']
+
+class StockMovementSerializer(serializers.ModelSerializer):
+    item_name = serializers.CharField(source='item.name', read_only=True)
+    created_by_name = serializers.CharField(source='created_by.full_name', read_only=True, default='')
+    
+    # NEW: Financial fields for movements
+    unit_cost = serializers.DecimalField(max_digits=10, decimal_places=4, read_only=True)
+    total_value = serializers.DecimalField(max_digits=12, decimal_places=2, read_only=True)
+
+    class Meta:
+        model = StockMovement
+        fields = [
+            'id', 'item', 'item_name', 'direction', 'quantity', 'source_type', 
+            'source_id', 'event_date', 'notes', 'entry_timestamp', 'created_by_name',
+            'unit_cost', 'total_value'
+        ]
+        read_only_fields = ['entry_timestamp', 'created_by_name', 'unit_cost', 'total_value']
+from rest_framework import serializers
+from django.db import transaction
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+from .models import Farm, OpeningPosition, OpeningFlockLine, OpeningStockLine
+from apps.operations.models import Flock
+
+class CreateFarmSerializer(serializers.ModelSerializer):
+    # Farm settings fields (allow_blank=True prevents crashes on empty strings)
+    currency = serializers.CharField(max_length=3, required=False, default='NGN', allow_blank=True)
+    timezone = serializers.CharField(max_length=50, required=False, default='Africa/Lagos', allow_blank=True)
+    unit_system = serializers.CharField(max_length=10, required=False, default='metric', allow_blank=True)
+    
+    # NEW FIELD: Expose farm_type to the API
+    farm_type = serializers.ChoiceField(
+        choices=Farm.FarmTypeChoices.choices, 
+        required=False, 
+        default=Farm.FarmTypeChoices.LAYERS
+    )
+    
+    class Meta:
+        model = Farm
+        # Added 'farm_type' to the fields list
+        fields = ['name', 'location', 'contact_info', 'currency', 'timezone', 'unit_system', 'farm_type']
+    
+    def validate_currency(self, value):
+        if not value or not value.strip():
+            return 'NGN'
+        value = value.upper().strip()
+        supported_currencies = [
+            'NGN', 'USD', 'EUR', 'GBP', 'GHS', 'KES', 'ZAR', 
+            'XOF', 'XAF', 'CAD', 'AUD', 'JPY', 'CNY', 'INR', 'BRL'
+        ]
+        if value not in supported_currencies:
+            raise serializers.ValidationError(
+                f"Currency '{value}' is not supported. Choose from: {', '.join(supported_currencies)}"
+            )
+        return value
+    
+    def validate_timezone(self, value):
+        if not value or not value.strip():
+            return 'Africa/Lagos'
+        try:
+            ZoneInfo(value.strip())
+        except (ZoneInfoNotFoundError, KeyError):
+            raise serializers.ValidationError(
+                f"Timezone '{value}' is not valid. Use IANA timezone names (e.g., Africa/Lagos, America/New_York)"
+            )
+        return value
+    
+    def validate_unit_system(self, value):
+        if not value or not value.strip():
+            return 'metric'
+        value = value.lower().strip()
+        allowed_choices = ['metric', 'imperial']
+        if value not in allowed_choices:
+            raise serializers.ValidationError(
+                f"Unit system '{value}' is not allowed. Choose from: {', '.join(allowed_choices)}"
+            )
+        return value
+
+
+# --- SPRINT 3 SERIALIZERS: OPENING POSITION ---
+
+class OpeningFlockLineSerializer(serializers.Serializer):
+    identifier = serializers.CharField(max_length=50)
+    initial_count = serializers.IntegerField(min_value=1)
+    breed = serializers.CharField(max_length=100, required=False, allow_blank=True)
+    stage = serializers.CharField(max_length=20, required=False, allow_blank=True)
+    arrival_date = serializers.DateField(required=False) # <-- ADDED: Individual arrival date for each flock
+
+class OpeningStockLineSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = OpeningStockLine
+        fields = ['item', 'quantity']
+
+class OpeningPositionSerializer(serializers.ModelSerializer):
+    flock_lines = OpeningFlockLineSerializer(many=True, required=False)
+    stock_lines = OpeningStockLineSerializer(many=True, required=False)
+
+    class Meta:
+        model = OpeningPosition
+        fields = ['id', 'farm', 'event_date', 'classification', 'status', 'flock_lines', 'stock_lines', 'entry_timestamp', 'created_by']
+        read_only_fields = ['id', 'farm', 'entry_timestamp', 'created_by']
+        extra_kwargs = {
+            'classification': {'read_only': True, 'default': 'OPENING'}
+        }
+
+    def validate_flock_lines(self, value):
+        # Safely get farm_pk from the URL kwargs
+        view = self.context.get('view')
+        farm_pk = view.kwargs.get('farm_pk') if view else None
+        if not farm_pk:
+            raise serializers.ValidationError("Farm ID is required.")
+        
+        farm = Farm.objects.get(pk=farm_pk)
+        identifiers = [line['identifier'] for line in value]
+        
+        # Check against existing real Flocks in the database
+        if Flock.objects.filter(farm=farm, identifier__in=identifiers).exists():
+            raise serializers.ValidationError("One or more flock identifiers already exist on this farm.")
+        
+        # Check against other lines in the same request payload
+        if len(identifiers) != len(set(identifiers)):
+            raise serializers.ValidationError("Duplicate flock identifiers found in this request.")
+            
+        return value
+
+    @transaction.atomic
+    def create(self, validated_data):
+        flock_lines_data = validated_data.pop('flock_lines', [])
+        stock_lines_data = validated_data.pop('stock_lines', [])
+        
+        # Safely get the farm from the view kwargs
+        view = self.context.get('view')
+        farm_pk = view.kwargs.get('farm_pk') if view else None
+        farm = Farm.objects.get(pk=farm_pk)
+        
+        # 1. Create the main Opening Position snapshot
+        position = OpeningPosition.objects.create(farm=farm, **validated_data)
+        
+        # 2. Create nested snapshot lines AND real Flock records
+        for line in flock_lines_data:
+            # Save to the Opening Position snapshot
+            OpeningFlockLine.objects.create(
+                position=position, 
+                identifier=line['identifier'], 
+                initial_count=line['initial_count']
+            )
+            
+            # FIX: Use the individual arrival_date if provided, otherwise fallback to the global event_date
+            individual_date = line.get('arrival_date') or validated_data['event_date']
+            
+            # Create the real, operational Flock record
+            Flock.objects.create(
+                farm=farm,
+                identifier=line['identifier'],
+                initial_count=line['initial_count'],
+                arrival_date=individual_date, # <-- UPDATED: Uses individual date or global date
+                breed=line.get('breed', ''),
+                stage=line.get('stage', 'Chick')
+            )
+            
+        # 3. Create stock snapshot lines
+        for line in stock_lines_data:
+            OpeningStockLine.objects.create(position=position, **line)
+            
+        return position
+from rest_framework import generics, permissions
+from django.utils import timezone
+from .models import Adjustment
+from .serializers import AdjustmentSerializer
+from core.permissions import IsFarmMember
+
+class AdjustmentCreateView(generics.CreateAPIView):
+    serializer_class = AdjustmentSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def perform_create(self, serializer):
+        # Save the adjustment with the current farm, user, and today's date
+        serializer.save(
+            farm_id=self.kwargs['farm_pk'], 
+            created_by=self.request.user,
+            event_date=timezone.now().date()  # <-- FIX: Provides the required event_date
+        )
+
+class AdjustmentListView(generics.ListAPIView):
+    serializer_class = AdjustmentSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        # Order by entry_timestamp (from BaseModel) instead of created_at
+        return Adjustment.objects.filter(farm_id=self.kwargs['farm_pk']).order_by('-entry_timestamp')

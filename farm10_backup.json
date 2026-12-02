@@ -1,0 +1,5005 @@
+[
+  {
+    "model": "core.auditevent",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "actor": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "action": "farm_created",
+      "details": {
+        "farm_name": "farmd",
+        "currency": "NGN",
+        "timezone": "Africa/Lagos",
+        "unit_system": "metric"
+      },
+      "timestamp": "2026-10-30 14:48:59.738468+00:00"
+    }
+  },
+  {
+    "model": "farms.farmmembership",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "user": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "role": "OWNER",
+      "joined_at": "2026-10-30 14:48:59.734157+00:00"
+    }
+  },
+  {
+    "model": "farms.farmsetting",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "farm": "farmd",
+      "currency": "NGN",
+      "timezone": "Africa/Lagos",
+      "unit_system": "metric"
+    }
+  },
+  {
+    "model": "farms.openingposition",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-10-30",
+      "entry_timestamp": "2026-10-30 14:50:01.686267+00:00",
+      "classification": "OPENING",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "status": "CONFIRMED"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "farm": "farmd",
+      "name": "Fresh Eggs",
+      "category": "EGG",
+      "base_unit": "Egg",
+      "is_stock_tracked": true,
+      "is_active": false,
+      "created_at": "2026-10-30 14:53:18.952168+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "farm": "farmd",
+      "name": "Fresh Eggs(2)",
+      "category": "LIVESTOCK",
+      "base_unit": "Tray",
+      "is_stock_tracked": true,
+      "is_active": false,
+      "created_at": "2026-11-04 15:20:54.370613+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "farm": "farmd",
+      "name": "Layer Mash",
+      "category": "FEED",
+      "base_unit": "Kilogram",
+      "is_stock_tracked": true,
+      "is_active": true,
+      "created_at": "2026-11-04 15:40:09.631855+00:00",
+      "current_average_cost": "201.3423",
+      "total_stock_value": "60000.00",
+      "last_cost_update": "2026-11-11 09:09:08.376342+00:00"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "farm": "farmd",
+      "name": "Layer Mash 2",
+      "category": "FEED",
+      "base_unit": "Kilogram",
+      "is_stock_tracked": true,
+      "is_active": false,
+      "created_at": "2026-11-04 17:54:35.370310+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "farm": "farmd",
+      "name": "egg",
+      "category": "EGG",
+      "base_unit": "Egg",
+      "is_stock_tracked": true,
+      "is_active": false,
+      "created_at": "2026-11-04 18:02:12.598668+00:00",
+      "current_average_cost": "0.5580",
+      "total_stock_value": "1000.00",
+      "last_cost_update": "2026-11-11 09:19:14.433267+00:00"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "farm": "farmd",
+      "name": "hose",
+      "category": "EQUIPMENT",
+      "base_unit": "Piece",
+      "is_stock_tracked": true,
+      "is_active": true,
+      "created_at": "2026-11-06 13:35:35.973666+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "farm": "farmd",
+      "name": "shovel",
+      "category": "EQUIPMENT",
+      "base_unit": "Piece",
+      "is_stock_tracked": true,
+      "is_active": true,
+      "created_at": "2026-11-06 16:58:56.351790+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "farm": "farmd",
+      "name": "egg 2",
+      "category": "EGG",
+      "base_unit": "Unit",
+      "is_stock_tracked": true,
+      "is_active": false,
+      "created_at": "2026-11-11 09:25:25.401503+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "farm": "farmd",
+      "name": "layer mash 2",
+      "category": "FEED",
+      "base_unit": "Bag",
+      "is_stock_tracked": true,
+      "is_active": true,
+      "created_at": "2026-11-11 09:27:49.567198+00:00",
+      "current_average_cost": "375.0000",
+      "total_stock_value": "15000.00",
+      "last_cost_update": "2026-11-11 09:34:38.194941+00:00"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "farm": "farmd",
+      "name": "egg2",
+      "category": "EGG",
+      "base_unit": "Egg",
+      "is_stock_tracked": true,
+      "is_active": true,
+      "created_at": "2026-11-11 09:52:17.449266+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "farm": "farmd",
+      "name": "paracetamol",
+      "category": "MEDICINE",
+      "base_unit": "Millilitre",
+      "is_stock_tracked": true,
+      "is_active": true,
+      "created_at": "2026-11-16 17:43:02.726896+00:00",
+      "current_average_cost": "0.0000",
+      "total_stock_value": "0.00",
+      "last_cost_update": null
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "farm": "farmd",
+      "name": "boui",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-02 08:45:05.392410+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "farm": "farmd",
+      "name": "emmh",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-02 09:05:20.179608+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "farm": "farmd",
+      "name": "ioyh",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-02 10:14:19.450891+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "farm": "farmd",
+      "name": "akpan",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-02 10:36:18.387510+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "farm": "farmd",
+      "name": "ggggd",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-02 10:40:41.642652+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "farm": "farmd",
+      "name": "hklfj",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-02 11:47:56.862673+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "farm": "farmd",
+      "name": "gstock",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 08:46:58.356538+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "farm": "farmd",
+      "name": "ghgh",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 10:15:20.602752+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "farm": "farmd",
+      "name": "akpan",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 10:31:14.620926+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "farm": "farmd",
+      "name": "cjbxjd",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 10:34:02.431493+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "farm": "farmd",
+      "name": "hr",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 11:11:50.871898+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "farm": "farmd",
+      "name": "jkj",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 11:25:26.289745+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "farm": "farmd",
+      "name": "bjc",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 11:28:36.795440+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "farm": "farmd",
+      "name": "hhhhhh",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 11:35:26.882784+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 20,
+    "fields": {
+      "id": 20,
+      "farm": "farmd",
+      "name": "hhhhh",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 11:37:14.864458+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "farm": "farmd",
+      "name": "bofl",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 18:06:38.957194+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 22,
+    "fields": {
+      "id": 22,
+      "farm": "farmd",
+      "name": "finder2209",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-04 18:09:09.829160+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "farm": "farmd",
+      "name": "Agro Feeds Ltd",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-06 12:17:04.992731+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 24,
+    "fields": {
+      "id": 24,
+      "farm": "farmd",
+      "name": "body",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-06 14:00:51.799741+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 25,
+    "fields": {
+      "id": 25,
+      "farm": "farmd",
+      "name": "jin",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-06 14:10:12.106108+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 26,
+    "fields": {
+      "id": 26,
+      "farm": "farmd",
+      "name": "yu",
+      "party_type": "CUSTOMER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-06 16:19:12.458265+00:00"
+    }
+  },
+  {
+    "model": "catalog.party",
+    "pk": 27,
+    "fields": {
+      "id": 27,
+      "farm": "farmd",
+      "name": "hh",
+      "party_type": "SUPPLIER",
+      "phone": null,
+      "email": null,
+      "created_at": "2026-11-10 15:35:08.181395+00:00"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 99,
+    "fields": {
+      "id": 99,
+      "entry_timestamp": "2026-11-16 17:43:02.988339+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "paracetamol (Millilitre)",
+      "direction": "OUT",
+      "quantity": "6.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "ACTIVITY",
+      "source_id": 28,
+      "event_date": "2026-11-16",
+      "notes": "Farm activity: Medication"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 76,
+    "fields": {
+      "id": 76,
+      "entry_timestamp": "2026-11-16 12:03:45.867137+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg2 (Egg)",
+      "direction": "IN",
+      "quantity": "120.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 19,
+      "event_date": "2026-11-16",
+      "notes": "Egg production recorded: 120.000000 Egg"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 75,
+    "fields": {
+      "id": 75,
+      "entry_timestamp": "2026-11-16 12:02:40.171656+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "30.0000",
+      "unit_cost": "0.5580",
+      "total_value": "16.74",
+      "source_type": "PRODUCTION",
+      "source_id": 17,
+      "event_date": "2026-11-16",
+      "notes": "Updated production #17"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 74,
+    "fields": {
+      "id": 74,
+      "entry_timestamp": "2026-11-16 12:02:40.145863+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "900.0000",
+      "unit_cost": "0.5580",
+      "total_value": "502.20",
+      "source_type": "PRODUCTION",
+      "source_id": 17,
+      "event_date": "2026-11-16",
+      "notes": "Reversed from production #17 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 73,
+    "fields": {
+      "id": 73,
+      "entry_timestamp": "2026-11-16 12:02:23.588493+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "30.0000",
+      "unit_cost": "0.5580",
+      "total_value": "16.74",
+      "source_type": "PRODUCTION",
+      "source_id": 18,
+      "event_date": "2026-11-16",
+      "notes": "Updated production #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 72,
+    "fields": {
+      "id": 72,
+      "entry_timestamp": "2026-11-16 12:02:23.558844+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "150.0000",
+      "unit_cost": "0.5580",
+      "total_value": "83.70",
+      "source_type": "PRODUCTION",
+      "source_id": 18,
+      "event_date": "2026-11-16",
+      "notes": "Reversed from production #18 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 71,
+    "fields": {
+      "id": 71,
+      "entry_timestamp": "2026-11-16 12:01:14.895984+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "150.0000",
+      "unit_cost": "0.5580",
+      "total_value": "83.70",
+      "source_type": "PRODUCTION",
+      "source_id": 18,
+      "event_date": "2026-11-16",
+      "notes": "Egg production recorded: 150.000000 Egg"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 70,
+    "fields": {
+      "id": 70,
+      "entry_timestamp": "2026-11-16 11:59:53.579730+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "900.0000",
+      "unit_cost": "0.5580",
+      "total_value": "502.20",
+      "source_type": "PRODUCTION",
+      "source_id": 17,
+      "event_date": "2026-11-16",
+      "notes": "Egg production recorded: 900.000000 Egg"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 69,
+    "fields": {
+      "id": 69,
+      "entry_timestamp": "2026-11-16 11:56:42.080530+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "60.0000",
+      "unit_cost": "0.5580",
+      "total_value": "33.48",
+      "source_type": "PRODUCTION",
+      "source_id": 16,
+      "event_date": "2026-11-16",
+      "notes": "Updated production #16"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 68,
+    "fields": {
+      "id": 68,
+      "entry_timestamp": "2026-11-16 11:56:42.051507+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "0.0000",
+      "unit_cost": "0.5580",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 16,
+      "event_date": "2026-11-16",
+      "notes": "Reversed from production #16 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 67,
+    "fields": {
+      "id": 67,
+      "entry_timestamp": "2026-11-16 11:56:07.132608+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "0.0000",
+      "unit_cost": "0.5580",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 16,
+      "event_date": "2026-11-16",
+      "notes": "Updated production #16"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 66,
+    "fields": {
+      "id": 66,
+      "entry_timestamp": "2026-11-16 11:56:07.095655+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "16290.0000",
+      "unit_cost": "0.5580",
+      "total_value": "9089.82",
+      "source_type": "PRODUCTION",
+      "source_id": 16,
+      "event_date": "2026-11-16",
+      "notes": "Reversed from production #16 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 65,
+    "fields": {
+      "id": 65,
+      "entry_timestamp": "2026-11-16 11:53:37.709970+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "16290.0000",
+      "unit_cost": "0.5580",
+      "total_value": "9089.82",
+      "source_type": "PRODUCTION",
+      "source_id": 16,
+      "event_date": "2026-11-16",
+      "notes": "Egg production recorded: 16290.000000 Egg"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 64,
+    "fields": {
+      "id": 64,
+      "entry_timestamp": "2026-11-16 08:47:02.651283+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "78.0000",
+      "unit_cost": "201.3423",
+      "total_value": "15704.70",
+      "source_type": "ACTIVITY",
+      "source_id": 12,
+      "event_date": "2026-11-16",
+      "notes": "Farm activity: Feed Consumption"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 63,
+    "fields": {
+      "id": 63,
+      "entry_timestamp": "2026-11-14 16:23:40.124815+00:00",
+      "classification": "LIVE",
+      "created_by": null,
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "50.0000",
+      "unit_cost": "201.3423",
+      "total_value": "10067.12",
+      "source_type": "ACTIVITY",
+      "source_id": null,
+      "event_date": "2026-11-14",
+      "notes": null
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 62,
+    "fields": {
+      "id": 62,
+      "entry_timestamp": "2026-11-13 12:45:38.775853+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "300.0000",
+      "unit_cost": "0.5580",
+      "total_value": "167.40",
+      "source_type": "PRODUCTION",
+      "source_id": 15,
+      "event_date": "2026-11-13",
+      "notes": "Egg production recorded: 300.000000 Egg"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 61,
+    "fields": {
+      "id": 61,
+      "entry_timestamp": "2026-11-11 09:34:38.219459+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "layer mash 2 (Bag)",
+      "direction": "IN",
+      "quantity": "20.0000",
+      "unit_cost": "500.0000",
+      "total_value": "10000.00",
+      "source_type": "PURCHASE",
+      "source_id": 20,
+      "event_date": "2026-11-11",
+      "notes": "Received from purchase #20"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 60,
+    "fields": {
+      "id": 60,
+      "entry_timestamp": "2026-11-11 09:32:15.123279+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "layer mash 2 (Bag)",
+      "direction": "IN",
+      "quantity": "10.0000",
+      "unit_cost": "300.0000",
+      "total_value": "3000.00",
+      "source_type": "PURCHASE",
+      "source_id": 19,
+      "event_date": "2026-11-11",
+      "notes": "Received from purchase #19"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 59,
+    "fields": {
+      "id": 59,
+      "entry_timestamp": "2026-11-11 09:29:11.358360+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "layer mash 2 (Bag)",
+      "direction": "IN",
+      "quantity": "10.0000",
+      "unit_cost": "200.0000",
+      "total_value": "2000.00",
+      "source_type": "PURCHASE",
+      "source_id": 18,
+      "event_date": "2026-11-11",
+      "notes": "Received from purchase #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 58,
+    "fields": {
+      "id": 58,
+      "entry_timestamp": "2026-11-11 09:19:14.482675+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "300.0000",
+      "unit_cost": "3.3333",
+      "total_value": "999.99",
+      "source_type": "PURCHASE",
+      "source_id": 17,
+      "event_date": "2026-11-11",
+      "notes": "Received from purchase #17"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 57,
+    "fields": {
+      "id": 57,
+      "entry_timestamp": "2026-11-11 09:09:08.517570+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "50.0000",
+      "unit_cost": "1000.0000",
+      "total_value": "50000.00",
+      "source_type": "PURCHASE",
+      "source_id": 16,
+      "event_date": "2026-11-11",
+      "notes": "Received from purchase #16"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 56,
+    "fields": {
+      "id": 56,
+      "entry_timestamp": "2026-11-11 08:56:12.719260+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "10.0000",
+      "unit_cost": "1000.0000",
+      "total_value": "10000.00",
+      "source_type": "PURCHASE",
+      "source_id": 15,
+      "event_date": "2026-11-11",
+      "notes": "Received from purchase #15"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 55,
+    "fields": {
+      "id": 55,
+      "entry_timestamp": "2026-11-10 15:40:31.652677+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "15.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 14,
+      "event_date": "2026-11-10",
+      "notes": "Updated purchase #14"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 54,
+    "fields": {
+      "id": 54,
+      "entry_timestamp": "2026-11-10 15:40:31.501409+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "34.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 14,
+      "event_date": "2026-11-10",
+      "notes": "Reversed from purchase #14 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 53,
+    "fields": {
+      "id": 53,
+      "entry_timestamp": "2026-11-10 15:40:04.835000+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "29.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: yea"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 52,
+    "fields": {
+      "id": 52,
+      "entry_timestamp": "2026-11-10 15:38:57.597523+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "24.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: its 10 o"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 51,
+    "fields": {
+      "id": 51,
+      "entry_timestamp": "2026-11-10 15:37:37.491412+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "4.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: was stolen"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 50,
+    "fields": {
+      "id": 50,
+      "entry_timestamp": "2026-11-10 15:35:50.801794+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "51.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 13,
+      "event_date": "2026-11-10",
+      "notes": "Updated purchase #13"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 49,
+    "fields": {
+      "id": 49,
+      "entry_timestamp": "2026-11-10 15:35:50.744848+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "50.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 13,
+      "event_date": "2026-11-10",
+      "notes": "Reversed from purchase #13 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 48,
+    "fields": {
+      "id": 48,
+      "entry_timestamp": "2026-11-10 15:35:24.450333+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "34.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 14,
+      "event_date": "2026-11-10",
+      "notes": "Updated purchase #14"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 47,
+    "fields": {
+      "id": 47,
+      "entry_timestamp": "2026-11-10 15:35:24.388262+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "30.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 14,
+      "event_date": "2026-11-10",
+      "notes": "Reversed from purchase #14 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 46,
+    "fields": {
+      "id": 46,
+      "entry_timestamp": "2026-11-10 15:35:08.335612+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "30.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 14,
+      "event_date": "2026-11-10",
+      "notes": "Received from purchase #14"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 45,
+    "fields": {
+      "id": 45,
+      "entry_timestamp": "2026-11-10 13:22:10.894443+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "50.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 13,
+      "event_date": "2026-11-10",
+      "notes": "Received from purchase #13"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 44,
+    "fields": {
+      "id": 44,
+      "entry_timestamp": "2026-11-10 11:52:55.550110+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "5.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: cj"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 43,
+    "fields": {
+      "id": 43,
+      "entry_timestamp": "2026-11-10 11:40:46.351620+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "3.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: sdhgj"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 42,
+    "fields": {
+      "id": 42,
+      "entry_timestamp": "2026-11-10 11:40:09.852704+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "3.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: someone stole some"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 41,
+    "fields": {
+      "id": 41,
+      "entry_timestamp": "2026-11-10 11:21:48.826681+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "2.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: Meaning 2 bags were stolen, so you only have 8 left"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 40,
+    "fields": {
+      "id": 40,
+      "entry_timestamp": "2026-11-10 11:16:08.699344+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "2.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "THEFT",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "THEFT: Meaning 2 bags were stolen, so you only have 8 left"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 39,
+    "fields": {
+      "id": 39,
+      "entry_timestamp": "2026-11-10 11:15:48.692921+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "2.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "LOSS",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "LOSS: Meaning 2 bags were stolen, so you only have 8 left"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 38,
+    "fields": {
+      "id": 38,
+      "entry_timestamp": "2026-11-10 11:15:26.451947+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "OUT",
+      "quantity": "2.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "LOSS",
+      "source_id": null,
+      "event_date": "2026-11-10",
+      "notes": "LOSS: (Meaning 2 bags were stolen, so you only have 8 left)"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 37,
+    "fields": {
+      "id": 37,
+      "entry_timestamp": "2026-11-10 11:14:02.432836+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "10.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 12,
+      "event_date": "2026-11-10",
+      "notes": "Received from purchase #12"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 36,
+    "fields": {
+      "id": 36,
+      "entry_timestamp": "2026-11-10 11:12:31.426039+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "1500.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 19,
+      "event_date": "2026-11-10",
+      "notes": "Updated sale #19"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 35,
+    "fields": {
+      "id": 35,
+      "entry_timestamp": "2026-11-10 11:12:31.363507+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "750.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 19,
+      "event_date": "2026-11-10",
+      "notes": "Reversed from sale #19 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 34,
+    "fields": {
+      "id": 34,
+      "entry_timestamp": "2026-11-10 11:11:25.456202+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "750.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 19,
+      "event_date": "2026-11-10",
+      "notes": "Updated sale #19"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 33,
+    "fields": {
+      "id": 33,
+      "entry_timestamp": "2026-11-10 11:11:25.397208+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "1500.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 19,
+      "event_date": "2026-11-10",
+      "notes": "Reversed from sale #19 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 32,
+    "fields": {
+      "id": 32,
+      "entry_timestamp": "2026-11-10 11:10:15.489501+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "1500.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 19,
+      "event_date": "2026-11-10",
+      "notes": "Sold in sale #19"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 24,
+    "fields": {
+      "id": 24,
+      "entry_timestamp": "2026-11-09 14:21:43.566551+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "176.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 14,
+      "event_date": "2026-11-09",
+      "notes": "Egg production recorded: 176.000000 Egg"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 31,
+    "fields": {
+      "id": 31,
+      "entry_timestamp": "2026-11-10 08:46:33.414245+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "10.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 30,
+    "fields": {
+      "id": 30,
+      "entry_timestamp": "2026-11-10 08:46:33.365860+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "300.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #18 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 29,
+    "fields": {
+      "id": 29,
+      "entry_timestamp": "2026-11-10 08:45:23.118506+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "300.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 28,
+    "fields": {
+      "id": 28,
+      "entry_timestamp": "2026-11-10 08:45:23.041228+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "400.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #18 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 27,
+    "fields": {
+      "id": 27,
+      "entry_timestamp": "2026-11-10 07:57:54.126544+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "400.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 26,
+    "fields": {
+      "id": 26,
+      "entry_timestamp": "2026-11-10 07:57:54.074346+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "400.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #18 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "entry_timestamp": "2026-11-06 16:57:13.724569+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "400.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 22,
+    "fields": {
+      "id": 22,
+      "entry_timestamp": "2026-11-06 16:57:13.671445+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "500.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #18 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "entry_timestamp": "2026-11-06 16:56:24.376623+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "494.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 13,
+      "event_date": "2026-11-06",
+      "notes": "Egg production recorded: 494.00 eggs"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 20,
+    "fields": {
+      "id": 20,
+      "entry_timestamp": "2026-11-06 16:55:40.231712+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "500.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 18,
+      "event_date": "2026-11-06",
+      "notes": "Sold in sale #18"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "entry_timestamp": "2026-11-06 16:52:02.856208+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "100.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 12,
+      "event_date": "2026-11-06",
+      "notes": "Egg production recorded: 100.00 eggs"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "entry_timestamp": "2026-11-06 16:42:04.774316+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Fresh Eggs (Egg)",
+      "direction": "IN",
+      "quantity": "50.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 11,
+      "event_date": "2026-11-06",
+      "notes": "Egg production recorded: 50.00 eggs"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "entry_timestamp": "2026-11-06 16:23:17.548148+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Fresh Eggs (Egg)",
+      "direction": "IN",
+      "quantity": "1000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 10,
+      "event_date": "2026-11-06",
+      "notes": "Egg production recorded"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "entry_timestamp": "2026-11-06 16:22:10.989984+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "6.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 17,
+      "event_date": "2026-11-06",
+      "notes": "Sold in sale #17"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "entry_timestamp": "2026-11-06 16:21:22.119527+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "2000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 16,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #16"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "entry_timestamp": "2026-11-06 16:21:22.083018+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "3000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 16,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #16 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "entry_timestamp": "2026-11-06 16:19:12.533360+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "3000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 16,
+      "event_date": "2026-11-06",
+      "notes": "Sold in sale #16"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "entry_timestamp": "2026-11-06 16:15:58.971811+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "1500.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 13,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #13"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "entry_timestamp": "2026-11-06 16:15:58.927047+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "9000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 13,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #13 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "entry_timestamp": "2026-11-06 16:15:27.450773+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "52.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 15,
+      "event_date": "2026-11-06",
+      "notes": "Updated sale #15"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "entry_timestamp": "2026-11-06 16:15:27.407636+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "50.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 15,
+      "event_date": "2026-11-06",
+      "notes": "Reversed from sale #15 adjustment"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "entry_timestamp": "2026-11-06 16:11:29.469789+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "50.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 15,
+      "event_date": "2026-11-06",
+      "notes": "Sold in sale #15"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "entry_timestamp": "2026-11-06 15:38:23.904867+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "90.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 11,
+      "event_date": "2026-11-06",
+      "notes": "Received from purchase #11"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "entry_timestamp": "2026-11-06 14:32:34.169908+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "2700.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 10,
+      "event_date": "2026-11-06",
+      "notes": "Received from purchase #10"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "entry_timestamp": "2026-11-06 14:10:12.217412+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "OUT",
+      "quantity": "9000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "SALE",
+      "source_id": 14,
+      "event_date": "2026-11-06",
+      "notes": "Sold in sale #14"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "entry_timestamp": "2026-11-06 13:28:18.391373+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "egg (Egg)",
+      "direction": "IN",
+      "quantity": "3000.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 9,
+      "event_date": "2026-11-06",
+      "notes": "Received from purchase #9"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 3,
+    "fields": {
+      "id": 3,
+      "entry_timestamp": "2026-11-06 12:46:35.828248+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Fresh Eggs(2) (Tray)",
+      "direction": "IN",
+      "quantity": "30.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 8,
+      "event_date": "2026-11-06",
+      "notes": "Received from purchase #8"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 2,
+    "fields": {
+      "id": 2,
+      "entry_timestamp": "2026-11-06 12:32:40.457492+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Fresh Eggs (Egg)",
+      "direction": "IN",
+      "quantity": "150.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PRODUCTION",
+      "source_id": 9,
+      "event_date": "2026-11-06",
+      "notes": "Egg production recorded"
+    }
+  },
+  {
+    "model": "catalog.stockmovement",
+    "pk": 1,
+    "fields": {
+      "id": 1,
+      "entry_timestamp": "2026-11-06 12:17:05.476145+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "item": "Layer Mash (Kilogram)",
+      "direction": "IN",
+      "quantity": "10.0000",
+      "unit_cost": "0.0000",
+      "total_value": "0.00",
+      "source_type": "PURCHASE",
+      "source_id": 7,
+      "event_date": "2026-11-06",
+      "notes": "Received from purchase #7"
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 20,
+    "fields": {
+      "id": 20,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:34:38.175365+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "cjbxjd",
+      "total_amount": "10000.00",
+      "amount_paid": "10000.00",
+      "outstanding_balance": "0.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "10000.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:32:15.070611+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "ghgh",
+      "total_amount": "3000.00",
+      "amount_paid": "3000.00",
+      "outstanding_balance": "0.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "3000.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:29:11.312637+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "2000.00",
+      "amount_paid": "2000.00",
+      "outstanding_balance": "0.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "2000.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:19:14.381659+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "1000.00",
+      "amount_paid": "1000.00",
+      "outstanding_balance": "0.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "1000.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:09:08.332776+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "50000.00",
+      "amount_paid": "10000.00",
+      "outstanding_balance": "40000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "50000.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 08:56:12.654457+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "10000.00",
+      "amount_paid": "9000.00",
+      "outstanding_balance": "1000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "10000.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:35:08.253351+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "hh",
+      "total_amount": "15000.00",
+      "amount_paid": "30000.00",
+      "outstanding_balance": "-15000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 13:22:10.842468+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "bjc",
+      "total_amount": "51000.00",
+      "amount_paid": "50000.00",
+      "outstanding_balance": "1000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 11:14:02.381279+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "akpan",
+      "total_amount": "50000.00",
+      "amount_paid": "40000.00",
+      "outstanding_balance": "10000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 15:38:23.841854+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "3000.00",
+      "amount_paid": "1200.00",
+      "outstanding_balance": "1800.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:32:34.105785+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "608940.00",
+      "amount_paid": "6766.00",
+      "outstanding_balance": "602174.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:28:18.351109+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "akpan",
+      "total_amount": "50000.00",
+      "amount_paid": "50000.00",
+      "outstanding_balance": "0.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 12:46:35.769370+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "9000.00",
+      "amount_paid": "6999.00",
+      "outstanding_balance": "2001.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 12:17:05.151222+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "Agro Feeds Ltd",
+      "total_amount": "90000.00",
+      "amount_paid": "90000.00",
+      "outstanding_balance": "0.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": "nothing to talk about"
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 18:09:09.892724+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "finder2209",
+      "total_amount": "2400.00",
+      "amount_paid": "1000.00",
+      "outstanding_balance": "1400.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:15:20.641773+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "ghgh",
+      "total_amount": "5000.00",
+      "amount_paid": "3000.00",
+      "outstanding_balance": "2000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.purchase",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 08:46:58.466705+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "total_amount": "32000.00",
+      "amount_paid": "26000.00",
+      "outstanding_balance": "6000.00",
+      "receipt_status": "RECEIVED",
+      "total_cost_value": "0.00",
+      "notes": "dxfguvjgdxjhvxgdbdxjjxhd"
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 11:10:15.404085+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "akpan",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "10000.00",
+      "amount_paid": "9000.00",
+      "outstanding_balance": "1000.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:55:40.180970+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "boui",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "3750.00",
+      "amount_paid": "4066.00",
+      "outstanding_balance": "-316.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:22:10.956292+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "akpan",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "6000.00",
+      "amount_paid": "900.00",
+      "outstanding_balance": "5100.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:19:12.506009+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "yu",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "2000000.00",
+      "amount_paid": "500.00",
+      "outstanding_balance": "1999500.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:11:29.427706+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "boui",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "41080.00",
+      "amount_paid": "100.00",
+      "outstanding_balance": "40980.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:10:12.160238+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "jin",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "60000.00",
+      "amount_paid": "60000.00",
+      "outstanding_balance": "0.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:00:51.884020+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "body",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "5670.00",
+      "amount_paid": "30000.00",
+      "outstanding_balance": "-24330.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:52:24.847492+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "emmh",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "40200.00",
+      "amount_paid": "40000.00",
+      "outstanding_balance": "200.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:40:38.105073+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "ggggd",
+      "discount_type": "FIXED",
+      "discount_value": "100.00",
+      "total_amount": "66900.00",
+      "amount_paid": "65000.00",
+      "outstanding_balance": "1900.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": "gcnc"
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:40:07.358012+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "ggggd",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "67000.00",
+      "amount_paid": "65000.00",
+      "outstanding_balance": "2000.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 18:06:39.016750+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "bofl",
+      "discount_type": "FIXED",
+      "discount_value": "0.00",
+      "total_amount": "4000.00",
+      "amount_paid": "1000.00",
+      "outstanding_balance": "3000.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:37:14.920100+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "hhhhh",
+      "discount_type": "FIXED",
+      "discount_value": "45.00",
+      "total_amount": "39701.00",
+      "amount_paid": "4500.00",
+      "outstanding_balance": "35201.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": "xhcjvjxcjh,xf"
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 11:47:56.917440+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "hklfj",
+      "discount_type": "FIXED",
+      "discount_value": "2.91",
+      "total_amount": "14947.09",
+      "amount_paid": "1600.00",
+      "outstanding_balance": "13347.09",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": "Delivered to the Uyo market stall.\nCustomer paid part in cash.\nBalance to be sent by transfer.\nReceipt number is in the book.\nAsk about next week's order."
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 10:40:41.695636+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "ggggd",
+      "discount_type": "PERCENT",
+      "discount_value": "30.00",
+      "total_amount": "23688.00",
+      "amount_paid": "23556.00",
+      "outstanding_balance": "132.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 10:36:18.450359+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "akpan",
+      "discount_type": "PERCENT",
+      "discount_value": "20.00",
+      "total_amount": "400.00",
+      "amount_paid": "0.00",
+      "outstanding_balance": "400.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": "this guy na thief"
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 10:14:19.495145+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "ioyh",
+      "discount_type": "FIXED",
+      "discount_value": "9.00",
+      "total_amount": "5991.00",
+      "amount_paid": "0.00",
+      "outstanding_balance": "5991.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 3,
+    "fields": {
+      "id": 3,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 09:05:20.319125+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "emmh",
+      "discount_type": "FIXED",
+      "discount_value": "10.00",
+      "total_amount": "490.00",
+      "amount_paid": "0.00",
+      "outstanding_balance": "490.00",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": "dvgshshd"
+    }
+  },
+  {
+    "model": "transactions.sale",
+    "pk": 2,
+    "fields": {
+      "id": 2,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 08:45:05.447986+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "boui",
+      "discount_type": "PERCENT",
+      "discount_value": "23.00",
+      "total_amount": "6345.57",
+      "amount_paid": "566.00",
+      "outstanding_balance": "5779.57",
+      "total_cost_of_goods": "0.00",
+      "gross_profit": "0.00",
+      "notes": ""
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:35:26.934636+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "hhhhhh",
+      "category": "General",
+      "amount": "558686.00",
+      "amount_paid": "50678.00",
+      "outstanding_balance": "508008.00",
+      "notes": "sdg,jksdgxjkxcv"
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:28:36.837551+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "bjc",
+      "category": "General",
+      "amount": "666666.00",
+      "amount_paid": "67876.00",
+      "outstanding_balance": "598790.00",
+      "notes": "rfldjhgdvbgvjsb | djhcgjkgdvgd"
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:25:26.338309+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "jkj",
+      "category": "General",
+      "amount": "7000.00",
+      "amount_paid": "568.00",
+      "outstanding_balance": "6432.00",
+      "notes": "i don't know | u should know"
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:14:02.190794+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "gstock",
+      "category": "General",
+      "amount": "6778.00",
+      "amount_paid": "1000.00",
+      "outstanding_balance": "5778.00",
+      "notes": "Badge style (app.js): I added the yellow badge style.\n\nAlready working, no change needed\n\nThe Purchase table\u2019s Quantity column already shows the unit (\u201c8 Crate\u201d), and so does the Items table in the modal.\nSales already send unit in the line and show it in the table and modal.\n\nYour unit names are singular. The unit dropdown values are \u201cCrate\u201d, \u201cTray\u201d and \u201cBag\u201d, so you\u2019ll see \u201c8 Crate\u201d, not \u201c8 Crates\u201d. Tell me if you want them pluralised.\n\nTo test: create a purchase with Crate, quantity 8, status Received, then open View. You should see the green badge and \u201c8 Crate\u201d in both the table and the Items list. If the unit is still blank, check lines[0] in the Network tab, as before. | yes"
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:11:50.929342+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "hr",
+      "category": "General",
+      "amount": "1900.00",
+      "amount_paid": "1000.00",
+      "outstanding_balance": "900.00",
+      "notes": "hi | dear"
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:34:02.572617+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "cjbxjd",
+      "category": "General",
+      "amount": "67767.00",
+      "amount_paid": "23455.00",
+      "outstanding_balance": "44312.00",
+      "notes": "dxhjvjkxdgk vjkx vn | cyhvmvv xc"
+    }
+  },
+  {
+    "model": "transactions.expense",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:31:14.690685+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "party": "akpan",
+      "category": "General",
+      "amount": "3000.00",
+      "amount_paid": "490.00",
+      "outstanding_balance": "2510.00",
+      "notes": "ydxvh"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 37,
+    "fields": {
+      "id": 37,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 08:56:12.707104+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 15,
+      "amount": "9000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 38,
+    "fields": {
+      "id": 38,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:09:08.467824+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 16,
+      "amount": "10000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 39,
+    "fields": {
+      "id": 39,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:19:14.460876+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 17,
+      "amount": "1000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 40,
+    "fields": {
+      "id": 40,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:29:11.348351+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 18,
+      "amount": "2000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 41,
+    "fields": {
+      "id": 41,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:32:15.112063+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 19,
+      "amount": "3000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 42,
+    "fields": {
+      "id": 42,
+      "event_date": "2026-11-11",
+      "entry_timestamp": "2026-11-11 09:34:38.209376+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 20,
+      "amount": "10000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 32,
+    "fields": {
+      "id": 32,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 07:58:12.387355+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 18,
+      "amount": "67.00",
+      "payment_method": "CASH",
+      "reference": "ugj",
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 33,
+    "fields": {
+      "id": 33,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 11:10:15.452651+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 19,
+      "amount": "9000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 34,
+    "fields": {
+      "id": 34,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 11:14:02.415121+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 12,
+      "amount": "40000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 35,
+    "fields": {
+      "id": 35,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 13:22:10.881474+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 13,
+      "amount": "50000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 36,
+    "fields": {
+      "id": 36,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:35:08.294374+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 14,
+      "amount": "30000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 12:17:05.231071+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 7,
+      "amount": "90000.00",
+      "payment_method": "CASH",
+      "reference": "ooo09y5",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 12:46:35.809345+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 8,
+      "amount": "6999.00",
+      "payment_method": "CASH",
+      "reference": "*nfbjbjkd",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 20,
+    "fields": {
+      "id": 20,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:28:18.378207+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 9,
+      "amount": "50000.00",
+      "payment_method": "CASH",
+      "reference": "gh767",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:40:07.381195+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 10,
+      "amount": "65000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 22,
+    "fields": {
+      "id": 22,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:40:38.121082+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 11,
+      "amount": "65000.00",
+      "payment_method": "CASH",
+      "reference": "fhjv",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 13:52:24.873230+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 12,
+      "amount": "40000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 24,
+    "fields": {
+      "id": 24,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:00:51.923094+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 13,
+      "amount": "30000.00",
+      "payment_method": "BANK_TRANSFER",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 25,
+    "fields": {
+      "id": 25,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:10:12.187392+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 14,
+      "amount": "60000.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 26,
+    "fields": {
+      "id": 26,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:32:34.145336+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 10,
+      "amount": "6766.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 27,
+    "fields": {
+      "id": 27,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 15:38:23.881909+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 11,
+      "amount": "1200.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 28,
+    "fields": {
+      "id": 28,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:11:29.450459+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 15,
+      "amount": "100.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 29,
+    "fields": {
+      "id": 29,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:22:10.972852+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 17,
+      "amount": "900.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 30,
+    "fields": {
+      "id": 30,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:22:31.002871+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 16,
+      "amount": "500.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 31,
+    "fields": {
+      "id": 31,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:55:40.204898+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 18,
+      "amount": "3999.00",
+      "payment_method": "CASH",
+      "reference": "",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 08:40:16.574432+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 7,
+      "amount": "1200.00",
+      "payment_method": "CASH",
+      "reference": "dbbnb",
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 08:53:37.891297+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 4,
+      "amount": "6000.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:15:20.668661+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 5,
+      "amount": "3000.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:31:14.724793+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 4,
+      "amount": "490.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:34:02.634462+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 5,
+      "amount": "23455.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:11:50.955725+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 6,
+      "amount": "1000.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:14:02.253232+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 7,
+      "amount": "1000.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:25:26.366461+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 8,
+      "amount": "568.00",
+      "payment_method": "CARD",
+      "reference": null,
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:28:36.874723+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 9,
+      "amount": "67876.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:35:26.956527+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 10,
+      "amount": "45678.00",
+      "payment_method": "CASH",
+      "reference": "wer567",
+      "notes": "Initial payment at expense creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:35:48.626516+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "EXPENSE",
+      "transaction_id": 10,
+      "amount": "5000.00",
+      "payment_method": "CASH",
+      "reference": "bh678",
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:37:14.948981+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 8,
+      "amount": "4500.00",
+      "payment_method": "CASH",
+      "reference": "yhy",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 18:06:39.043255+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 9,
+      "amount": "1000.00",
+      "payment_method": "CASH",
+      "reference": "hj567",
+      "notes": "Initial payment at sale creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 18:09:09.935544+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "PURCHASE",
+      "transaction_id": 6,
+      "amount": "1000.00",
+      "payment_method": "CASH",
+      "reference": "er445",
+      "notes": "Initial payment at purchase creation"
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 1,
+    "fields": {
+      "id": 1,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 10:12:25.489939+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 2,
+      "amount": "566.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 2,
+    "fields": {
+      "id": 2,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 10:41:05.823788+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 6,
+      "amount": "10000.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": null
+    }
+  },
+  {
+    "model": "transactions.payment",
+    "pk": 3,
+    "fields": {
+      "id": 3,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 10:45:40.882382+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "transaction_type": "SALE",
+      "transaction_id": 6,
+      "amount": "100.00",
+      "payment_method": "CASH",
+      "reference": null,
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.flock",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "farm": "farmd",
+      "identifier": "folock n",
+      "breed": "Isa Brown",
+      "arrival_date": "2026-10-30",
+      "age_at_arrival": null,
+      "initial_count": 2000,
+      "stage": "Pullet",
+      "status": "Active",
+      "created_at": "2026-10-30 14:50:01.696687+00:00"
+    }
+  },
+  {
+    "model": "operations.flock",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "farm": "farmd",
+      "identifier": "tester",
+      "breed": "Hy-Line",
+      "arrival_date": "2026-11-13",
+      "age_at_arrival": 78,
+      "initial_count": 8,
+      "stage": "Grower",
+      "status": "Active",
+      "created_at": "2026-11-13 11:50:37.290872+00:00"
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "event_date": "2026-10-30",
+      "entry_timestamp": "2026-10-30 14:53:19.007695+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "30.00",
+      "quantity_damaged": "2.00",
+      "quantity_saleable": "28.00",
+      "unit": null,
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 12:05:15.575166+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "599.00",
+      "quantity_damaged": "235.00",
+      "quantity_saleable": "364.00",
+      "unit": null,
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": "Customer collected the order in two batches. The first 3 crates were picked up in the morning and the remaining crates in the evening after he confirmed the count. He asked for a discount because he buys every week and promised to pay the balance on Friday. Please remind him about the outstanding amount before the next delivery."
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 12:32:55.685566+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "56.00",
+      "quantity_damaged": "8.00",
+      "quantity_saleable": "45.00",
+      "unit": "Crates",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": "this is a noe u dfhbjjb d"
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:51:49.210845+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "500.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "500.00",
+      "unit": "Trays",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": "im so shocked"
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 18:04:44.467250+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "5.00",
+      "quantity_damaged": "1.00",
+      "quantity_saleable": "4.00",
+      "unit": "Crates",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 12:32:40.440197+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "150.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "150.00",
+      "unit": "Crates",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:23:17.535326+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "1000.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "1000.00",
+      "unit": "Loose eggs",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": "vcbbc"
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:42:04.756729+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "Fresh Eggs (Egg)",
+      "quantity_collected": "50.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "50.00",
+      "unit": "Loose eggs",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:52:02.837454+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "egg (Egg)",
+      "quantity_collected": "100.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "100.00",
+      "unit": "Trays",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:56:24.360262+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "egg (Egg)",
+      "quantity_collected": "500.00",
+      "quantity_damaged": "6.00",
+      "quantity_saleable": "494.00",
+      "unit": "Loose eggs",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "event_date": "2026-11-09",
+      "entry_timestamp": "2026-11-09 14:21:43.543663+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "egg (Egg)",
+      "quantity_collected": "180.00",
+      "quantity_damaged": "4.00",
+      "quantity_saleable": "176.00",
+      "unit": "Egg",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "event_date": "2026-11-13",
+      "entry_timestamp": "2026-11-13 12:45:38.758510+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "item": "egg (Egg)",
+      "quantity_collected": "300.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "300.00",
+      "unit": "Egg",
+      "production_cost": "167.40",
+      "cost_per_unit": "0.5580",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 11:53:37.674541+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "item": "egg (Egg)",
+      "quantity_collected": "60.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "60.00",
+      "unit": "Egg",
+      "production_cost": "33.48",
+      "cost_per_unit": "0.5580",
+      "notes": "guisdkgid"
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 11:59:53.569580+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "item": "egg (Egg)",
+      "quantity_collected": "30.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "30.00",
+      "unit": "Egg",
+      "production_cost": "16.74",
+      "cost_per_unit": "0.5580",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 12:01:14.882064+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "item": "egg (Egg)",
+      "quantity_collected": "30.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "30.00",
+      "unit": "Egg",
+      "production_cost": "16.74",
+      "cost_per_unit": "0.5580",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.productionrecord",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 12:03:45.857015+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "item": "egg2 (Egg)",
+      "quantity_collected": "120.00",
+      "quantity_damaged": "0.00",
+      "quantity_saleable": "120.00",
+      "unit": "Egg",
+      "production_cost": "0.00",
+      "cost_per_unit": "0.0000",
+      "notes": null
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 3,
+    "fields": {
+      "id": 3,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:39:32.833397+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "activity_type": "FEED_CONSUMPTION",
+      "item": "Layer Mash (Kilogram)",
+      "quantity": "7.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "gdbjhjdf gdjbdh"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 4,
+    "fields": {
+      "id": 4,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 15:35:28.402013+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "activity_type": "FEED_CONSUMPTION",
+      "item": "Layer Mash (Kilogram)",
+      "quantity": "1.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "Layer mash: 1 Bag"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 5,
+    "fields": {
+      "id": 5,
+      "event_date": "2026-11-13",
+      "entry_timestamp": "2026-11-13 11:35:56.389693+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "activity_type": "MORTALITY",
+      "item": null,
+      "quantity": "67.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "67 birds: i dont know | hvkxf,"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 6,
+    "fields": {
+      "id": 6,
+      "event_date": "2026-11-13",
+      "entry_timestamp": "2026-11-13 11:38:59.286992+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "activity_type": "MEDICATION",
+      "item": null,
+      "quantity": null,
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "paraman (9), next due 26 Nov 2026 | dy,d,"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 7,
+    "fields": {
+      "id": 7,
+      "event_date": "2026-11-13",
+      "entry_timestamp": "2026-11-13 11:40:03.598469+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": null,
+      "activity_type": "FLOCK_CHANGE",
+      "item": null,
+      "quantity": "5.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "Culled: 5 (addad)"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-13",
+      "entry_timestamp": "2026-11-13 13:15:56.042464+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "activity_type": "FEED_CONSUMPTION",
+      "item": "Layer Mash (Kilogram)",
+      "quantity": "1000.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "Layer Mash: 1000 Kilogram | ok"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-13",
+      "entry_timestamp": "2026-11-13 13:17:17.380162+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "activity_type": "MEDICATION",
+      "item": null,
+      "quantity": null,
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "asperin (89), next due 13 Nov 2026 | yh,"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-14",
+      "entry_timestamp": "2026-11-14 15:57:39.843517+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "activity_type": "FEED_CONSUMPTION",
+      "item": "Layer Mash (Kilogram)",
+      "quantity": "5.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "Layer Mash: 5 Kilogram | yea ok"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 08:33:24.375648+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "activity_type": "FEED_CONSUMPTION",
+      "item": "Layer Mash (Kilogram)",
+      "quantity": "6.00",
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "Layer Mash: 6 Kilogram | yea"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 08:47:02.621147+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "activity_type": "FEED_CONSUMPTION",
+      "item": "Layer Mash (Kilogram)",
+      "quantity": "78.00",
+      "unit_cost_at_consumption": "201.3423",
+      "total_cost": "15704.70",
+      "notes": "Layer Mash: 78 Kilogram | year"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 10:25:02.437392+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "folock n",
+      "activity_type": "MEDICATION",
+      "item": null,
+      "quantity": null,
+      "unit_cost_at_consumption": null,
+      "total_cost": "0.00",
+      "notes": "molah (8), next due 16 Nov 2026 | n"
+    }
+  },
+  {
+    "model": "operations.farmactivity",
+    "pk": 28,
+    "fields": {
+      "id": 28,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 17:43:02.976114+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "flock": "tester",
+      "activity_type": "MEDICATION",
+      "item": "paracetamol (Millilitre)",
+      "quantity": "6.00",
+      "unit_cost_at_consumption": "0.0000",
+      "total_cost": "0.00",
+      "notes": "paracetamol (6 ml), next due 16 Nov 2026"
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 40,
+    "fields": {
+      "id": 40,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 12:02:40.283755+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 17,
+      "reason": "MISTAKE",
+      "notes": "b",
+      "changes": [
+        {
+          "field": "quantity_collected",
+          "old_value": 900,
+          "new_value": 30
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 39,
+    "fields": {
+      "id": 39,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 12:02:23.662686+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 18,
+      "reason": "MISTAKE",
+      "notes": "g",
+      "changes": [
+        {
+          "field": "quantity_collected",
+          "old_value": 150,
+          "new_value": 30
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 38,
+    "fields": {
+      "id": 38,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 11:56:42.146579+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 16,
+      "reason": "MISTAKE",
+      "notes": "uixdfbvf",
+      "changes": [
+        {
+          "field": "quantity_damaged",
+          "old_value": 60,
+          "new_value": 0
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 37,
+    "fields": {
+      "id": 37,
+      "event_date": "2026-11-16",
+      "entry_timestamp": "2026-11-16 11:56:07.228284+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 16,
+      "reason": "MISTAKE",
+      "notes": "gdbh",
+      "changes": [
+        {
+          "field": "quantity_collected",
+          "old_value": 16350,
+          "new_value": 60
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 36,
+    "fields": {
+      "id": 36,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:40:31.953147+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "ok",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 34,
+          "new_value": 15
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 35,
+    "fields": {
+      "id": 35,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:40:04.895347+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 14,
+      "reason": "THEFT",
+      "notes": "yea",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 34,
+          "new_value": 5
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 34,
+    "fields": {
+      "id": 34,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:38:57.676538+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 14,
+      "reason": "THEFT",
+      "notes": "its 10 o",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 34,
+          "new_value": 10
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 33,
+    "fields": {
+      "id": 33,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:37:37.579716+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 14,
+      "reason": "THEFT",
+      "notes": "was stolen",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 34,
+          "new_value": 30
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 32,
+    "fields": {
+      "id": 32,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:35:50.863025+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 13,
+      "reason": "MISTAKE",
+      "notes": "yea",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 50,
+          "new_value": 51
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 31,
+    "fields": {
+      "id": 31,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 15:35:24.513776+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "yea",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 30,
+          "new_value": 34
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 30,
+    "fields": {
+      "id": 30,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 14:15:26.552232+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 13,
+      "reason": "MISTAKE",
+      "notes": "yea",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 50,
+          "new_value": 55
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 29,
+    "fields": {
+      "id": 29,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 13:22:33.304275+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Purchase",
+      "target_id": 13,
+      "reason": "MISTAKE",
+      "notes": "mistake",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 50,
+          "new_value": 51
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 28,
+    "fields": {
+      "id": 28,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 11:12:31.484917+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 19,
+      "reason": "MISTAKE",
+      "notes": "\"Typed 5 instead of 10\"",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 5,
+          "new_value": 10
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 27,
+    "fields": {
+      "id": 27,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 11:11:25.545589+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 19,
+      "reason": "MISTAKE",
+      "notes": "\"Typed 10 instead of 5\"",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 10,
+          "new_value": 5
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 26,
+    "fields": {
+      "id": 26,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 08:46:33.466867+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 18,
+      "reason": "THEFT",
+      "notes": "i dont know",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 300,
+          "new_value": 10
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 25,
+    "fields": {
+      "id": 25,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 08:45:23.322361+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 18,
+      "reason": "MISTAKE",
+      "notes": "jxvj",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 400,
+          "new_value": 300
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 24,
+    "fields": {
+      "id": 24,
+      "event_date": "2026-11-10",
+      "entry_timestamp": "2026-11-10 07:57:54.161681+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 18,
+      "reason": "LOSS",
+      "notes": "we lost some money due to arm robbery",
+      "changes": [
+        {
+          "field": "total_amount",
+          "old_value": 160000,
+          "new_value": 150000
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 23,
+    "fields": {
+      "id": 23,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:57:13.787775+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 18,
+      "reason": "MISTAKE",
+      "notes": "ydg",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 500,
+          "new_value": 400
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 22,
+    "fields": {
+      "id": 22,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:21:22.152859+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 16,
+      "reason": "LOSS",
+      "notes": "sol",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 3000,
+          "new_value": 2000
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 21,
+    "fields": {
+      "id": 21,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:15:59.006594+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 13,
+      "reason": "MISTAKE",
+      "notes": "thanks",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 10
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 20,
+    "fields": {
+      "id": 20,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 16:15:27.490604+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 15,
+      "reason": "MISTAKE",
+      "notes": "cgh b",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 50,
+          "new_value": 52
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 19,
+    "fields": {
+      "id": 19,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 15:06:28.764052+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "soh",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 50
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 18,
+    "fields": {
+      "id": 18,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 15:06:05.751472+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 13,
+      "reason": "MISTAKE",
+      "notes": "bjkb",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 78
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 17,
+    "fields": {
+      "id": 17,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 15:00:32.688982+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "hgf",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 50
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 16,
+    "fields": {
+      "id": 16,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:39:26.854574+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "jh",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 40
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 15,
+    "fields": {
+      "id": 15,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:31:12.958184+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "hope its works",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 5
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 14,
+    "fields": {
+      "id": 14,
+      "event_date": "2026-11-06",
+      "entry_timestamp": "2026-11-06 14:11:33.918169+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Sale",
+      "target_id": 14,
+      "reason": "MISTAKE",
+      "notes": "its a mustake thats all",
+      "changes": [
+        {
+          "field": "quantity",
+          "old_value": 60,
+          "new_value": 6
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 13,
+    "fields": {
+      "id": 13,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:48:49.862872+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "FarmActivity",
+      "target_id": 3,
+      "reason": "LOSS",
+      "notes": "fbkhdfj dfgjv m,jkdf dfgdkh  dgjdfbvbdfjv gvj,igynghd dsgv",
+      "changes": [
+        {
+          "field": "notes",
+          "old_value": "Layer mash: 7 Tray | bjdghhdjkfhkghchnb b cbvjk nxgjvbjkv  bhgvjx mbxj vxvh xncxvnvn vsdv xh sngvnsjv gvs hnngh sgbsdfhiwetdjahjxbn c nvmxvnhsd mnxvb mvjbm,bxjbvmdbvmhsdv  gvjvmnbvmb vjvnjvb  vmmmbm",
+          "new_value": "gdbjhjdf gdjbdh"
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 12,
+    "fields": {
+      "id": 12,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 11:47:56.411343+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Flock",
+      "target_id": 8,
+      "reason": "LOSS",
+      "notes": "vjhchjvhjxdnhxv",
+      "changes": [
+        {
+          "field": "stage",
+          "old_value": "Grower",
+          "new_value": "Pullet"
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 11,
+    "fields": {
+      "id": 11,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 10:31:38.634451+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Expense",
+      "target_id": 4,
+      "reason": "DISCREPANCY",
+      "notes": "h b,b",
+      "changes": [
+        {
+          "field": "notes",
+          "old_value": "sdbzvhkvhdvh xh",
+          "new_value": "ydxvh"
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 10,
+    "fields": {
+      "id": 10,
+      "event_date": "2026-11-04",
+      "entry_timestamp": "2026-11-04 08:44:43.822872+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 6,
+      "reason": "THEFT",
+      "notes": "jhhnihnm  bfb mnbnxd",
+      "changes": [
+        {
+          "field": "quantity_damaged",
+          "old_value": 7,
+          "new_value": 8
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 9,
+    "fields": {
+      "id": 9,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 12:43:33.450135+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 6,
+      "reason": "LOSS",
+      "notes": "y is it required",
+      "changes": [
+        {
+          "field": "quantity_damaged",
+          "old_value": 5,
+          "new_value": 7
+        }
+      ]
+    }
+  },
+  {
+    "model": "audit.adjustment",
+    "pk": 8,
+    "fields": {
+      "id": 8,
+      "event_date": "2026-11-02",
+      "entry_timestamp": "2026-11-02 12:43:00.399123+00:00",
+      "classification": "LIVE",
+      "created_by": "helpthefarmers@gmail.com",
+      "farm": "farmd",
+      "target_model": "Production",
+      "target_id": 6,
+      "reason": "LOSS",
+      "notes": "bjbjhbcdcdbyd cjchbjudghdfjjnvhghkkh[ofdhdfhj si  bu mv   jgsvksvsdfgjosnb",
+      "changes": [
+        {
+          "field": "quantity_saleable",
+          "old_value": 51,
+          "new_value": 45
+        }
+      ]
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 1,
+    "fields": {
+      "id": 1,
+      "farm": "farmd",
+      "user": "helpthefarmers@gmail.com",
+      "notification_type": "LOW_STOCK",
+      "title": "Low stock: paracetamol",
+      "message": "paracetamol is down to -6 Millilitre.",
+      "data": {
+        "item_id": 21,
+        "stock": -6.0
+      },
+      "dedupe_key": "low_stock:21:99",
+      "is_read": false,
+      "read_at": null,
+      "created_at": "2026-11-23 11:50:33.945944+00:00"
+    }
+  }
+]

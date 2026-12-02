@@ -1,0 +1,8 @@
+﻿39 objects imported automatically (use -v 2 for details).
+
+LOW_STOCK | Low stock: smellstop | smellstop is down to 3 Bottle.
+LOW_STOCK | Low stock: bb | bb is down to -7 Bottle.
+LOW_STOCK | Low stock: injection | injection is down to 3 Millilitre.
+LOW_STOCK | Low stock: rubmedicine | rubmedicine is down to -6 Dose.
+LOW_STOCK | Low stock: paracetamol | paracetamol is down to -6 Kilogram.
+LOW_STOCK | Low stock: paracetamol | paracetamol is down to -6 Millilitre.

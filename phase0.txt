@@ -1,0 +1,2779 @@
+﻿PHASE 0 EXPORT
+
+===== PYTHON VERSION =====
+Python 3.13.3
+
+===== PIP FREEZE =====
+asgiref==3.12.1
+attrs==26.1.0
+colorama==0.4.6
+Django==6.1.2
+django-cors-headers==4.9.0
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+factory_boy==3.3.3
+Faker==40.43.0
+inflection==0.5.1
+iniconfig==2.3.1
+jsonschema==4.26.0
+jsonschema-specifications==2025.9.1
+packaging==26.3
+pluggy==1.6.0
+psycopg2-binary==2.9.13
+Pygments==2.21.0
+pytest==9.1.1
+pytest-django==4.14.0
+python-dotenv==1.2.4
+PyYAML==6.0.3
+referencing==0.37.0
+rpds-py==2026.9.1
+sqlparse==0.6.0
+tzdata==2026.5
+uritemplate==4.2.0
+
+===== MANAGE.PY CHECK =====
+System check identified no issues (0 silenced).
+
+===== PENDING MODEL CHANGES =====
+No changes detected
+
+===== MIGRATION STATUS =====
+accounts
+ [X] 0001_initial
+ [X] 0002_invitation
+admin
+ [X] 0001_initial
+ [X] 0002_logentry_remove_auto_add
+ [X] 0003_logentry_add_action_flag_choices
+audit
+ [X] 0001_initial
+auth
+ [X] 0001_initial
+ [X] 0002_alter_permission_name_max_length
+ [X] 0003_alter_user_email_max_length
+ [X] 0004_alter_user_username_opts
+ [X] 0005_alter_user_last_login_null
+ [X] 0006_require_contenttypes_0002
+ [X] 0007_alter_validators_add_error_messages
+ [X] 0008_alter_user_username_max_length
+ [X] 0009_alter_user_last_name_max_length
+ [X] 0010_alter_group_name_max_length
+ [X] 0011_update_proxy_permissions
+ [X] 0012_alter_user_first_name_max_length
+catalog
+ [X] 0001_initial
+ [X] 0002_unit_alter_item_base_unit_unitconversion
+ [X] 0003_alter_item_category
+ [X] 0004_item_is_active
+ [X] 0005_stockmovement
+ [X] 0006_item_current_average_cost_item_last_cost_update_and_more
+ [X] 0007_alter_stockmovement_event_date
+contenttypes
+ [X] 0001_initial
+ [X] 0002_remove_content_type_name
+core
+ [X] 0001_initial
+farms
+ [X] 0001_initial
+ [X] 0002_farmsetting
+ [X] 0003_openingposition_openingflockline_openingstockline
+ [X] 0004_farm_farm_type
+operations
+ [X] 0001_initial
+ [X] 0002_flock_age_at_arrival_flock_stage_flock_status_and_more
+ [X] 0003_alter_farmactivity_activity_type
+ [X] 0004_productionrecord_unit
+ [X] 0005_farmactivity_total_cost_and_more
+reports
+ (no migrations)
+sessions
+ [X] 0001_initial
+transactions
+ [X] 0001_initial
+ [X] 0002_alter_expense_options_alter_purchase_options_and_more
+ [X] 0003_alter_purchase_party_alter_sale_party
+ [X] 0004_expense_amount_paid_expense_outstanding_balance_and_more
+ [X] 0005_saleline_unit
+ [X] 0006_purchase_receipt_status_purchaseline_unit
+ [X] 0007_saleline_flock
+ [X] 0008_purchase_total_cost_value_and_more
+users
+ [X] 0001_initial
+
+===== GIT STATUS =====
+ M apps/catalog/models.py
+ M apps/catalog/serializers.py
+ M apps/catalog/views.py
+ M apps/farms/views.py
+ M apps/operations/models.py
+ M apps/operations/serializers.py
+ M apps/operations/views.py
+ M apps/transactions/models.py
+ M apps/transactions/serializers.py
+ M apps/transactions/views.py
+ M config/settings/base.py
+ M config/urls.py
+?? api_conventions.txt
+?? apps/catalog/migrations/0006_item_current_average_cost_item_last_cost_update_and_more.py
+?? apps/catalog/migrations/0007_alter_stockmovement_event_date.py
+?? apps/operations/migrations/0005_farmactivity_total_cost_and_more.py
+?? apps/reports/
+?? apps/transactions/migrations/0008_purchase_total_cost_value_and_more.py
+?? apps_overview.txt
+?? context_dump.txt
+?? core/reports.py
+?? docs_list.txt
+?? found_refs.txt
+?? migrations_list.txt
+?? phase0.txt
+?? structure.txt
+?? v_accounts.txt
+?? v_audit.txt
+?? v_catalog.txt
+?? v_farms.txt
+?? v_operations.txt
+?? v_transactions.txt
+?? views_reports.txt
+
+===== GIT LOG =====
+ce568f9  panick comit
+55e639e something i pushed on wednesday
+0968aab test: add golden path integration test proving Sprint 2 auth and tenancy
+8629ef2 feat: complete Sprint 2 scaffolding, auth system, and all 7 category models
+38b7b2c 2nd commit
+359de3c Initial commit: Sprint 1 backend foundation, custom user model, and walking skeleton
+
+===== PYTHON FILE LIST =====
+.\manage.py
+.\apps\__init__.py
+.\apps\accounts\admin.py
+.\apps\accounts\apps.py
+.\apps\accounts\models.py
+.\apps\accounts\serializers.py
+.\apps\accounts\tests.py
+.\apps\accounts\test_integration.py
+.\apps\accounts\views.py
+.\apps\accounts\__init__.py
+.\apps\accounts\tests\test_integration.py
+.\apps\accounts\tests\__init__.py
+.\apps\audit\admin.py
+.\apps\audit\apps.py
+.\apps\audit\models.py
+.\apps\audit\serializers.py
+.\apps\audit\tests.py
+.\apps\audit\urls.py
+.\apps\audit\views.py
+.\apps\audit\__init__.py
+.\apps\catalog\admin.py
+.\apps\catalog\apps.py
+.\apps\catalog\models.py
+.\apps\catalog\serializers.py
+.\apps\catalog\tests.py
+.\apps\catalog\views.py
+.\apps\catalog\__init__.py
+.\apps\farms\admin.py
+.\apps\farms\apps.py
+.\apps\farms\models.py
+.\apps\farms\serializers.py
+.\apps\farms\tests.py
+.\apps\farms\urls.py
+.\apps\farms\views.py
+.\apps\farms\__init__.py
+.\apps\operations\admin.py
+.\apps\operations\apps.py
+.\apps\operations\models.py
+.\apps\operations\serializers.py
+.\apps\operations\tests.py
+.\apps\operations\urls.py
+.\apps\operations\views.py
+.\apps\operations\__init__.py
+.\apps\reports\admin.py
+.\apps\reports\apps.py
+.\apps\reports\models.py
+.\apps\reports\tests.py
+.\apps\reports\urls.py
+.\apps\reports\views.py
+.\apps\reports\__init__.py
+.\apps\transactions\admin.py
+.\apps\transactions\apps.py
+.\apps\transactions\models.py
+.\apps\transactions\serializers.py
+.\apps\transactions\tests.py
+.\apps\transactions\views.py
+.\apps\transactions\__init__.py
+.\apps\users\apps.py
+.\apps\users\models.py
+.\apps\users\tests\test_models.py
+.\apps\users\tests\__init__.py
+.\config\asgi.py
+.\config\urls.py
+.\config\wsgi.py
+.\config\__init__.py
+.\config\settings\base.py
+.\config\settings\local.py
+.\config\settings\production.py
+.\config\settings\__init__.py
+.\core\admin.py
+.\core\exceptions.py
+.\core\models.py
+.\core\permissions.py
+.\core\reports.py
+.\core\tests.py
+.\core\__init__.py
+
+===== TEST RUN =====
+python : Traceback (most recent call last):
+At line:31 char:18
++ Run "TEST RUN" { python manage.py test --verbosity 2 }
++                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\user\Desktop\farm-management-backend\manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\user\Desktop\farm-management-backend\manage.py", line 18, in main
+    execute_from_command_line(sys.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\core\management\__init__.py", line 443, in 
+execute_from_command_line
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\core\management\__init__.py", line 437, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\core\management\commands\test.py", line 24, in run_from_argv
+    super().run_from_argv(argv)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\core\management\base.py", line 422, in run_from_argv
+    self.execute(*args, **cmd_options)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\core\management\base.py", line 466, in execute
+    output = self.handle(*args, **options)
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\core\management\commands\test.py", line 63, in handle
+    failures = test_runner.run_tests(test_labels)
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\test\runner.py", line 1119, in run_tests
+    suite = self.build_suite(test_labels)
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\test\runner.py", line 975, in build_suite
+    tests = self.load_tests_for_label(label, discover_kwargs)
+  File "C:\Users\user\Desktop\farm-management-backend\venv\Lib\site-packages\django\test\runner.py", line 956, in load_tests_for_label
+    tests = self.test_loader.discover(start_dir=label, **kwargs)
+  File "C:\Program Files\Python313\Lib\unittest\loader.py", line 310, in discover
+    tests = list(self._find_tests(start_dir, pattern))
+  File "C:\Program Files\Python313\Lib\unittest\loader.py", line 374, in _find_tests
+    yield from self._find_tests(full_path, pattern)
+  File "C:\Program Files\Python313\Lib\unittest\loader.py", line 374, in _find_tests
+    yield from self._find_tests(full_path, pattern)
+  File "C:\Program Files\Python313\Lib\unittest\loader.py", line 366, in _find_tests
+    tests, should_recurse = self._find_test_path(full_path, pattern)
+                            ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "C:\Program Files\Python313\Lib\unittest\loader.py", line 418, in _find_test_path
+    raise ImportError(
+        msg % (mod_name, module_dir, expected_dir))
+ImportError: 'tests' module incorrectly imported from 'C:\\Users\\user\\Desktop\\farm-management-backend\\apps\\accounts\\tests'. Expected 
+'C:\\Users\\user\\Desktop\\farm-management-backend\\apps\\accounts'. Is this module globally installed?
+
+===== FILE: manage.py =====
+#!/usr/bin/env python
+"""Django's command-line utility for administrative tasks."""
+import os
+import sys
+
+
+def main():
+    """Run administrative tasks."""
+    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+    try:
+        from django.core.management import execute_from_command_line
+    except ImportError as exc:
+        raise ImportError(
+            "Couldn't import Django. Are you sure it's installed and "
+            "available on your PYTHONPATH environment variable? Did you "
+            "forget to activate a virtual environment?"
+        ) from exc
+    execute_from_command_line(sys.argv)
+
+
+if __name__ == '__main__':
+    main()
+
+===== FILE: .\config\asgi.py =====
+"""
+ASGI config for config project.
+
+It exposes the ASGI callable as a module-level variable named ``application``.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/6.1/howto/deployment/asgi/
+"""
+
+import os
+
+from django.core.asgi import get_asgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+
+application = get_asgi_application()
+
+===== FILE: .\config\urls.py =====
+from django.contrib import admin
+from django.urls import path, include  # <-- Added 'include' here
+from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+import os
+
+from apps.accounts.views import (
+    RegisterView, LoginView, LogoutView, MeView,
+    InviteUserView, AcceptInvitationView, FarmMembersView,
+    PasswordResetRequestView, PasswordResetConfirmView
+)
+from apps.farms.views import (
+    CreateFarmView, OpeningPositionCreateView, DashboardStatsView,
+    InventoryStatsView, InventoryTrendView, InventoryByCategoryView,
+)
+from apps.catalog.views import (
+    UnitListCreateView, ItemListCreateView, ItemRetrieveUpdateDestroyView,
+    UnitConversionListCreateView, UnitConversionRetrieveUpdateDestroyView,
+    PartyListCreateView, StockMovementListView, StockAdjustmentView
+)
+from apps.operations.views import (
+    FlockListCreateView, ProductionRecordListCreateView,
+    ProductionRecordRetrieveUpdateDestroyView, FarmActivityListCreateView,
+    ProductionStatsView, ProductionTrendView,
+    FlockStatsView, FlockByStageView,
+    ActivityStatsView, ActivityTrendView,
+)
+from apps.transactions.views import (
+    PurchaseListCreateView, PurchaseRetrieveUpdateDestroyView,
+    SaleListCreateView, SaleRetrieveUpdateDestroyView,
+    ExpenseListCreateView, PaymentCreateView,
+    SalesStatsView, SalesTrendView, SalesByCustomerView,
+    PurchaseStatsView, PurchaseTrendView,
+    ExpenseStatsView, ExpenseTrendView, ExpenseByCategoryView,
+)
+from apps.audit.views import AdjustmentCreateView, AdjustmentListView
+
+
+@api_view(['GET'])
+def health_check(request):
+    return Response({
+        "status": "ok",
+        "version": "1.0",
+        "environment": os.environ.get('DJANGO_SETTINGS_ENV', 'local')
+    })
+
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('api/health/', health_check, name='health-check'),
+
+    # Auth
+    path('api/auth/register/', RegisterView.as_view(), name='auth-register'),
+    path('api/auth/login/', LoginView.as_view(), name='auth-login'),
+    path('api/auth/logout/', LogoutView.as_view(), name='auth-logout'),
+    path('api/auth/me/', MeView.as_view(), name='auth-me'),
+    path('api/auth/password-reset/request/', PasswordResetRequestView.as_view(), name='password-reset-request'),
+    path('api/auth/password-reset/confirm/', PasswordResetConfirmView.as_view(), name='password-reset-confirm'),
+    path('api/invitations/', InviteUserView.as_view(), name='invite-user'),
+    path('api/invitations/accept/', AcceptInvitationView.as_view(), name='accept-invitation'),
+
+    # Farm
+    path('api/farms/', CreateFarmView.as_view(), name='create-farm'),
+    path('api/farms/<int:farm_pk>/members/', FarmMembersView.as_view(), name='farm-members'),
+    path('api/farms/<int:farm_pk>/opening-position/', OpeningPositionCreateView.as_view(), name='opening-position'),
+    path('api/farms/<int:farm_pk>/dashboard/', DashboardStatsView.as_view(), name='farm-dashboard'),
+    
+    # NEW: Reports Engine (All 12 advanced reports)
+    path('api/farms/<int:farm_pk>/reports/', include('apps.reports.urls')),
+
+    # Catalog
+    path('api/units/', UnitListCreateView.as_view(), name='units'),
+    path('api/farms/<int:farm_pk>/items/', ItemListCreateView.as_view(), name='farm-items'),
+    path('api/farms/<int:farm_pk>/items/<int:pk>/', ItemRetrieveUpdateDestroyView.as_view(), name='item-detail'),
+    path('api/farms/<int:farm_pk>/items/<int:item_pk>/movements/', StockMovementListView.as_view(), name='item-stock-movements'),
+    path('api/farms/<int:farm_pk>/items/<int:item_pk>/conversions/', UnitConversionListCreateView.as_view(), name='item-conversions'),
+    path('api/farms/<int:farm_pk>/items/<int:item_pk>/conversions/<int:pk>/', UnitConversionRetrieveUpdateDestroyView.as_view(), name='conversion-detail'),
+    path('api/farms/<int:farm_pk>/stock-adjust/', StockAdjustmentView.as_view(), name='stock-adjust'),
+    path('api/farms/<int:farm_pk>/parties/', PartyListCreateView.as_view(), name='farm-parties'),
+
+    # Inventory report
+    path('api/farms/<int:farm_pk>/inventory/stats/', InventoryStatsView.as_view(), name='inventory-stats'),
+    path('api/farms/<int:farm_pk>/inventory/trend/', InventoryTrendView.as_view(), name='inventory-trend'),
+    path('api/farms/<int:farm_pk>/inventory/by-category/', InventoryByCategoryView.as_view(), name='inventory-by-category'),
+
+    # Operations
+    path('api/farms/<int:farm_pk>/flocks/', FlockListCreateView.as_view(), name='farm-flocks'),
+    path('api/farms/<int:farm_pk>/flocks/stats/', FlockStatsView.as_view(), name='flock-stats'),
+    path('api/farms/<int:farm_pk>/flocks/by-stage/', FlockByStageView.as_view(), name='flock-by-stage'),
+
+    path('api/farms/<int:farm_pk>/production/stats/', ProductionStatsView.as_view(), name='production-stats'),
+    path('api/farms/<int:farm_pk>/production/trend/', ProductionTrendView.as_view(), name='production-trend'),
+    path('api/farms/<int:farm_pk>/production/', ProductionRecordListCreateView.as_view(), name='farm-production'),
+    path('api/farms/<int:farm_pk>/production/<int:pk>/', ProductionRecordRetrieveUpdateDestroyView.as_view(), name='production-detail'),
+
+    path('api/farms/<int:farm_pk>/activities/stats/', ActivityStatsView.as_view(), name='activity-stats'),
+    path('api/farms/<int:farm_pk>/activities/trend/', ActivityTrendView.as_view(), name='activity-trend'),
+    path('api/farms/<int:farm_pk>/activities/', FarmActivityListCreateView.as_view(), name='farm-activities'),
+
+    # Transactions
+    path('api/farms/<int:farm_pk>/sales/stats/', SalesStatsView.as_view(), name='sales-stats'),
+    path('api/farms/<int:farm_pk>/sales/trend/', SalesTrendView.as_view(), name='sales-trend'),
+    path('api/farms/<int:farm_pk>/sales/by-customer/', SalesByCustomerView.as_view(), name='sales-by-customer'),
+    path('api/farms/<int:farm_pk>/sales/', SaleListCreateView.as_view(), name='farm-sales'),
+    path('api/farms/<int:farm_pk>/sales/<int:pk>/', SaleRetrieveUpdateDestroyView.as_view(), name='sale-detail'),
+
+    path('api/farms/<int:farm_pk>/purchases/stats/', PurchaseStatsView.as_view(), name='purchase-stats'),
+    path('api/farms/<int:farm_pk>/purchases/trend/', PurchaseTrendView.as_view(), name='purchase-trend'),
+    path('api/farms/<int:farm_pk>/purchases/', PurchaseListCreateView.as_view(), name='farm-purchases'),
+    path('api/farms/<int:farm_pk>/purchases/<int:pk>/', PurchaseRetrieveUpdateDestroyView.as_view(), name='purchase-detail'),
+
+    path('api/farms/<int:farm_pk>/expenses/stats/', ExpenseStatsView.as_view(), name='expense-stats'),
+    path('api/farms/<int:farm_pk>/expenses/trend/', ExpenseTrendView.as_view(), name='expense-trend'),
+    path('api/farms/<int:farm_pk>/expenses/by-category/', ExpenseByCategoryView.as_view(), name='expense-by-category'),
+    path('api/farms/<int:farm_pk>/expenses/', ExpenseListCreateView.as_view(), name='farm-expenses'),
+
+    path('api/farms/<int:farm_pk>/payments/', PaymentCreateView.as_view(), name='farm-payments'),
+
+    # Audit
+    path('api/farms/<int:farm_pk>/adjustments/', AdjustmentListView.as_view(), name='farm-adjustments'),
+    path('api/farms/<int:farm_pk>/adjustments/create/', AdjustmentCreateView.as_view(), name='farm-adjustment-create'),
+
+    # Docs
+    path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
+    path('api/docs/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
+]
+
+===== FILE: .\config\wsgi.py =====
+"""
+WSGI config for config project.
+
+It exposes the WSGI callable as a module-level variable named ``application``.
+
+For more information on this file, see
+https://docs.djangoproject.com/en/6.1/howto/deployment/wsgi/
+"""
+
+import os
+
+from django.core.wsgi import get_wsgi_application
+
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'config.settings')
+
+application = get_wsgi_application()
+
+===== FILE: .\config\__init__.py =====
+
+===== FILE: .\config\settings\base.py =====
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+
+load_dotenv(BASE_DIR / '.env')
+
+SECRET_KEY = os.environ.get('SECRET_KEY', 'unsafe-default-key')
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
+
+# 1. ALLOWED_HOSTS: Add your laptop's local IP so it accepts requests from the network
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '192.168.5.5', '0.0.0.0']
+
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+
+    # Third-party
+    'rest_framework',
+    'corsheaders',
+    'drf_spectacular',
+
+    # Local apps
+    'core',
+    'apps.users',
+    'apps.accounts',
+    'apps.farms',
+    'apps.catalog',
+    'apps.transactions',
+    'apps.operations',
+    'apps.audit',
+    'apps.reports',
+]
+
+MIDDLEWARE = [
+    'corsheaders.middleware.CorsMiddleware',  # Keep first: must run before anything that can return a response
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.debug',
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+            ],
+        },
+    },
+]
+
+ROOT_URLCONF = 'config.urls'
+WSGI_APPLICATION = 'config.wsgi.application'
+
+# 2. CORS CONFIGURATION
+# Allow the frontend origins (5500 = VS Code Live Server / python http.server)
+CORS_ALLOWED_ORIGINS = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://192.168.5.4:3000",
+    "http://192.168.5.8:5173",
+]
+
+# 3. CRITICAL for Session/Cookie Authentication across different origins
+CORS_ALLOW_CREDENTIALS = True
+
+CSRF_TRUSTED_ORIGINS = [
+    "http://127.0.0.1:5500",
+    "http://localhost:5500",
+]
+
+CSRF_COOKIE_HTTPONLY = False   # JS must be able to read csrftoken
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_RENDERER_CLASSES': (
+        'rest_framework.renderers.JSONRenderer',
+    ),
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.SessionAuthentication',
+    ),
+    'EXCEPTION_HANDLER': 'core.exceptions.custom_exception_handler',
+    # Point 6: Consistent pagination and ordering
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 20,
+    'DEFAULT_FILTER_BACKENDS': (
+        'rest_framework.filters.OrderingFilter',
+    ),
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Farm Management Platform API',
+    'DESCRIPTION': 'Initial focus: Layer poultry and egg production',
+    'VERSION': '1.0.0',
+}
+
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'Africa/Lagos'
+USE_I18N = True
+USE_TZ = True
+
+STATIC_URL = 'static/'
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# CRITICAL: Custom User Model (Must be set before first migration)
+AUTH_USER_MODEL = 'users.User'
+
+===== FILE: .\config\settings\local.py =====
+from .base import *
+
+DEBUG = True
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+===== FILE: .\config\settings\production.py =====
+from .base import *
+
+DEBUG = False
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '').split(',')
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': os.environ.get('POSTGRES_DB', 'farm_db'),
+        'USER': os.environ.get('POSTGRES_USER', 'postgres'),
+        'PASSWORD': os.environ.get('POSTGRES_PASSWORD', 'password'),
+        'HOST': os.environ.get('POSTGRES_HOST', 'localhost'),
+        'PORT': os.environ.get('POSTGRES_PORT', '5432'),
+    }
+}
+
+===== FILE: .\config\settings\__init__.py =====
+import os
+
+env = os.environ.get('DJANGO_SETTINGS_ENV', 'local')
+
+if env == 'production':
+    from .production import *
+else:
+    from .local import *
+
+===== FILE: .\core\admin.py =====
+from django.contrib import admin
+from .models import AuditEvent
+
+@admin.register(AuditEvent)
+class AuditEventAdmin(admin.ModelAdmin):
+    list_display = ('actor', 'farm', 'action', 'timestamp')
+    list_filter = ('action', 'timestamp')
+    readonly_fields = ('actor', 'farm', 'action', 'details', 'timestamp')
+
+===== FILE: .\core\exceptions.py =====
+from rest_framework.views import exception_handler
+from rest_framework.exceptions import ValidationError
+
+def custom_exception_handler(exc, context):
+    """
+    Custom exception handler to match the API Conventions (S1-15).
+    Format:
+    {
+        "error": {
+            "code": "validation_error",
+            "message": "Please correct the highlighted fields.",
+            "fields": { ... }
+        }
+    }
+    """
+    # Call REST framework's default exception handler first
+    response = exception_handler(exc, context)
+
+    if response is not None:
+        # Restructure the response data
+        if isinstance(exc, ValidationError):
+            # DRF returns a dict of lists for field errors
+            response.data = {
+                "error": {
+                    "code": "validation_error",
+                    "message": "Please correct the highlighted fields.",
+                    "fields": response.data
+                }
+            }
+        else:
+            # For other errors (404, 403, etc.)
+            response.data = {
+                "error": {
+                    "code": response.status_code,
+                    "message": response.data.get('detail', 'An error occurred.')
+                }
+            }
+            
+    return response
+
+===== FILE: .\core\models.py =====
+from django.db import models
+from django.conf import settings
+
+class BaseModel(models.Model):
+    """
+    Abstract base model for all transactional records.
+    Enforces SRS 7.3 (Event date vs Entry timestamp) and SRS 11 (Classification).
+    """
+    
+    class ClassificationChoices(models.TextChoices):
+        OPENING = 'OPENING', 'Opening'
+        HISTORICAL = 'HISTORICAL', 'Historical'
+        LIVE = 'LIVE', 'Live'
+
+    # SRS 7.3: When the farm activity actually happened (chosen by user)
+    event_date = models.DateField(
+        help_text="The date the farm activity actually occurred."
+    )
+    
+    # SRS 7.3: When the system received the record (auto-generated)
+    entry_timestamp = models.DateTimeField(
+        auto_now_add=True, 
+        help_text="System timestamp when this record was created."
+    )
+    
+    # SRS 11: Distinguishes opening, historical, and live records
+    classification = models.CharField(
+        max_length=10,
+        choices=ClassificationChoices.choices,
+        default=ClassificationChoices.LIVE,
+        help_text="Record classification: Opening, Historical, or Live."
+    )
+
+    # SRS 7.3: Automatic attribution
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        related_name='%(class)s_created',
+        null=True, # Null allowed for initial setup scripts
+        help_text="The user who created this record."
+    )
+
+    class Meta:
+        abstract = True # This ensures no database table is created for BaseModel itself
+
+
+class AuditEvent(models.Model):
+    """
+    Append-only log for important actions (role changes, farm creation, etc.).
+    """
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL, 
+        on_delete=models.PROTECT, 
+        help_text="The user who performed the action."
+    )
+    farm = models.ForeignKey(
+        'farms.Farm', 
+        on_delete=models.SET_NULL, 
+        null=True, 
+        blank=True,
+        help_text="The farm context, if applicable."
+    )
+    action = models.CharField(max_length=100, help_text="e.g., 'role_change', 'farm_created'")
+    details = models.JSONField(default=dict, blank=True, help_text="Stores previous/new values or context.")
+    timestamp = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'audit_events'
+        ordering = ['-timestamp']
+
+    def __str__(self):
+        return f"{self.actor.email} - {self.action} at {self.timestamp}"
+
+===== FILE: .\core\permissions.py =====
+from rest_framework import permissions
+from apps.farms.models import FarmMembership
+
+class IsFarmMember(permissions.BasePermission):
+    """
+    Allows access only if the user has ANY membership in the target farm.
+    Used for read-only or general farm endpoints.
+    """
+    def has_permission(self, request, view):
+        if not request.user.is_authenticated:
+            return False
+        
+        # Look for farm_pk in the URL (e.g., /api/farms/<farm_pk>/items/)
+        # If it's a farm-level endpoint, it might just be 'pk'
+        farm_pk = view.kwargs.get('farm_pk') or view.kwargs.get('pk')
+        
+        if not farm_pk:
+            return True # Let the view handle queryset scoping if no farm_pk in URL
+
+        return FarmMembership.objects.filter(
+            user=request.user,
+            farm_id=farm_pk
+        ).exists()
+
+class IsOwnerOrAdmin(permissions.BasePermission):
+    """
+    Allows access ONLY if the user is an Owner or Administrator of the target farm.
+    Used for sensitive actions like inviting users or changing settings.
+    """
+    def has_permission(self, request, view):
+        if not request.user.is_authenticated:
+            return False
+            
+        farm_pk = view.kwargs.get('farm_pk') or view.kwargs.get('pk')
+        if not farm_pk:
+            return False
+            
+        return FarmMembership.objects.filter(
+            user=request.user,
+            farm_id=farm_pk,
+            role__in=[FarmMembership.RoleChoices.OWNER, FarmMembership.RoleChoices.ADMINISTRATOR]
+        ).exists()
+
+===== FILE: .\core\reports.py =====
+"""Shared helpers for report/stats endpoints (date ranges, trends, chart series)."""
+from datetime import date, datetime, timedelta
+
+from django.db.models import Count, Sum
+from django.db.models.functions import TruncMonth
+from django.utils import timezone
+
+
+def parse_range(request, default_days=30):
+    """Return (start_date, end_date, days, group_by).
+
+    Accepts ?start_date=YYYY-MM-DD&end_date=YYYY-MM-DD, or ?days=N.
+    Falls back to the last `default_days` days. Long ranges auto-switch to
+    month grouping so charts stay readable.
+    """
+    group_by = (request.query_params.get("group_by") or "").strip().lower()
+    start = request.query_params.get("start_date")
+    end = request.query_params.get("end_date")
+
+    if start and end:
+        try:
+            start_date = datetime.strptime(start, "%Y-%m-%d").date()
+            end_date = datetime.strptime(end, "%Y-%m-%d").date()
+        except ValueError:
+            start_date = end_date = None
+
+        if start_date and end_date:
+            if end_date < start_date:
+                start_date, end_date = end_date, start_date
+        else:
+            days = int(request.query_params.get("days", default_days) or default_days)
+            end_date = timezone.now().date()
+            start_date = end_date - timedelta(days=days - 1)
+    else:
+        days = int(request.query_params.get("days", default_days) or default_days)
+        end_date = timezone.now().date()
+        start_date = end_date - timedelta(days=days - 1)
+
+    days = (end_date - start_date).days + 1
+
+    if group_by not in ("day", "month"):
+        group_by = "day"
+    if group_by == "day" and days > 60:
+        group_by = "month"
+
+    return start_date, end_date, days, group_by
+
+
+def previous_period(start_date, days):
+    """The equal-length window immediately before the current one."""
+    prev_end = start_date - timedelta(days=1)
+    prev_start = prev_end - timedelta(days=days - 1)
+    return prev_start, prev_end
+
+
+def trend_pct(current, previous):
+    """Percent change vs the previous period. 0 when there is no baseline."""
+    current = float(current or 0)
+    previous = float(previous or 0)
+    if previous == 0:
+        return 0.0
+    return round(((current - previous) / previous) * 100, 1)
+
+
+def period_meta(start_date, end_date, days, group_by):
+    return {
+        "start_date": start_date.isoformat(),
+        "end_date": end_date.isoformat(),
+        "days": days,
+        "group_by": group_by,
+    }
+
+
+def fill_series(queryset, start_date, end_date, group_by, value_fields):
+    """Build a zero-filled time series from a date-filtered queryset.
+
+    value_fields: {output_key: aggregate_expr} e.g. {"collected": Sum("quantity_collected")}
+    Returns [{date, <output_key>: float, ...}, ...] with gaps filled as 0.
+    """
+    if group_by == "month":
+        rows = (
+            queryset.annotate(bucket=TruncMonth("event_date"))
+            .values("bucket")
+            .annotate(**value_fields)
+            .order_by("bucket")
+        )
+        buckets = []
+        y, m = start_date.year, start_date.month
+        while True:
+            b = date(y, m, 1)
+            if b > end_date:
+                break
+            buckets.append(b)
+            m += 1
+            if m == 13:
+                m, y = 1, y + 1
+    else:
+        rows = (
+            queryset.values("event_date")
+            .annotate(**value_fields)
+            .order_by("event_date")
+        )
+        buckets = [start_date + timedelta(days=i) for i in range((end_date - start_date).days + 1)]
+
+    data_map = {}
+    for r in rows:
+        key = r.get("bucket") or r.get("event_date")
+        if key is not None:
+            data_map[key] = r
+
+    series = []
+    for b in buckets:
+        r = data_map.get(b)
+        item = {"date": b.isoformat()}
+        for k in value_fields:
+            item[k] = float((r.get(k) if r else 0) or 0)
+        series.append(item)
+    return series
+
+
+def breakdown(queryset, label_field, value_field, limit=8):
+    """Top-N groups by a label field. Returns [{label, value, pct}, ...]."""
+    rows = (
+        queryset.values(label_field)
+        .annotate(value=Sum(value_field))
+        .order_by("-value")
+    )
+    total = sum(float(r["value"] or 0) for r in rows) or 0.0
+    out = []
+    for r in rows[:limit]:
+        v = float(r["value"] or 0)
+        label = r[label_field]
+        out.append({
+            "label": (label if label not in (None, "") else "Uncategorized"),
+            "value": v,
+            "pct": round((v / total * 100) if total else 0.0, 1),
+        })
+    return out, total
+
+===== FILE: .\core\tests.py =====
+from django.test import TestCase
+from core.models import BaseModel
+
+class BaseModelTests(TestCase):
+    def test_base_model_is_abstract(self):
+        """Ensure BaseModel does not create its own database table."""
+        self.assertTrue(BaseModel._meta.abstract)
+
+    def test_base_model_has_required_fields(self):
+        """Ensure BaseModel enforces SRS 7.3 and SRS 11 fields."""
+        self.assertTrue(hasattr(BaseModel, 'event_date'))
+        self.assertTrue(hasattr(BaseModel, 'entry_timestamp'))
+        self.assertTrue(hasattr(BaseModel, 'classification'))
+        self.assertTrue(hasattr(BaseModel, 'created_by'))
+
+===== FILE: .\core\__init__.py =====
+
+===== FILE: apps\users\models.py =====
+from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.db import models
+
+class UserManager(BaseUserManager):
+    def create_user(self, email, full_name, password=None, **extra_fields):
+        if not email:
+            raise ValueError('The Email field must be set')
+        email = self.normalize_email(email)
+        user = self.model(email=email, full_name=full_name, **extra_fields)
+        user.set_password(password)
+        user.save(using=self._db)
+        return user
+
+    def create_superuser(self, email, full_name, password=None, **extra_fields):
+        extra_fields.setdefault('is_staff', True)
+        extra_fields.setdefault('is_superuser', True)
+        return self.create_user(email, full_name, password, **extra_fields)
+
+class User(AbstractBaseUser, PermissionsMixin):
+    email = models.EmailField(unique=True)
+    full_name = models.CharField(max_length=255)
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)
+    date_joined = models.DateTimeField(auto_now_add=True)
+
+    objects = UserManager()
+
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['full_name']
+
+    class Meta:
+        db_table = 'users'
+        verbose_name = 'User'
+        verbose_name_plural = 'Users'
+
+    def __str__(self):
+        return self.email
+
+===== FILE: apps\farms\models.py =====
+from django.db import models
+from django.conf import settings
+from apps.accounts.models import Account
+from core.models import BaseModel
+
+class Farm(models.Model):
+    """
+    A specific farm workspace. Belongs to an Account.
+    """
+    class FarmTypeChoices(models.TextChoices):
+        LAYERS = 'layers', 'Egg Production (Layers)'
+        BROILERS = 'broilers', 'Meat Birds (Broilers)'
+        BOTH = 'both', 'Both Layers & Broilers'
+
+    account = models.ForeignKey(
+        Account, 
+        on_delete=models.CASCADE, 
+        related_name='farms'
+    )
+    name = models.CharField(max_length=255)
+    location = models.CharField(max_length=255, blank=True, null=True)
+    contact_info = models.CharField(max_length=255, blank=True, null=True)
+    
+    # NEW FIELD: Farm Type
+    farm_type = models.CharField(
+        max_length=20,
+        choices=FarmTypeChoices.choices,
+        default=FarmTypeChoices.LAYERS,
+        help_text="Type of farm operations"
+    )
+    
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        db_table = 'farms'
+
+    def __str__(self):
+        return self.name
+
+class FarmMembership(models.Model):
+    """
+    Links a User to a specific Farm with a role.
+    This allows an Owner to give a user access to only Farm A, but not Farm B.
+    """
+    class RoleChoices(models.TextChoices):
+        OWNER = 'OWNER', 'Owner'
+        ADMINISTRATOR = 'ADMINISTRATOR', 'Administrator'
+        FARM_MANAGER = 'FARM_MANAGER', 'Farm Manager'
+        ACCOUNTANT = 'ACCOUNTANT', 'Accountant'
+        STAFF = 'STAFF', 'Staff'
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, 
+        on_delete=models.CASCADE, 
+        related_name='farm_memberships'
+    )
+    farm = models.ForeignKey(
+        Farm, 
+        on_delete=models.CASCADE, 
+        related_name='memberships'
+    )
+    role = models.CharField(
+        max_length=20, 
+        choices=RoleChoices.choices, 
+        default=RoleChoices.STAFF
+    )
+    joined_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'farm_memberships'
+        unique_together = ('user', 'farm')
+
+    def __str__(self):
+        return f"{self.user.email} - {self.farm.name} ({self.role})"
+
+class FarmSetting(models.Model):
+    """
+    Stores farm-specific preferences (Currency, Timezone, Units).
+    Created automatically when a Farm is created.
+    """
+    farm = models.OneToOneField(Farm, on_delete=models.CASCADE, related_name='settings')
+    currency = models.CharField(max_length=3, default='NGN', help_text="ISO currency code (e.g., NGN, USD)")
+    timezone = models.CharField(max_length=50, default='Africa/Lagos')
+    unit_system = models.CharField(max_length=10, default='metric')
+
+    class Meta:
+        db_table = 'farm_settings'
+
+    def __str__(self):
+        return f"Settings for {self.farm.name}"
+
+# --- SPRINT 3 MODELS: OPENING POSITION ---
+
+class OpeningPosition(BaseModel):
+    """
+    The starting snapshot of a farm (birds, stock, balances).
+    Inherits from BaseModel to capture event_date (opening date), 
+    entry_timestamp, and created_by automatically.
+    """
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='opening_positions')
+    status = models.CharField(max_length=20, choices=[('DRAFT', 'Draft'), ('CONFIRMED', 'Confirmed')], default='DRAFT')
+
+    class Meta:
+        db_table = 'farms_opening_positions'
+
+    def __str__(self):
+        return f"Opening Position for {self.farm.name} on {self.event_date}"
+
+class OpeningFlockLine(models.Model):
+    """Starting bird count for a specific flock."""
+    position = models.ForeignKey(OpeningPosition, on_delete=models.CASCADE, related_name='flock_lines')
+    identifier = models.CharField(max_length=50, help_text="e.g., 'Flock A'")
+    initial_count = models.PositiveIntegerField()
+
+    class Meta:
+        db_table = 'farms_opening_flock_lines'
+
+class OpeningStockLine(models.Model):
+    """Starting stock quantity for a specific item."""
+    position = models.ForeignKey(OpeningPosition, on_delete=models.CASCADE, related_name='stock_lines')
+    # String reference prevents circular import with apps.catalog.models
+    item = models.ForeignKey('catalog.Item', on_delete=models.PROTECT)
+    quantity = models.DecimalField(max_digits=10, decimal_places=2)
+
+    class Meta:
+        db_table = 'farms_opening_stock_lines'
+
+===== FILE: apps\catalog\models.py =====
+from django.db import models
+from apps.farms.models import Farm
+from core.models import BaseModel
+
+class Unit(models.Model):
+    """
+    Standard units of measurement (e.g., kg, bag, crate, egg, litre).
+    """
+    name = models.CharField(max_length=50, unique=True)
+    abbreviation = models.CharField(max_length=10, blank=True, null=True)
+
+    class Meta:
+        db_table = 'catalog_units'
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+class Item(models.Model):
+    """
+    Tracked material/product (Feed, Medicine, Eggs, Supplies, Livestock).
+    """
+    class CategoryChoices(models.TextChoices):
+        FEED = 'FEED', 'Feed'
+        MEDICINE = 'MEDICINE', 'Medicine/Vaccine'
+        EGG = 'EGG', 'Egg Product'
+        LIVESTOCK = 'LIVESTOCK', 'Livestock/Birds'
+        SUPPLY = 'SUPPLY', 'General Supply'
+        EQUIPMENT = 'EQUIPMENT', 'Equipment'
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='items')
+    name = models.CharField(max_length=255)
+    category = models.CharField(max_length=20, choices=CategoryChoices.choices)
+    base_unit = models.ForeignKey(Unit, on_delete=models.PROTECT, related_name='base_items')
+    is_stock_tracked = models.BooleanField(default=True)
+    is_active = models.BooleanField(default=True) 
+    created_at = models.DateTimeField(auto_now_add=True)
+    
+    # Financial tracking fields for weighted average cost
+    current_average_cost = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Current weighted average cost per base unit")
+    total_stock_value = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Total value of current stock (quantity Ã— avg cost)")
+    last_cost_update = models.DateTimeField(null=True, blank=True, help_text="When average cost was last recalculated")
+
+    class Meta:
+        db_table = 'catalog_items'
+        unique_together = ('farm', 'name')
+
+    def __str__(self):
+        return f"{self.name} ({self.base_unit})"
+
+    @property
+    def current_stock(self):
+        """
+        Calculates current stock by summing IN movements and subtracting OUT movements.
+        This is the core of the Stock Ledger (US-601).
+        """
+        in_stock = self.stock_movements.filter(direction='IN').aggregate(total=models.Sum('quantity'))['total'] or 0
+        out_stock = self.stock_movements.filter(direction='OUT').aggregate(total=models.Sum('quantity'))['total'] or 0
+        return in_stock - out_stock
+    
+    def update_average_cost(self, new_quantity, new_total_cost):
+        """
+        Updates the weighted average cost when new stock is purchased.
+        Formula: ((old_qty Ã— old_cost) + (new_qty Ã— new_cost)) / (old_qty + new_qty)
+        """
+        current_qty = self.current_stock
+        old_total_value = self.total_stock_value
+        
+        if current_qty + new_quantity > 0:
+            new_total_value = old_total_value + new_total_cost
+            self.current_average_cost = new_total_value / (current_qty + new_quantity)
+            self.total_stock_value = new_total_value
+        else:
+            # If no stock, just use the new cost
+            self.current_average_cost = new_total_cost / new_quantity if new_quantity > 0 else 0
+            self.total_stock_value = new_total_cost
+            
+        from django.utils import timezone
+        self.last_cost_update = timezone.now()
+        self.save()
+
+class UnitConversion(models.Model):
+    """
+    Defines how a specific Item converts between units.
+    Example: Item='Eggs', Unit='Crate', Factor=30.0 (1 Crate = 30 Eggs).
+    """
+    item = models.ForeignKey(Item, on_delete=models.CASCADE, related_name='conversions')
+    unit = models.ForeignKey(Unit, on_delete=models.PROTECT)
+    factor = models.DecimalField(max_digits=10, decimal_places=4, help_text="How many base units equal 1 of this unit?")
+    is_base = models.BooleanField(default=False, help_text="Check if this is the item's base unit (factor should be 1).")
+
+    class Meta:
+        db_table = 'catalog_unit_conversions'
+        unique_together = ('item', 'unit')
+
+    def __str__(self):
+        return f"1 {self.unit} = {self.factor} {self.item.base_unit}"
+
+class Party(models.Model):
+    """
+    Customers and Suppliers.
+    """
+    class TypeChoices(models.TextChoices):
+        CUSTOMER = 'CUSTOMER', 'Customer'
+        SUPPLIER = 'SUPPLIER', 'Supplier'
+        BOTH = 'BOTH', 'Both'
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='parties')
+    name = models.CharField(max_length=255)
+    party_type = models.CharField(max_length=10, choices=TypeChoices.choices)
+    phone = models.CharField(max_length=20, blank=True, null=True)
+    email = models.EmailField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'catalog_parties'
+
+    def __str__(self):
+        return self.name
+
+class StockMovement(BaseModel):
+    """
+    The Stock Ledger. Every change to stock is recorded here.
+    We never edit a 'current stock' number; we only add movements.
+    """
+    DIRECTION_IN = 'IN'
+    DIRECTION_OUT = 'OUT'
+    DIRECTION_CHOICES = [
+        (DIRECTION_IN, 'In'),
+        (DIRECTION_OUT, 'Out'),
+    ]
+
+    SOURCE_PURCHASE = 'PURCHASE'
+    SOURCE_SALE = 'SALE'
+    SOURCE_PRODUCTION = 'PRODUCTION'
+    SOURCE_ACTIVITY = 'ACTIVITY'
+    SOURCE_ADJUSTMENT = 'ADJUSTMENT'
+    SOURCE_OPENING = 'OPENING'
+    SOURCE_CHOICES = [
+        (SOURCE_PURCHASE, 'Purchase'),
+        (SOURCE_SALE, 'Sale'),
+        (SOURCE_PRODUCTION, 'Production'),
+        (SOURCE_ACTIVITY, 'Activity'),
+        (SOURCE_ADJUSTMENT, 'Adjustment'),
+        (SOURCE_OPENING, 'Opening'),
+    ]
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='stock_movements')
+    item = models.ForeignKey(Item, on_delete=models.PROTECT, related_name='stock_movements')
+    direction = models.CharField(max_length=3, choices=DIRECTION_CHOICES)
+    quantity = models.DecimalField(max_digits=10, decimal_places=4)
+    
+    # Financial tracking for each movement
+    unit_cost = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Cost per unit at time of movement")
+    total_value = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="quantity Ã— unit_cost")
+    
+    source_type = models.CharField(max_length=20, choices=SOURCE_CHOICES)
+    source_id = models.PositiveIntegerField(null=True, blank=True, help_text="ID of the Purchase, Sale, etc.")
+    event_date = models.DateField(db_index=True) # INDEXED FOR REPORTS
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'catalog_stock_movements'
+        ordering = ['-event_date', '-entry_timestamp']
+
+    def __str__(self):
+        return f"{self.direction} {self.quantity} {self.item.name} ({self.source_type})"
+    
+    def save(self, *args, **kwargs):
+        """Auto-calculate total_value from quantity and unit_cost"""
+        if self.quantity and self.unit_cost:
+            self.total_value = self.quantity * self.unit_cost
+        super().save(*args, **kwargs)
+
+===== FILE: apps\transactions\models.py =====
+from django.db import models
+from apps.farms.models import Farm
+from apps.catalog.models import Item, Party
+from core.models import BaseModel
+
+class Purchase(BaseModel):
+    """Buying items (Feed, Chicks, Equipment) from a Supplier."""
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='purchases')
+    party = models.ForeignKey(
+        Party, 
+        on_delete=models.PROTECT, 
+        related_name='purchases', 
+        limit_choices_to={'party_type': 'SUPPLIER'}
+    )
+    total_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    amount_paid = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    outstanding_balance = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    
+    # Receipt Status
+    receipt_status = models.CharField(
+        max_length=20, 
+        choices=[('ORDERED', 'Ordered'), ('RECEIVED', 'Received')], 
+        default='RECEIVED'
+    )
+    
+    # Track total cost for valuation
+    total_cost_value = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Total cost for inventory valuation")
+    
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'transactions_purchases'
+        ordering = ['-event_date']
+
+    def __str__(self):
+        return f"Purchase from {self.party.name} on {self.event_date}"
+
+class PurchaseLine(models.Model):
+    """Individual items within a Purchase."""
+    purchase = models.ForeignKey(Purchase, on_delete=models.CASCADE, related_name='lines')
+    item = models.ForeignKey(Item, on_delete=models.PROTECT)
+    quantity = models.DecimalField(max_digits=10, decimal_places=2)
+    
+    # Unit field
+    unit = models.CharField(max_length=50, blank=True, null=True, help_text="e.g. Bag, Crate, Bottle") 
+    
+    unit_price = models.DecimalField(max_digits=10, decimal_places=2)
+    total = models.DecimalField(max_digits=12, decimal_places=2)
+    
+    # Track cost in base units for valuation
+    quantity_in_base_units = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Quantity converted to base unit")
+    cost_per_base_unit = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Cost per base unit for weighted average")
+
+    class Meta:
+        db_table = 'transactions_purchase_lines'
+
+class Sale(BaseModel):
+    """Selling items (Eggs, Spent Hens) to a Customer."""
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='sales')
+    party = models.ForeignKey(
+        Party, 
+        on_delete=models.PROTECT, 
+        related_name='sales', 
+        limit_choices_to={'party_type': 'CUSTOMER'}
+    )
+    
+    # Discount and Payment Tracking Fields
+    discount_type = models.CharField(
+        max_length=10, 
+        choices=[('PERCENT', 'Percentage'), ('FIXED', 'Fixed Amount')], 
+        default='FIXED'
+    )
+    discount_value = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    total_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    amount_paid = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    outstanding_balance = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    
+    # Financial tracking for profit/loss
+    total_cost_of_goods = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Total COGS for this sale")
+    gross_profit = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Revenue - COGS")
+    
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'transactions_sales'
+        ordering = ['-event_date']
+
+    def __str__(self):
+        return f"Sale to {self.party.name} on {self.event_date}"
+
+class SaleLine(models.Model):
+    """Individual items within a Sale."""
+    sale = models.ForeignKey(Sale, on_delete=models.CASCADE, related_name='lines')
+    item = models.ForeignKey(Item, on_delete=models.PROTECT)
+    
+    # Link this line to a specific flock (Optional - used for selling birds)
+    flock = models.ForeignKey('operations.Flock', on_delete=models.SET_NULL, null=True, blank=True, related_name='sales')
+    
+    quantity = models.DecimalField(max_digits=10, decimal_places=2)
+    unit = models.CharField(max_length=50, blank=True, null=True, help_text="e.g. Crate, Tray, Bag")
+    unit_price = models.DecimalField(max_digits=10, decimal_places=2)
+    total = models.DecimalField(max_digits=12, decimal_places=2)
+    
+    # Track cost at time of sale for profit calculation
+    unit_cost_at_sale = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Weighted average cost at time of sale")
+    total_cost = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="COGS for this line")
+    quantity_in_base_units = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Quantity in base units")
+
+    class Meta:
+        db_table = 'transactions_sale_lines'
+
+class Expense(BaseModel):
+    """Operational costs (Labor, Utilities, Transport)."""
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='expenses')
+    party = models.ForeignKey(Party, on_delete=models.SET_NULL, null=True, blank=True, related_name='expenses')
+    category = models.CharField(max_length=100, help_text="e.g., Labor, Utilities, Transport")
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    amount_paid = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    outstanding_balance = models.DecimalField(max_digits=12, decimal_places=2, default=0)
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'transactions_expenses'
+        ordering = ['-event_date']
+
+    def __str__(self):
+        return f"Expense: {self.category} - {self.amount}"
+
+class Payment(BaseModel):
+    """
+    Shared payment record linked to a Sale, Purchase, or Expense.
+    Allows for partial payments and payment history tracking.
+    """
+    TRANSACTION_TYPES = [
+        ('SALE', 'Sale'),
+        ('PURCHASE', 'Purchase'),
+        ('EXPENSE', 'Expense'),
+    ]
+    
+    PAYMENT_METHODS = [
+        ('CASH', 'Cash'),
+        ('BANK_TRANSFER', 'Bank Transfer'),
+        ('CARD', 'Card/POS'),
+        ('MOBILE_MONEY', 'Mobile Money'),
+    ]
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='payments')
+    transaction_type = models.CharField(max_length=20, choices=TRANSACTION_TYPES)
+    transaction_id = models.PositiveIntegerField(help_text="ID of the Sale, Purchase, or Expense")
+    
+    amount = models.DecimalField(max_digits=12, decimal_places=2)
+    payment_method = models.CharField(max_length=20, choices=PAYMENT_METHODS, default='CASH')
+    
+    reference = models.CharField(max_length=100, blank=True, null=True, help_text="Receipt number, bank ref, etc.")
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'transactions_payments'
+        ordering = ['-event_date']
+
+    def __str__(self):
+        return f"Payment of {self.amount} for {self.transaction_type} #{self.transaction_id}"
+
+===== FILE: apps\operations\models.py =====
+from django.db import models
+from apps.farms.models import Farm
+from apps.catalog.models import Item
+from core.models import BaseModel
+
+class Flock(models.Model):
+    """A distinct group of birds (SRS 5, 8.2)"""
+    class StageChoices(models.TextChoices):
+        CHICK = 'Chick', 'Chick'
+        GROWER = 'Grower', 'Grower'
+        PULLET = 'Pullet', 'Pullet'
+        LAYER = 'Layer', 'Layer'
+        SPENT_HEN = 'Spent hen', 'Spent hen'
+
+    class StatusChoices(models.TextChoices):
+        ACTIVE = 'Active', 'Active'
+        SOLD_OUT = 'Sold out', 'Sold out'
+        CLOSED = 'Closed', 'Closed'
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='flocks')
+    identifier = models.CharField(max_length=50, help_text="e.g., 'Flock A', 'Batch 2026-1'")
+    breed = models.CharField(max_length=100, blank=True, null=True)
+    arrival_date = models.DateField()
+    age_at_arrival = models.PositiveIntegerField(null=True, blank=True, help_text="Age in weeks/days at arrival")
+    initial_count = models.PositiveIntegerField()
+    stage = models.CharField(max_length=20, choices=StageChoices.choices, default=StageChoices.CHICK)
+    status = models.CharField(max_length=20, choices=StatusChoices.choices, default=StatusChoices.ACTIVE)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'operations_flocks'
+        unique_together = ('farm', 'identifier')
+
+    def __str__(self):
+        return self.identifier
+
+    @property
+    def current_count(self):
+        """Calculates current birds: initial_count minus mortality AND sold birds."""
+        mortality = self.activities.filter(activity_type='MORTALITY').aggregate(total=models.Sum('quantity'))['total'] or 0
+        sold = self.sales.aggregate(total=models.Sum('quantity'))['total'] or 0
+        return max(0, self.initial_count - int(mortality) - int(sold))
+
+    @property
+    def mortality_rate(self):
+        """Calculates mortality rate as a percentage of initial_count."""
+        if self.initial_count == 0:
+            return 0.0
+        mortality = self.activities.filter(activity_type='MORTALITY').aggregate(total=models.Sum('quantity'))['total'] or 0
+        return round((mortality / self.initial_count) * 100, 1)
+
+    # NEW: Helper for HHEP and ROI Reports
+    @property
+    def total_eggs_produced(self):
+        """Total saleable eggs produced by this flock."""
+        total = self.production_records.aggregate(total=models.Sum('quantity_saleable'))['total'] or 0
+        return float(total)
+
+    # NEW: Helper for Flock ROI Report
+    @property
+    def total_revenue(self):
+        """Total revenue generated from sales linked to this flock."""
+        # Sums the 'total' of all sale lines linked to this flock
+        revenue = self.sales.aggregate(total=models.Sum('total'))['total'] or 0
+        return float(revenue)
+
+
+class ProductionRecord(BaseModel):
+    """Egg collection (SRS 5, 8.6)"""
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='production_records')
+    flock = models.ForeignKey(Flock, on_delete=models.SET_NULL, null=True, blank=True, related_name='production_records')
+    item = models.ForeignKey(Item, on_delete=models.PROTECT, limit_choices_to={'category': 'EGG'})
+    quantity_collected = models.DecimalField(max_digits=10, decimal_places=2)
+    quantity_damaged = models.DecimalField(max_digits=10, decimal_places=2, default=0)
+    quantity_saleable = models.DecimalField(max_digits=10, decimal_places=2)
+    
+    # Unit field for packaging
+    unit = models.CharField(max_length=50, blank=True, null=True, help_text="e.g. Loose eggs, Tray, Crate") 
+    
+    # Financial tracking for production cost
+    production_cost = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Total cost to produce this batch")
+    cost_per_unit = models.DecimalField(max_digits=10, decimal_places=4, default=0, help_text="Cost per saleable unit (base unit)")
+    
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'operations_production'
+
+
+class FarmActivity(BaseModel):
+    """Feed consumption, mortality, vaccination, loss (SRS 5, 8.7)"""
+    class ActivityTypeChoices(models.TextChoices):
+        FEED_CONSUMPTION = 'FEED_CONSUMPTION', 'Feed Consumption'
+        MORTALITY = 'MORTALITY', 'Mortality'
+        VACCINATION = 'VACCINATION', 'Vaccination'
+        MEDICATION = 'MEDICATION', 'Medication'
+        FLOCK_CHANGE = 'FLOCK_CHANGE', 'Flock Change'
+        LOSS = 'LOSS', 'Loss/Spoilage'
+        OTHER = 'OTHER', 'Other'
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='activities')
+    flock = models.ForeignKey(Flock, on_delete=models.SET_NULL, null=True, blank=True, related_name='activities')
+    activity_type = models.CharField(max_length=20, choices=ActivityTypeChoices.choices)
+    item = models.ForeignKey(Item, on_delete=models.PROTECT, null=True, blank=True)
+    quantity = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    
+    # Track the cost of consumed items at time of consumption
+    unit_cost_at_consumption = models.DecimalField(max_digits=10, decimal_places=4, null=True, blank=True, help_text="Cost per unit at time of consumption")
+    total_cost = models.DecimalField(max_digits=12, decimal_places=2, default=0, help_text="Total cost of this activity")
+    
+    notes = models.TextField(blank=True, null=True)
+
+    class Meta:
+        db_table = 'operations_activities'
+
+===== FILE: apps\audit\models.py =====
+from django.db import models
+from apps.farms.models import Farm
+from core.models import BaseModel
+
+class Adjustment(BaseModel):
+    """
+    Records a correction or real-world loss against an existing record.
+    Per SRS Section 10: One shared workflow, reason-dependent, fully auditable.
+    """
+    class ReasonChoices(models.TextChoices):
+        MISTAKE = 'MISTAKE', 'Data-entry mistake'
+        LOSS = 'LOSS', 'Damage/Spoilage/Disaster'
+        DISCREPANCY = 'DISCREPANCY', 'Count/Stock discrepancy'
+        THEFT = 'THEFT', 'Theft/Loss'
+        OTHER = 'OTHER', 'Other'
+
+    farm = models.ForeignKey(Farm, on_delete=models.CASCADE, related_name='adjustments')
+    
+    # Generic link to the record being adjusted
+    target_model = models.CharField(max_length=50, help_text="e.g., 'Purchase', 'Sale', 'Flock'")
+    target_id = models.PositiveIntegerField(help_text="The ID of the target record")
+    
+    reason = models.CharField(max_length=20, choices=ReasonChoices.choices)
+    notes = models.TextField(blank=True, null=True)
+    
+    # Stores the before/after state. Example: 
+    # [{"field": "quantity", "old_value": 100, "new_value": 90}]
+    changes = models.JSONField(default=list) 
+
+    class Meta:
+        db_table = 'audit_adjustments'
+        ordering = ['-entry_timestamp']  # Uses the BaseModel timestamp
+
+    def __str__(self):
+        return f"Adjustment on {self.target_model} #{self.target_id} by {self.created_by}"
+
+===== FILE: apps\reports\models.py =====
+from django.db import models
+
+# Create your models here.
+
+===== FILE: apps\reports\urls.py =====
+from django.urls import path
+from .views import (
+    ReportIndexView, ProfitLossView, CashFlowView, InventoryValuationView,
+    AuditReportView, FeedConversionRatioView, HHEPView, CostPerCrateView,
+    FlockROIView, FeedForecastView, CustomerLifecycleView,
+    BatchTraceabilityView, PeriodComparisonView,
+)
+
+urlpatterns = [
+    path('index/', ReportIndexView.as_view(), name='report-index'),
+    path('pl/', ProfitLossView.as_view(), name='report-pl'),
+    path('cash-flow/', CashFlowView.as_view(), name='report-cash-flow'),
+    path('inventory-valuation/', InventoryValuationView.as_view(), name='report-inventory-valuation'),
+    path('audit/', AuditReportView.as_view(), name='report-audit'),
+    path('fcr/', FeedConversionRatioView.as_view(), name='report-fcr'),
+    path('hhep/', HHEPView.as_view(), name='report-hhep'),
+    path('cost-per-crate/', CostPerCrateView.as_view(), name='report-cost-per-crate'),
+    path('flock-roi/', FlockROIView.as_view(), name='report-flock-roi'),
+    path('feed-forecast/', FeedForecastView.as_view(), name='report-feed-forecast'),
+    path('customer-lifecycle/', CustomerLifecycleView.as_view(), name='report-customer-lifecycle'),
+    path('traceability/', BatchTraceabilityView.as_view(), name='report-traceability'),
+    path('period-comparison/', PeriodComparisonView.as_view(), name='report-period-comparison'),
+]
+
+===== FILE: apps\farms\views.py =====
+from rest_framework import status, permissions, generics
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.db import transaction
+from django.db.models import Sum, Q
+from django.utils import timezone
+from datetime import timedelta
+
+from .models import Farm, FarmMembership, FarmSetting, OpeningPosition
+from .serializers import CreateFarmSerializer, OpeningPositionSerializer
+from apps.accounts.models import Membership
+from apps.catalog.models import Item, Unit, UnitConversion, StockMovement
+from core.models import AuditEvent
+from core.permissions import IsFarmMember
+from core.reports import (
+    parse_range, previous_period, trend_pct, period_meta, fill_series, breakdown,
+)
+
+
+class CreateFarmView(APIView):
+    permission_classes = [permissions.IsAuthenticated]
+
+    def get(self, request):
+        memberships = FarmMembership.objects.filter(
+            user=request.user
+        ).select_related('farm', 'farm__settings')
+
+        data = []
+        for membership in memberships:
+            farm = membership.farm
+            settings_obj = getattr(farm, 'settings', None)
+            settings_data = {
+                "currency": settings_obj.currency,
+                "timezone": settings_obj.timezone,
+                "unit_system": settings_obj.unit_system
+            } if settings_obj else {
+                "currency": "NGN", "timezone": "Africa/Lagos", "unit_system": "metric"
+            }
+            data.append({
+                "farm": {
+                    "id": farm.id,
+                    "name": farm.name,
+                    "location": farm.location,
+                    "contact_info": farm.contact_info,
+                    "settings": settings_data
+                },
+                "role": membership.role
+            })
+        return Response(data, status=status.HTTP_200_OK)
+
+    def post(self, request):
+        serializer = CreateFarmSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        currency = serializer.validated_data.pop('currency', 'NGN')
+        timezone_val = serializer.validated_data.pop('timezone', 'Africa/Lagos')
+        unit_system = serializer.validated_data.pop('unit_system', 'metric')
+
+        try:
+            with transaction.atomic():
+                user_account_membership = Membership.objects.filter(user=request.user).first()
+                if not user_account_membership:
+                    return Response(
+                        {"error": "User must belong to an account to create a farm."},
+                        status=status.HTTP_400_BAD_REQUEST
+                    )
+                farm = serializer.save(account=user_account_membership.account)
+                FarmSetting.objects.create(
+                    farm=farm, currency=currency, timezone=timezone_val, unit_system=unit_system
+                )
+                FarmMembership.objects.create(
+                    user=request.user, farm=farm, role=FarmMembership.RoleChoices.OWNER
+                )
+                AuditEvent.objects.create(
+                    actor=request.user, farm=farm, action="farm_created",
+                    details={"farm_name": farm.name, "currency": currency,
+                             "timezone": timezone_val, "unit_system": unit_system}
+                )
+                self._create_default_items(farm)
+                return Response({
+                    "farm": {"id": farm.id, "name": farm.name, "location": farm.location,
+                             "contact_info": farm.contact_info},
+                    "settings": {"currency": currency, "timezone": timezone_val,
+                                 "unit_system": unit_system},
+                    "role": "OWNER",
+                    "message": "Farm created successfully."
+                }, status=status.HTTP_201_CREATED)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+
+    def _create_default_items(self, farm):
+        egg_unit, _ = Unit.objects.get_or_create(name="Egg", defaults={"abbreviation": "egg"})
+        tray_unit, _ = Unit.objects.get_or_create(name="Tray", defaults={"abbreviation": "tray"})
+        crate_unit, _ = Unit.objects.get_or_create(name="Crate", defaults={"abbreviation": "crate"})
+        kg_unit, _ = Unit.objects.get_or_create(name="Kilogram", defaults={"abbreviation": "kg"})
+        bag_unit, _ = Unit.objects.get_or_create(name="Bag", defaults={"abbreviation": "bag"})
+
+        egg_item = Item.objects.create(
+            farm=farm, name="Egg", category="EGG", base_unit=egg_unit,
+            is_stock_tracked=True, is_active=True
+        )
+        UnitConversion.objects.create(item=egg_item, unit=tray_unit, factor=30, is_base=False)
+        UnitConversion.objects.create(item=egg_item, unit=crate_unit, factor=30, is_base=False)
+
+        mash_item = Item.objects.create(
+            farm=farm, name="Layer Mash", category="FEED", base_unit=kg_unit,
+            is_stock_tracked=True, is_active=True
+        )
+        UnitConversion.objects.create(item=mash_item, unit=bag_unit, factor=25, is_base=False)
+
+
+class OpeningPositionCreateView(generics.CreateAPIView):
+    serializer_class = OpeningPositionSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def perform_create(self, serializer):
+        serializer.save(
+            farm_id=self.kwargs['farm_pk'],
+            classification='OPENING',
+            created_by=self.request.user
+        )
+
+
+class DashboardStatsView(APIView):
+    """Financial + operational summary for the dashboard / reports page.
+    Supports ?days=N or ?start_date=&end_date=, and adds period-over-period trends."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        from apps.transactions.models import Sale, Purchase, Expense
+        from apps.operations.models import ProductionRecord, Flock
+
+        start_date, end_date, days, group_by = parse_range(request)
+        prev_start, prev_end = previous_period(start_date, days)
+
+        def sales_qs(s, e):
+            return Sale.objects.filter(farm_id=farm_pk, event_date__gte=s, event_date__lte=e)
+        def exp_qs(s, e):
+            return Expense.objects.filter(farm_id=farm_pk, event_date__gte=s, event_date__lte=e)
+        def pur_qs(s, e):
+            return Purchase.objects.filter(farm_id=farm_pk, event_date__gte=s, event_date__lte=e)
+
+        cur_sales, prev_sales = sales_qs(start_date, end_date), sales_qs(prev_start, prev_end)
+        cur_exp, prev_exp = exp_qs(start_date, end_date), exp_qs(prev_start, prev_end)
+        cur_pur, prev_pur = pur_qs(start_date, end_date), pur_qs(prev_start, prev_end)
+
+        def agg(qs):
+            d = qs.aggregate(
+                revenue=Sum('total_amount'), cogs=Sum('total_cost_of_goods'),
+                paid=Sum('amount_paid'), outstanding=Sum('outstanding_balance'),
+            )
+            d['paid'] = float(d['paid'] or 0)
+            d['revenue'] = float(d['revenue'] or 0)
+            d['cogs'] = float(d['cogs'] or 0)
+            d['outstanding'] = float(d['outstanding'] or 0)
+            d['expenses'] = float(qs.aggregate(a=Sum('amount'))['a'] or 0) if False else 0
+            return d
+
+        cur = agg(cur_sales); prev = agg(prev_sales)
+        cur_exp_total = float(cur_exp.aggregate(a=Sum('amount'))['a'] or 0)
+        prev_exp_total = float(prev_exp.aggregate(a=Sum('amount'))['a'] or 0)
+        cur_pur_paid = float(cur_pur.aggregate(a=Sum('amount_paid'))['a'] or 0)
+        prev_pur_paid = float(prev_pur.aggregate(a=Sum('amount_paid'))['a'] or 0)
+
+        gross_profit = cur['revenue'] - cur['cogs']
+        prev_gross = prev['revenue'] - prev['cogs']
+        net_profit = gross_profit - cur_exp_total
+        prev_net = prev_gross - prev_exp_total
+        net_cash = cur['paid'] - cur_pur_paid - cur_exp_total
+        prev_cash = prev['paid'] - prev_pur_paid - prev_exp_total
+
+        inventory_value = float(Item.objects.filter(
+            farm_id=farm_pk, is_active=True, is_stock_tracked=True
+        ).aggregate(Sum('total_stock_value'))['total_stock_value__sum'] or 0)
+
+        production = ProductionRecord.objects.filter(
+            farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        total_eggs_collected = float(production.aggregate(Sum('quantity_collected'))['quantity_collected__sum'] or 0)
+        total_eggs_saleable = float(production.aggregate(Sum('quantity_saleable'))['quantity_saleable__sum'] or 0)
+
+        active_flocks = list(Flock.objects.filter(farm_id=farm_pk, status='Active'))
+        total_birds = sum(int(f.current_count) for f in active_flocks)
+
+        recent_sales = cur_sales.order_by('-event_date')[:5].values(
+            'id', 'party__name', 'total_amount', 'event_date', 'gross_profit')
+        recent_expenses = cur_exp.order_by('-event_date')[:5].values(
+            'id', 'category', 'amount', 'event_date')
+
+        low_stock_items = Item.objects.filter(
+            farm_id=farm_pk, is_active=True, is_stock_tracked=True
+        ).filter(Q(stock_movements__direction='IN') | Q(stock_movements__direction='OUT')
+        ).annotate(
+            current_stock=Sum('stock_movements__quantity', filter=Q(stock_movements__direction='IN')) -
+                         Sum('stock_movements__quantity', filter=Q(stock_movements__direction='OUT'))
+        ).filter(current_stock__lte=10).values('id', 'name', 'current_stock')[:5]
+
+        return Response({
+            "financial": {
+                "total_revenue": cur['revenue'],
+                "total_cogs": cur['cogs'],
+                "gross_profit": gross_profit,
+                "total_expenses": cur_exp_total,
+                "net_profit": net_profit,
+                "profit_margin": round((net_profit / cur['revenue'] * 100) if cur['revenue'] else 0, 2),
+                "inventory_value": inventory_value,
+            },
+            "trends": {
+                "revenue": trend_pct(cur['revenue'], prev['revenue']),
+                "expenses": trend_pct(cur_exp_total, prev_exp_total),
+                "net_profit": trend_pct(net_profit, prev_net),
+                "cash_flow": trend_pct(net_cash, prev_cash),
+            },
+            "cash_flow": {
+                "total_received": cur['paid'],
+                "total_outstanding": cur['outstanding'],
+                "total_paid_to_suppliers": cur_pur_paid,
+                "total_purchase_amount": float(cur_pur.aggregate(a=Sum('total_amount'))['a'] or 0),
+                "net_cash_flow": net_cash,
+            },
+            "operations": {
+                "total_eggs_collected": total_eggs_collected,
+                "total_eggs_saleable": total_eggs_saleable,
+                "total_birds": int(total_birds),
+                "active_flocks": len(active_flocks),
+            },
+            "recent_activity": {
+                "recent_sales": list(recent_sales),
+                "recent_expenses": list(recent_expenses),
+            },
+            "alerts": {"low_stock_items": list(low_stock_items)},
+            "period": period_meta(start_date, end_date, days, group_by),
+        })
+
+
+class InventoryStatsView(APIView):
+    """Summary cards for the Inventory report page."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        items = Item.objects.filter(farm_id=farm_pk, is_active=True)
+        tracked = items.filter(is_stock_tracked=True)
+        total_value = float(tracked.aggregate(Sum('total_stock_value'))['total_stock_value__sum'] or 0)
+
+        stock_map = {}
+        rows = tracked.values('id').annotate(
+            in_qty=Sum('stock_movements__quantity', filter=Q(stock_movements__direction='IN')),
+            out_qty=Sum('stock_movements__quantity', filter=Q(stock_movements__direction='OUT')),
+        )
+        in_stock = out_of_stock = 0
+        for r in rows:
+            qty = float(r['in_qty'] or 0) - float(r['out_qty'] or 0)
+            stock_map[r['id']] = qty
+            if qty > 0:
+                in_stock += 1
+            else:
+                out_of_stock += 1
+
+        return Response({
+            "summary": {
+                "total_items": items.count(),
+                "stock_tracked": tracked.count(),
+                "in_stock": in_stock,
+                "out_of_stock": out_of_stock,
+                "total_value": total_value,
+            },
+            "period": period_meta(*parse_range(request)[:3], parse_range(request)[3]),
+        })
+
+
+class InventoryTrendView(APIView):
+    """Daily IN vs OUT stock value for the inventory chart."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = StockMovement.objects.filter(
+            farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        series = fill_series(qs, start_date, end_date, group_by, {
+            "in_value": Sum('total_value', filter=Q(direction='IN')),
+            "out_value": Sum('total_value', filter=Q(direction='OUT')),
+            "in_qty": Sum('quantity', filter=Q(direction='IN')),
+            "out_qty": Sum('quantity', filter=Q(direction='OUT')),
+        })
+        return Response({"series": series, "period": period_meta(start_date, end_date, days, group_by)})
+
+
+class InventoryByCategoryView(APIView):
+    """Stock value split by item category (donut chart)."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        items = Item.objects.filter(farm_id=farm_pk, is_active=True, is_stock_tracked=True)
+        rows, total = breakdown(items, 'category', 'total_stock_value')
+        return Response({"breakdown": rows, "total": total})
+
+===== FILE: apps\operations\views.py =====
+from rest_framework import generics, permissions
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.db.models import Sum, Count
+from core.permissions import IsFarmMember
+from core.reports import (
+    parse_range, previous_period, trend_pct, period_meta, fill_series,
+)
+
+from .models import Flock, ProductionRecord, FarmActivity
+from .serializers import FlockSerializer, ProductionRecordSerializer, FarmActivitySerializer
+
+
+class FlockListCreateView(generics.ListCreateAPIView):
+    serializer_class = FlockSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Flock.objects.filter(farm_id=self.kwargs['farm_pk']).order_by('-created_at', '-id')
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'])
+
+
+class ProductionRecordListCreateView(generics.ListCreateAPIView):
+    serializer_class = ProductionRecordSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return ProductionRecord.objects.filter(farm_id=self.kwargs['farm_pk']).order_by('-event_date', '-id')
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'], created_by=self.request.user)
+
+
+class ProductionRecordRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = ProductionRecordSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return ProductionRecord.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_update(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+
+class FarmActivityListCreateView(generics.ListCreateAPIView):
+    serializer_class = FarmActivitySerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return FarmActivity.objects.filter(farm_id=self.kwargs['farm_pk']).order_by('-event_date', '-id')
+
+    def perform_create(self, serializer):
+        # FIXED: Reverted to simple save. The Serializer now handles StockMovement creation
+        # to prevent duplicate deductions.
+        serializer.save(farm_id=self.kwargs['farm_pk'], created_by=self.request.user)
+
+
+# --------------------------------------------------------------------------
+# Report endpoints for the Records redesign
+# --------------------------------------------------------------------------
+
+class ProductionStatsView(APIView):
+    """Summary cards + period-over-period trends for the Production tab."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        prev_start, prev_end = previous_period(start_date, days)
+
+        cur = ProductionRecord.objects.filter(
+            farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        prev = ProductionRecord.objects.filter(
+            farm_id=farm_pk, event_date__gte=prev_start, event_date__lte=prev_end)
+
+        def agg(qs):
+            d = qs.aggregate(
+                collected=Sum('quantity_collected'),
+                damaged=Sum('quantity_damaged'),
+                saleable=Sum('quantity_saleable'),
+            )
+            return {k: float(v or 0) for k, v in d.items()}
+
+        c, p = agg(cur), agg(prev)
+        avg_daily = (c['collected'] / days) if days else 0
+        prev_avg = (p['collected'] / days) if days else 0
+        saleable_rate = (c['saleable'] / c['collected'] * 100) if c['collected'] else 0
+
+        return Response({
+            "summary": {
+                "eggs_collected": c['collected'],
+                "eggs_damaged": c['damaged'],
+                "eggs_saleable": c['saleable'],
+                "avg_daily_collection": round(avg_daily, 1),
+                "saleable_rate": round(saleable_rate, 1),
+                "record_count": cur.count(),
+            },
+            "trends": {
+                "collected": trend_pct(c['collected'], p['collected']),
+                "damaged": trend_pct(c['damaged'], p['damaged']),
+                "saleable": trend_pct(c['saleable'], p['saleable']),
+                "avg_daily": trend_pct(avg_daily, prev_avg),
+            },
+            "period": period_meta(start_date, end_date, days, group_by),
+        })
+
+
+class ProductionTrendView(APIView):
+    """Daily collection series for the Production chart."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = ProductionRecord.objects.filter(
+            farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        series = fill_series(qs, start_date, end_date, group_by, {
+            "collected": Sum('quantity_collected'),
+            "damaged": Sum('quantity_damaged'),
+            "saleable": Sum('quantity_saleable'),
+        })
+        return Response({"series": series, "period": period_meta(start_date, end_date, days, group_by)})
+
+
+class FlockStatsView(APIView):
+    """Summary cards for the Flock tab (current_count is a property, so summed in Python)."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        flocks = list(Flock.objects.filter(farm_id=farm_pk))
+        active = [f for f in flocks if f.status == 'Active']
+        sold_out = [f for f in flocks if f.status == 'Sold out']
+        total_birds = sum(int(f.current_count) for f in active)
+        total_initial = sum(int(f.initial_count) for f in flocks)
+        total_mortality = total_initial - total_birds - sum(
+            int((f.sales.aggregate(t=Sum('quantity'))['t'] or 0)) for f in flocks)
+        total_mortality = max(0, total_mortality)
+        avg_mortality = round((total_mortality / total_initial * 100) if total_initial else 0, 1)
+        return Response({
+            "summary": {
+                "total_flocks": len(flocks),
+                "active_flocks": len(active),
+                "sold_out_flocks": len(sold_out),
+                "total_birds": int(total_birds),
+                "total_mortality": int(total_mortality),
+                "avg_mortality_rate": avg_mortality,
+            },
+        })
+
+
+class FlockByStageView(APIView):
+    """Bird count by production stage (horizontal bar chart)."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        flocks = Flock.objects.filter(farm_id=farm_pk, status='Active')
+        buckets = {}
+        for f in flocks:
+            buckets[f.stage] = buckets.get(f.stage, 0) + int(f.current_count)
+        total = sum(buckets.values()) or 1
+        rows = [{"label": k, "value": v, "pct": round(v / total * 100, 1)}
+                for k, v in sorted(buckets.items(), key=lambda x: -x[1])]
+        return Response({"breakdown": rows, "total": sum(buckets.values())})
+
+
+class ActivityStatsView(APIView):
+    """Summary cards + type breakdown for the Farm activities tab.
+    
+    Supports optional ?activity_type=FEED_CONSUMPTION filter.
+    When a type is specified, returns type-specific KPIs instead of the generic
+    "total activities" count. When omitted, returns the full breakdown (backward compatible).
+    """
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        activity_type = (request.query_params.get('activity_type') or '').strip().upper()
+
+        qs = FarmActivity.objects.filter(
+            farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+
+        # Apply type filter if specified
+        if activity_type:
+            qs = qs.filter(activity_type=activity_type)
+
+        by_type = list(
+            FarmActivity.objects.filter(
+                farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date
+            ).values('activity_type').annotate(count=Count('id')).order_by('-count')
+        )
+
+        response = {
+            "summary": {
+                "total_activities": qs.count(),
+                "by_type": [{"label": r['activity_type'], "value": r['count']} for r in by_type],
+            },
+            "period": period_meta(start_date, end_date, days, group_by),
+            "filter": activity_type or None,
+        }
+
+        # Type-specific KPIs
+        if activity_type:
+            type_kpis = {}
+            if activity_type == 'FEED_CONSUMPTION':
+                agg = qs.aggregate(
+                    total_quantity=Sum('quantity'),
+                    total_cost=Sum('total_cost'),
+                )
+                total_qty = float(agg['total_quantity'] or 0)
+                total_cost = float(agg['total_cost'] or 0)
+                type_kpis = {
+                    "total_quantity": total_qty,
+                    "total_cost": total_cost,
+                    "avg_cost_per_unit": round(total_cost / total_qty, 2) if total_qty else 0,
+                    "event_count": qs.count(),
+                }
+            elif activity_type == 'MORTALITY':
+                agg = qs.aggregate(total_quantity=Sum('quantity'))
+                type_kpis = {
+                    "total_birds_lost": int(agg['total_quantity'] or 0),
+                    "event_count": qs.count(),
+                }
+            elif activity_type == 'MEDICATION':
+                agg = qs.aggregate(total_cost=Sum('total_cost'))
+                type_kpis = {
+                    "total_treatments": qs.count(),
+                    "total_cost": float(agg['total_cost'] or 0),
+                }
+            elif activity_type == 'VACCINATION':
+                type_kpis = {"total_vaccinations": qs.count()}
+            elif activity_type == 'FLOCK_CHANGE':
+                type_kpis = {"total_changes": qs.count()}
+            elif activity_type == 'LOSS':
+                agg = qs.aggregate(total_quantity=Sum('quantity'), total_cost=Sum('total_cost'))
+                type_kpis = {
+                    "total_quantity": float(agg['total_quantity'] or 0),
+                    "total_value_lost": float(agg['total_cost'] or 0),
+                    "event_count": qs.count(),
+                }
+            elif activity_type == 'OTHER':
+                type_kpis = {"total_count": qs.count()}
+
+            response["summary"].update(type_kpis)
+
+        return Response(response)
+
+
+class ActivityTrendView(APIView):
+    """Daily activity count for the chart.
+    
+    Supports optional ?activity_type=FEED_CONSUMPTION filter.
+    """
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        activity_type = (request.query_params.get('activity_type') or '').strip().upper()
+
+        qs = FarmActivity.objects.filter(
+            farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+
+        if activity_type:
+            qs = qs.filter(activity_type=activity_type)
+
+        series = fill_series(qs, start_date, end_date, group_by, {"count": Count('id')})
+        return Response({
+            "series": series,
+            "period": period_meta(start_date, end_date, days, group_by),
+            "filter": activity_type or None,
+        })
+
+===== FILE: apps\transactions\views.py =====
+from rest_framework import generics, permissions
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.db.models import Sum, Count
+from django.utils import timezone
+from core.permissions import IsFarmMember
+from core.reports import (
+    parse_range, previous_period, trend_pct, period_meta, fill_series, breakdown,
+)
+
+from .models import Purchase, Sale, Expense
+from .serializers import PurchaseSerializer, SaleSerializer, ExpenseSerializer, PaymentSerializer
+
+
+class PurchaseListCreateView(generics.ListCreateAPIView):
+    serializer_class = PurchaseSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Purchase.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'], created_by=self.request.user)
+
+
+class PurchaseRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = PurchaseSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Purchase.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_update(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+
+class SaleListCreateView(generics.ListCreateAPIView):
+    serializer_class = SaleSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Sale.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'], created_by=self.request.user)
+
+
+class SaleRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = SaleSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Sale.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_update(self, serializer):
+        serializer.save(created_by=self.request.user)
+
+
+class ExpenseListCreateView(generics.ListCreateAPIView):
+    serializer_class = ExpenseSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Expense.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'], created_by=self.request.user)
+
+
+class PaymentCreateView(generics.CreateAPIView):
+    serializer_class = PaymentSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def perform_create(self, serializer):
+        serializer.save(
+            farm_id=self.kwargs['farm_pk'],
+            created_by=self.request.user,
+            event_date=timezone.now().date()
+        )
+
+
+# --------------------------------------------------------------------------
+# NEW: Report endpoints for the Records redesign
+# --------------------------------------------------------------------------
+
+class SalesStatsView(APIView):
+    """Summary cards + trends for the Sales tab."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        prev_start, prev_end = previous_period(start_date, days)
+        cur = Sale.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        prev = Sale.objects.filter(farm_id=farm_pk, event_date__gte=prev_start, event_date__lte=prev_end)
+
+        def agg(qs):
+            d = qs.aggregate(
+                revenue=Sum('total_amount'), paid=Sum('amount_paid'),
+                outstanding=Sum('outstanding_balance'), count=Count('id'),
+            )
+            return {k: float(v or 0) for k, v in d.items()}
+
+        c, p = agg(cur), agg(prev)
+        avg_txn = (c['revenue'] / c['count']) if c['count'] else 0
+        paid_rate = (c['paid'] / c['revenue'] * 100) if c['revenue'] else 0
+
+        return Response({
+            "summary": {
+                "total_revenue": c['revenue'],
+                "amount_paid": c['paid'],
+                "outstanding": c['outstanding'],
+                "transaction_count": int(c['count']),
+                "avg_transaction": round(avg_txn, 2),
+                "paid_rate": round(paid_rate, 1),
+            },
+            "trends": {
+                "revenue": trend_pct(c['revenue'], p['revenue']),
+                "paid": trend_pct(c['paid'], p['paid']),
+                "outstanding": trend_pct(c['outstanding'], p['outstanding']),
+                "count": trend_pct(c['count'], p['count']),
+            },
+            "period": period_meta(start_date, end_date, days, group_by),
+        })
+
+
+class SalesTrendView(APIView):
+    """Daily revenue series for the Sales chart."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = Sale.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        series = fill_series(qs, start_date, end_date, group_by, {
+            "revenue": Sum('total_amount'),
+            "paid": Sum('amount_paid'),
+            "outstanding": Sum('outstanding_balance'),
+        })
+        return Response({"series": series, "period": period_meta(start_date, end_date, days, group_by)})
+
+
+class SalesByCustomerView(APIView):
+    """Top customers by revenue (donut chart)."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = Sale.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        rows, total = breakdown(qs, 'party__name', 'total_amount')
+        return Response({"breakdown": rows, "total": total,
+                         "period": period_meta(start_date, end_date, days, group_by)})
+
+
+class PurchaseStatsView(APIView):
+    """Summary cards + trends for the Purchase tab."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        prev_start, prev_end = previous_period(start_date, days)
+        cur = Purchase.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        prev = Purchase.objects.filter(farm_id=farm_pk, event_date__gte=prev_start, event_date__lte=prev_end)
+
+        def agg(qs):
+            d = qs.aggregate(
+                amount=Sum('total_amount'), paid=Sum('amount_paid'),
+                outstanding=Sum('outstanding_balance'), count=Count('id'),
+            )
+            return {k: float(v or 0) for k, v in d.items()}
+
+        c, p = agg(cur), agg(prev)
+        return Response({
+            "summary": {
+                "total_amount": c['amount'],
+                "amount_paid": c['paid'],
+                "outstanding": c['outstanding'],
+                "transaction_count": int(c['count']),
+            },
+            "trends": {
+                "amount": trend_pct(c['amount'], p['amount']),
+                "paid": trend_pct(c['paid'], p['paid']),
+                "outstanding": trend_pct(c['outstanding'], p['outstanding']),
+                "count": trend_pct(c['count'], p['count']),
+            },
+            "period": period_meta(start_date, end_date, days, group_by),
+        })
+
+
+class PurchaseTrendView(APIView):
+    """Daily purchase spend series for the chart."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = Purchase.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        series = fill_series(qs, start_date, end_date, group_by, {
+            "amount": Sum('total_amount'),
+            "paid": Sum('amount_paid'),
+        })
+        return Response({"series": series, "period": period_meta(start_date, end_date, days, group_by)})
+
+
+class ExpenseStatsView(APIView):
+    """Summary cards + trends for the Expense tab."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        prev_start, prev_end = previous_period(start_date, days)
+        cur = Expense.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        prev = Expense.objects.filter(farm_id=farm_pk, event_date__gte=prev_start, event_date__lte=prev_end)
+
+        def agg(qs):
+            d = qs.aggregate(
+                amount=Sum('amount'), paid=Sum('amount_paid'),
+                outstanding=Sum('outstanding_balance'), count=Count('id'),
+            )
+            return {k: float(v or 0) for k, v in d.items()}
+
+        c, p = agg(cur), agg(prev)
+        return Response({
+            "summary": {
+                "total_amount": c['amount'],
+                "amount_paid": c['paid'],
+                "outstanding": c['outstanding'],
+                "transaction_count": int(c['count']),
+            },
+            "trends": {
+                "amount": trend_pct(c['amount'], p['amount']),
+                "paid": trend_pct(c['paid'], p['paid']),
+                "outstanding": trend_pct(c['outstanding'], p['outstanding']),
+                "count": trend_pct(c['count'], p['count']),
+            },
+            "period": period_meta(start_date, end_date, days, group_by),
+        })
+
+
+class ExpenseTrendView(APIView):
+    """Daily expense series for the chart."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = Expense.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        series = fill_series(qs, start_date, end_date, group_by, {
+            "amount": Sum('amount'),
+            "paid": Sum('amount_paid'),
+        })
+        return Response({"series": series, "period": period_meta(start_date, end_date, days, group_by)})
+
+
+class ExpenseByCategoryView(APIView):
+    """Expense split by category (donut chart)."""
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get(self, request, farm_pk):
+        start_date, end_date, days, group_by = parse_range(request)
+        qs = Expense.objects.filter(farm_id=farm_pk, event_date__gte=start_date, event_date__lte=end_date)
+        rows, total = breakdown(qs, 'category', 'amount')
+        return Response({"breakdown": rows, "total": total,
+                         "period": period_meta(start_date, end_date, days, group_by)})
+
+===== FILE: apps\catalog\views.py =====
+from rest_framework import generics, permissions, status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+from django.utils import timezone
+from .models import Unit, Item, UnitConversion, Party, StockMovement
+from .serializers import UnitSerializer, ItemSerializer, UnitConversionSerializer, PartySerializer, StockMovementSerializer
+from core.permissions import IsFarmMember
+
+# --- UNITS (Global) ---
+class UnitListCreateView(generics.ListCreateAPIView):
+    serializer_class = UnitSerializer
+    permission_classes = [permissions.IsAuthenticated]
+    queryset = Unit.objects.all() 
+
+# --- ITEMS LIST & CREATE (Farm-Scoped) ---
+class ItemListCreateView(generics.ListCreateAPIView):
+    serializer_class = ItemSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Item.objects.filter(farm_id=self.kwargs['farm_pk'], is_active=True)
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'])
+
+# --- ITEM DETAIL: UPDATE & ARCHIVE (Farm-Scoped) ---
+class ItemRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = ItemSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Item.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_destroy(self, instance):
+        instance.is_active = False
+        instance.save()
+
+# --- UNIT CONVERSIONS (Item-Scoped) ---
+class UnitConversionListCreateView(generics.ListCreateAPIView):
+    serializer_class = UnitConversionSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return UnitConversion.objects.filter(
+            item__farm_id=self.kwargs['farm_pk'], 
+            item_id=self.kwargs['item_pk']
+        )
+
+    def perform_create(self, serializer):
+        serializer.save(item_id=self.kwargs['item_pk'])
+
+# --- UNIT CONVERSION DETAIL (Edit/Delete a single conversion) ---
+class UnitConversionRetrieveUpdateDestroyView(generics.RetrieveUpdateDestroyAPIView):
+    serializer_class = UnitConversionSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return UnitConversion.objects.filter(
+            item__farm_id=self.kwargs['farm_pk'],
+            item_id=self.kwargs['item_pk']
+        )
+
+    def perform_destroy(self, instance):
+        instance.delete()
+
+# --- PARTIES (Farm-Scoped) ---
+class PartyListCreateView(generics.ListCreateAPIView):
+    serializer_class = PartySerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return Party.objects.filter(farm_id=self.kwargs['farm_pk'])
+
+    def perform_create(self, serializer):
+        serializer.save(farm_id=self.kwargs['farm_pk'])
+
+# --- STOCK MOVEMENTS (Item-Scoped) ---
+class StockMovementListView(generics.ListAPIView):
+    serializer_class = StockMovementSerializer
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def get_queryset(self):
+        return StockMovement.objects.filter(
+            farm_id=self.kwargs['farm_pk'], 
+            item_id=self.kwargs['item_pk']
+        ).order_by('-event_date', '-entry_timestamp')
+
+# --- STOCK ADJUSTMENT (Loss, Theft, Discrepancy) ---
+class StockAdjustmentView(APIView):
+    """
+    Records a direct stock adjustment (Loss, Theft, Discrepancy) without editing the original transaction.
+    The frontend is responsible for creating the Adjustment history log entry.
+    """
+    permission_classes = [permissions.IsAuthenticated, IsFarmMember]
+
+    def post(self, request, farm_pk):
+        item_id = request.data.get('item_id')
+        quantity = request.data.get('quantity')
+        unit_name = request.data.get('unit')
+        reason = request.data.get('reason', 'OTHER').upper()
+        notes = request.data.get('notes', '')
+        event_date = request.data.get('event_date', timezone.now().date())
+        direction = request.data.get('direction', 'OUT')
+
+        # 1. Validate Reason
+        valid_reasons = ['LOSS', 'THEFT', 'DISCREPANCY', 'DAMAGE', 'OTHER', 'MISTAKE']
+        if reason not in valid_reasons:
+            return Response({"reason": [f"Invalid reason."]}, status=400)
+
+        # 2. Validate Item
+        if not item_id:
+            return Response({"item_id": ["Item is required."]}, status=400)
+        
+        try:
+            item = Item.objects.get(id=item_id, farm_id=farm_pk)
+        except Item.DoesNotExist:
+            return Response({"item_id": ["Item not found."]}, status=404)
+
+        # 3. Validate Quantity
+        try:
+            quantity = float(quantity)
+            if quantity <= 0:
+                raise ValueError
+        except (TypeError, ValueError):
+            return Response({"quantity": ["Quantity must be a positive number."]}, status=400)
+
+        # 4. Convert Unit to Base Unit
+        base_quantity = quantity
+        if unit_name:
+            try:
+                unit_obj = Unit.objects.filter(name__iexact=unit_name).first()
+                if unit_obj:
+                    if unit_obj.id != item.base_unit_id:
+                        conversion = UnitConversion.objects.get(item=item, unit=unit_obj)
+                        base_quantity = quantity * conversion.factor
+            except UnitConversion.DoesNotExist:
+                return Response({"unit": [f"No conversion found."]}, status=400)
+            except Exception:
+                pass 
+
+        # 5. Determine Source Type
+        source_type = reason if reason in ['LOSS', 'THEFT', 'DISCREPANCY', 'DAMAGE'] else 'ADJUSTMENT'
+
+        # 6. Create Stock Movement
+        StockMovement.objects.create(
+            farm_id=farm_pk,
+            item=item,
+            direction=direction,
+            quantity=base_quantity,
+            source_type=source_type,
+            source_id=None,
+            event_date=event_date,
+            created_by=request.user,
+            notes=f"{reason}: {notes}"
+        )
+
+        return Response({
+            "status": "ok", 
+            "message": f"Stock adjusted by {base_quantity} {item.base_unit.name}.",
+            "direction": direction
+        }, status=201)
+
+===== FILE: .\apps\accounts\tests\test_integration.py =====
+
+===== FILE: .\apps\accounts\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\accounts\test_integration.py =====
+import pytest
+from rest_framework.test import APIClient
+
+@pytest.mark.django_db
+def test_golden_path_auth_to_farm_to_item():
+    """
+    Proves the entire Sprint 2 flow works:
+    1. User registers and gets an Account.
+    2. User logs in.
+    3. User creates a Farm (and gets Owner role).
+    4. User creates an Item in that Farm's catalog.
+    """
+    client = APIClient()
+
+    # 1. Register
+    reg_payload = {
+        "email": "testfarmer@example.com",
+        "full_name": "Test Farmer",
+        "password": "SecurePassword123!",
+        "password2": "SecurePassword123!"
+    }
+    reg_response = client.post('/api/auth/register/', reg_payload)
+    assert reg_response.status_code == 201, f"Registration failed: {reg_response.content}"
+    
+    # 2. Login
+    login_payload = {"email": "testfarmer@example.com", "password": "SecurePassword123!"}
+    login_response = client.post('/api/auth/login/', login_payload)
+    assert login_response.status_code == 200, f"Login failed: {login_response.content}"
+
+    # 3. Create Farm
+    farm_payload = {"name": "Green Valley Poultry", "location": "Lagos", "contact_info": "08012345678"}
+    farm_response = client.post('/api/farms/', farm_payload)
+    assert farm_response.status_code == 201, f"Farm creation failed: {farm_response.content}"
+    
+    # Extract the farm ID from the response
+    farm_id = farm_response.data['farm']['id']
+
+    # 4. Create an Item in the Catalog (Scoped to the new Farm)
+    item_payload = {
+        "name": "Layer Mash", 
+        "category": "FEED", 
+        "base_unit": "bag", 
+        "is_stock_tracked": True
+    }
+    # Notice we use the farm_id in the URL, not in the JSON body!
+    item_response = client.post(f'/api/farms/{farm_id}/items/', item_payload)
+    assert item_response.status_code == 201, f"Item creation failed: {item_response.content}"
+    
+    # Verify the item was actually saved to the database
+    from apps.catalog.models import Item
+    assert Item.objects.filter(name="Layer Mash", farm_id=farm_id).exists()
+
+===== FILE: .\apps\audit\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\catalog\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\farms\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\operations\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\reports\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\transactions\tests.py =====
+from django.test import TestCase
+
+# Create your tests here.
+
+===== FILE: .\apps\users\tests\test_models.py =====
+import pytest
+from django.contrib.auth import get_user_model
+
+User = get_user_model()
+
+@pytest.mark.django_db
+def test_custom_user_creation():
+    """Test that we can create a custom user successfully with email and full_name."""
+    user = User.objects.create_user(
+        email="farmer@example.com",
+        full_name="Test Farmer",
+        password="securepassword123"
+    )
+    assert user.email == "farmer@example.com"
+    assert user.full_name == "Test Farmer"
+    assert user.check_password("securepassword123")
+    assert user.is_active is True
+    assert user.is_staff is False
+
+@pytest.mark.django_db
+def test_custom_superuser_creation():
+    """Test that we can create a custom superuser successfully."""
+    superuser = User.objects.create_superuser(
+        email="admin@example.com",
+        full_name="Admin User",
+        password="adminpassword123"
+    )
+    assert superuser.email == "admin@example.com"
+    assert superuser.full_name == "Admin User"
+    assert superuser.is_active is True
+    assert superuser.is_staff is True
+    assert superuser.is_superuser is True
+
+===== FILE: .\core\tests.py =====
+from django.test import TestCase
+from core.models import BaseModel
+
+class BaseModelTests(TestCase):
+    def test_base_model_is_abstract(self):
+        """Ensure BaseModel does not create its own database table."""
+        self.assertTrue(BaseModel._meta.abstract)
+
+    def test_base_model_has_required_fields(self):
+        """Ensure BaseModel enforces SRS 7.3 and SRS 11 fields."""
+        self.assertTrue(hasattr(BaseModel, 'event_date'))
+        self.assertTrue(hasattr(BaseModel, 'entry_timestamp'))
+        self.assertTrue(hasattr(BaseModel, 'classification'))
+        self.assertTrue(hasattr(BaseModel, 'created_by'))
