@@ -24,6 +24,15 @@ class Flock(models.Model):
     arrival_date = models.DateField()
     age_at_arrival = models.PositiveIntegerField(null=True, blank=True, help_text="Age in weeks/days at arrival")
     initial_count = models.PositiveIntegerField()
+    
+    # NEW: Flock acquisition cost
+    acquisition_cost = models.DecimalField(
+        max_digits=12, 
+        decimal_places=2, 
+        default=0, 
+        help_text="Total cost to acquire this flock (e.g., cost of day-old chicks)."
+    )
+    
     stage = models.CharField(max_length=20, choices=StageChoices.choices, default=StageChoices.CHICK)
     status = models.CharField(max_length=20, choices=StatusChoices.choices, default=StatusChoices.ACTIVE)
     created_at = models.DateTimeField(auto_now_add=True)

@@ -40,6 +40,13 @@ class BaseModel(models.Model):
         help_text="The user who created this record."
     )
 
+    # NEW: Archive field (soft-delete)
+    archived_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="When this record was archived (soft-deleted). Null = active."
+    )
+
     class Meta:
         abstract = True # This ensures no database table is created for BaseModel itself
 

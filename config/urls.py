@@ -29,9 +29,9 @@ from apps.operations.views import (
     ActivityStatsView, ActivityTrendView,
 )
 from apps.transactions.views import (
-    PurchaseListCreateView, PurchaseRetrieveUpdateDestroyView,
-    SaleListCreateView, SaleRetrieveUpdateDestroyView,
-    ExpenseListCreateView, PaymentCreateView,
+    PurchaseListCreateView, PurchaseRetrieveUpdateDestroyView, PurchaseArchiveView,
+    SaleListCreateView, SaleRetrieveUpdateDestroyView, SaleArchiveView,
+    ExpenseListCreateView, ExpenseArchiveView, PaymentCreateView,
     SalesStatsView, SalesTrendView, SalesByCustomerView,
     PurchaseStatsView, PurchaseTrendView,
     ExpenseStatsView, ExpenseTrendView, ExpenseByCategoryView,
@@ -122,16 +122,19 @@ urlpatterns = [
     path('api/farms/<int:farm_pk>/sales/by-customer/', SalesByCustomerView.as_view(), name='sales-by-customer'),
     path('api/farms/<int:farm_pk>/sales/', SaleListCreateView.as_view(), name='farm-sales'),
     path('api/farms/<int:farm_pk>/sales/<int:pk>/', SaleRetrieveUpdateDestroyView.as_view(), name='sale-detail'),
+    path('api/farms/<int:farm_pk>/sales/<int:pk>/archive/', SaleArchiveView.as_view(), name='sale-archive'),
 
     path('api/farms/<int:farm_pk>/purchases/stats/', PurchaseStatsView.as_view(), name='purchase-stats'),
     path('api/farms/<int:farm_pk>/purchases/trend/', PurchaseTrendView.as_view(), name='purchase-trend'),
     path('api/farms/<int:farm_pk>/purchases/', PurchaseListCreateView.as_view(), name='farm-purchases'),
     path('api/farms/<int:farm_pk>/purchases/<int:pk>/', PurchaseRetrieveUpdateDestroyView.as_view(), name='purchase-detail'),
+    path('api/farms/<int:farm_pk>/purchases/<int:pk>/archive/', PurchaseArchiveView.as_view(), name='purchase-archive'),
 
     path('api/farms/<int:farm_pk>/expenses/stats/', ExpenseStatsView.as_view(), name='expense-stats'),
     path('api/farms/<int:farm_pk>/expenses/trend/', ExpenseTrendView.as_view(), name='expense-trend'),
     path('api/farms/<int:farm_pk>/expenses/by-category/', ExpenseByCategoryView.as_view(), name='expense-by-category'),
     path('api/farms/<int:farm_pk>/expenses/', ExpenseListCreateView.as_view(), name='farm-expenses'),
+    path('api/farms/<int:farm_pk>/expenses/<int:pk>/archive/', ExpenseArchiveView.as_view(), name='expense-archive'),
 
     path('api/farms/<int:farm_pk>/payments/', PaymentCreateView.as_view(), name='farm-payments'),
 

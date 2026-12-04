@@ -20,7 +20,25 @@ class FlockListCreateView(generics.ListCreateAPIView):
         return Flock.objects.filter(farm_id=self.kwargs['farm_pk']).order_by('-created_at', '-id')
 
     def perform_create(self, serializer):
-        serializer.save(farm_id=self.kwargs['farm_pk'])
+        # Save the flock first
+        flock = serializer.save(farm_id=self.kwargs['farm_pk'], created_by=self.request.user)
+        
+        # NEW: If acquisition cost is provided and > 0, create a hidden expense record
+        if flock.acquisition_cost and flock.acquisition_cost > 0:
+            from apps.transactions.models import Expense
+            from django.utils import timezone
+            
+            # Create a "Livestock Purchase" expense linked to this flock's arrival date
+            Expense.objects.create(
+                farm=flock.farm,
+                category="Livestock Purchase",
+                amount=flock.acquisition_cost,
+                amount_paid=flock.acquisition_cost, # Assuming paid immediately for simplicity
+                outstanding_balance=0,
+                event_date=flock.arrival_date,
+                notes=f"Acquisition cost for Flock: {flock.identifier}",
+                created_by=self.request.user
+            )
 
 
 class ProductionRecordListCreateView(generics.ListCreateAPIView):

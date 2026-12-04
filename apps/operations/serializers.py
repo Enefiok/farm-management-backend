@@ -11,7 +11,7 @@ class FlockSerializer(serializers.ModelSerializer):
         model = Flock
         fields = [
             'id', 'identifier', 'breed', 'arrival_date', 'age_at_arrival',
-            'initial_count', 'current_count', 'mortality_rate',
+            'initial_count', 'acquisition_cost', 'current_count', 'mortality_rate',
             'stage', 'status', 'created_at', 'created_by_name'
         ]
         read_only_fields = ['created_at', 'current_count', 'mortality_rate', 'created_by_name']
